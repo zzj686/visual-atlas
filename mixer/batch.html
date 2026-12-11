@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>阶段 0 · 264 条动效可换肤率探针</title>
+<style>
+  :root { --bg:#0E1014; --card:#15181E; --line:#252A33; --ink:#D7DCE4; --dim:#8A93A3; --g:#48C78E; --y:#D9A62E; --r:#D9605A; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:14px/1.6 -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif; padding:24px 28px 60px; }
+  h1 { font-size:18px; margin:0 0 4px; font-weight:600; letter-spacing:.02em; }
+  .sub { color:var(--dim); font-size:12px; margin-bottom:18px; }
+  #out { max-width:1080px; }
+  .sum { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:12px 16px; margin-bottom:14px; font-size:13px; }
+  .sum b { font-size:16px; }
+  table { width:100%; border-collapse:collapse; font-size:12px; }
+  th, td { text-align:left; padding:5px 8px; border-bottom:1px solid var(--line); }
+  th { color:var(--dim); font-weight:500; position:sticky; top:0; background:var(--bg); }
+  tr.g td:nth-child(4) { color:var(--g); }
+  tr.y td:nth-child(4) { color:var(--y); }
+  tr.r td:nth-child(4) { color:var(--r); }
+  .g { color:var(--g); } .y { color:var(--y); } .r { color:var(--r); }
+  pre { margin-top:16px; color:var(--dim); font-size:11px; white-space:pre-wrap; }
+</style>
+</head>
+<body>
+  <h1>阶段 0 · 264 条动效的可换肤率探针</h1>
+  <div class="sub">把上游 11 个 pack 的每个 cell 用记账型 ctx 跑 12 帧，统计画法／色值／硬依赖，判定能否"不改绘制逻辑就换配色"。</div>
+  <div id="out">跑着呢…</div>
+  <script src="batch-probe.js"></script>
+</body>
+</html>

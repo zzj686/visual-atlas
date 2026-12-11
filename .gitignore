@@ -1,0 +1,26 @@
+# 系统与编辑器
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+*.tmp
+.vscode/
+.idea/
+
+# 依赖与构建中间产物
+node_modules/
+__pycache__/
+*.pyc
+.pnpm-store/
+
+# 本地草稿与截图（不随仓库发布）
+_shots/
+*.png.bak
+*.psd
+*.ai
+screenshots/
+
+# 调试用的临时脚本
+_*.mjs
+_*.js
+_tmp*

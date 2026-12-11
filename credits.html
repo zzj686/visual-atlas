@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>许可与署名 · 视觉素材库</title>
+<style>
+  :root{--bg:#F4F1EC;--card:#FAF9F6;--ink:#23252A;--ink2:#565B63;--dim:#8A8F97;--line:#E2DDD2;--acc:#23252A}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font:15px/1.72 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif}
+  .wrap{max-width:760px;margin:0 auto;padding:54px 24px 90px}
+  h1{font-size:26px;letter-spacing:-.3px;margin:0 0 6px}
+  .sub{color:var(--dim);font-size:13px;margin:0 0 34px}
+  h2{font-size:15px;margin:34px 0 8px;padding-top:18px;border-top:1px solid var(--line)}
+  h2:first-of-type{border-top:0;padding-top:0}
+  p{margin:8px 0;color:var(--ink2)}
+  ul{margin:8px 0;padding-left:18px;color:var(--ink2)}
+  li{margin:3px 0}
+  code{font:12.5px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:#EFEBE2;padding:1px 5px;border-radius:4px}
+  a{color:#2C5FA8;text-decoration:none;border-bottom:1px solid rgba(44,95,168,.28)}
+  a:hover{border-bottom-color:#2C5FA8}
+  table{width:100%;border-collapse:collapse;margin:12px 0;font-size:13.5px}
+  th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{color:var(--dim);font-weight:600;font-size:12px;letter-spacing:.04em}
+  .note{background:#FBF3E6;border:1px solid #EBDCBE;border-radius:10px;padding:12px 14px;margin:16px 0;color:#6B5836;font-size:13.5px}
+  .back{display:inline-block;margin-bottom:26px;font-size:13px;color:var(--ink2)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="./">← 回到素材库</a>
+  <h1>许可与署名</h1>
+  <p class="sub">这个站把三类东西放在一起，许可各不相同。</p>
+
+  <h2>1. 本站代码</h2>
+  <p>页面、渲染器、骨架抽取、构建脚本均为 <b>MIT</b>。仓库里 <code>LICENSE</code> 是全文。</p>
+
+  <h2>2. 动效素材（264 条）</h2>
+  <p>文案、规则与演示代码来自 <a href="https://github.com/ohtaki/motion-prompt" target="_blank" rel="noopener">motion-prompt</a>，<b>MIT</b>，版权归 Shohei Ohtaki。
+  本站把每一格抽成「绘制骨架」，再用自己的渲染器按风格 token 重新上色——属衍生使用，保留原许可（<code>LICENSE-motion-prompt.txt</code>）。</p>
+
+  <h2>3. 风格条目文字（504 条）</h2>
+  <p>识别要点、原理、实例、提示词、易混项整理自 <a href="https://atlas.letz.ai" target="_blank" rel="noopener">Atlas of Visual Effects</a>，属整理与再组织；每条详情保留指向原始条目的链接。</p>
+
+  <h2>4. 配图版权</h2>
+  <p>504 张配图<b>版权不属于本站</b>，归各收藏机构与创作者。每条详情的「版权 / 出处」与「原始来源 ↗」都保留了原始署名与链接。分布：</p>
+  <table>
+    <tr><th>类别</th><th>条数</th><th>义务</th></tr>
+    <tr><td>Public Domain</td><td>174</td><td>无强制义务</td></tr>
+    <tr><td>CC BY-SA 3.0 / 4.0</td><td>66</td><td>署名 + 附许可；衍生图需同许可发布</td></tr>
+    <tr><td>CC BY</td><td>28</td><td>署名</td></tr>
+    <tr><td>Wikimedia（页面未细标）</td><td>91</td><td>按各文件页声明</td></tr>
+    <tr><td>机构收藏 / 论文与厂商素材</td><td>145</td><td>多数保留版权，不可直接用</td></tr>
+  </table>
+  <div class="note">
+    <b>想商用</b>：代码与动效骨架可直接用（留 MIT 声明）；风格文字注明出处；<b>配图逐张核对</b>——CC BY-SA 的必须署名并同许可分享，机构收藏与版权保留的请换图或取得授权。
+  </div>
+  <p>逐条明细（66 条 CC BY-SA、28 条 CC BY、145 条版权保留的清单）在仓库根目录的 <code>ATTRIBUTIONS.md</code>。</p>
+
+  <h2>5. 数据来源</h2>
+  <ul>
+    <li>动效目录：motion-prompt（MIT）</li>
+    <li>风格目录与文字：Atlas of Visual Effects（https://atlas.letz.ai）</li>
+    <li>配图：Wikimedia Commons 与各收藏机构，逐条标注</li>
+    <li>数据快照日期：2026-12（504 条 + 264 条）</li>
+  </ul>
+</div>
+</body>
+</html>

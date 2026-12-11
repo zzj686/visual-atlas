@@ -1,0 +1,21 @@
+# 图片与数据：二进制，不做文本 diff
+*.webp  binary
+*.png   binary
+*.jpg   binary
+*.jpeg  binary
+*.gif   binary
+*.ico   binary
+
+# 大数据文件：diff 太大，GitHub 上直接折叠
+styles/details.js    -diff
+styles/catalog.json  -diff
+styles/tags.json     -diff
+mixer/sk/pack-*.js   -diff
+mixer/sk/index.js    -diff
+styles/styles-list.js -diff
+styles/tokens-full.js -diff
+
+# 统一换行，避免 Windows 提交把整个仓库标成改动
+* text=auto eol=lf
+*.ps1 text eol=crlf
+*.bat text eol=crlf

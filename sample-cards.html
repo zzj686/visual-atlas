@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 视频视觉参考图鉴 · 样卡</title>
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="themes.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <h1>AI 视频视觉参考图鉴</h1>
+    <p>样卡预览 · 7 张 / 3 个大类定风格，再铺全量 768 张</p>
+  </div>
+  <div class="stats" id="stats"></div>
+</header>
+
+<section class="controls">
+  <label class="search">
+    <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="#86898F" stroke-width="1.6">
+      <circle cx="7" cy="7" r="4.6"/><path d="M10.6 10.6 14 14" stroke-linecap="round"/>
+    </svg>
+    <input id="q" type="search" placeholder="搜中文名 / 英文名 / 介绍 / 提示词，如 翻牌、halftone、复古">
+  </label>
+  <select id="cat" aria-label="分类筛选"></select>
+  <button class="btn" id="pause">暂停全部</button>
+  <span class="count" id="count"></span>
+</section>
+
+<main>
+  <div class="group-title" style="margin-top:14px">样卡说明 <em>7 条样卡 ／ 3 个大类，用来确认版式、卡片信息结构和配色</em></div>
+  <div class="grid" style="grid-template-columns:1fr">
+    <div class="card" style="cursor:default">
+      <div class="body">
+        <p class="intro" style="margin:0">
+          版本、字号、间距、卡片结构一律没动，只换颜色 —— 底部「配色」切换条可以在 4 套皮肤之间实时切：莫兰迪米白 / 霓虹紫青 / 青绿终端 / 落日霓虹（选择会记住）。<br>
+          动效卡（#002 / #255 / #263）跑的是真实 Canvas 动画，切主题时动画配色同步换；只播视口内的卡，可整体暂停。<br>
+          风格卡（H100 / H126 / H216）的示例图仍是 CSS/SVG 占位示意，正式版换成官方示例图或实拍帧，并把版权署名放进「更多」。<br>
+          镜头语言卡（L-090 荷兰角）是新增的第三个大类的示例 —— 大类、分类、数量全部从 <code>data.js</code> 里长出来，加一行就多一组，筛选条自动更新。
+        </p>
+      </div>
+    </div>
+  </div>
+  <div id="grid-root"></div>
+</main>
+
+<footer>
+  <b>资料源</b>：
+  <a href="https://github.com/showheyohtaki/motion-prompt" target="_blank" rel="noopener">motion-prompt</a>（动效提示词库，264 条）·
+  <a href="https://atlas.letz.ai" target="_blank" rel="noopener">Atlas of Visual Effects</a>（视觉特效史，504 条）
+  <div class="license">
+    动效卡文案与代码：MIT License © 2026 Shohei Ohtaki，保留原仓库署名与首行许可声明。<br>
+    风格卡文案整理自 Atlas of Visual Effects；示例图版权归各原始收藏机构／片方，正式版按来源逐条标注。
+  </div>
+</footer>
+
+<script src="data.js"></script>
+<script src="anim.js"></script>
+<script src="app.js"></script>
+<script src="themes.js"></script>
+</body>
+</html>

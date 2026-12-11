@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>视觉素材库 · AI 视频视觉参考图鉴</title>
+<link rel="stylesheet" href="home.css" />
+<meta name="theme-color" content="#F4F1EC" />
+<meta name="description" content="AI 视频视觉参考图鉴：264 条动效骨架 + 504 条视觉风格，可预览、可搜索、可拖进混搭台。" />
+<link rel="manifest" href="manifest.webmanifest" />
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="default" />
+<meta name="apple-mobile-web-app-title" content="视觉图鉴" />
+</head>
+<body>
+
+<header class="top">
+  <div class="brand">
+    <div class="logo">素</div>
+    <div class="bt">
+      <h1>视觉素材库</h1>
+      <p>动效骨架 264 · 风格 token 8 · 本地离线</p>
+    </div>
+  </div>
+
+  <div class="searchbox">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M16.5 16.5 21 21"></path></svg>
+    <input id="q" type="search" placeholder="搜名字 / 用途 / 提示词，如 翻牌、halftone、霓虹、卡片" autocomplete="off" />
+    <kbd>/</kbd>
+  </div>
+
+  <div class="topr">
+    <div class="stat"><b id="cnt">264</b><span>条结果</span></div>
+    <button id="btn-trash" class="ghost trashbtn" title="回收站">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V5h6v2M6 7l1 13h10l1-13M10 11v6M14 11v6"></path></svg>
+      回收站 <b id="trashn">0</b>
+    </button>
+    <button id="btn-mixer" class="cta">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h6M14 7h6M4 17h10M18 17h2"></path><circle cx="12" cy="7" r="2.2"></circle><circle cx="16" cy="17" r="2.2"></circle></svg>
+      混搭台
+      <span class="dot" id="mixdot" hidden></span>
+    </button>
+  </div>
+</header>
+
+<nav class="filters">
+  <div class="seg" id="seg">
+    <button data-f="all" class="on">全部 <b>776</b></button>
+    <button data-f="motion">动效 <b>264</b></button>
+    <button data-f="style">风格 <b>512</b></button>
+  </div>
+  <div class="chips" id="chips"></div>
+  <div class="facetwrap" id="facets"></div>
+  <div class="sortwrap">
+    <button id="btn-pause-lib" class="ghost tiny2" title="暂停/继续库里的动效预览">暂停动效</button>
+    <span class="fcount" id="fcount" hidden></span>
+    <button id="btn-clear-f" class="ghost tiny2" hidden>清空标签</button>
+    <label>每页</label>
+    <select id="psize">
+      <option value="24" selected>24</option>
+      <option value="48">48</option>
+      <option value="96">96</option>
+    </select>
+    <label>排序</label>
+    <select id="sort">
+      <option value="pack">按包 / 编号</option>
+      <option value="tracks">按复杂度（轨道数）</option>
+      <option value="name">按名称</option>
+      <option value="era">按年代（风格）</option>
+      <option value="conf">按置信度</option>
+    </select>
+  </div>
+</nav>
+
+<main>
+  <section id="grid" class="grid" aria-label="素材网格"></section>
+  <div id="empty" class="empty" hidden>
+    <div class="ebox">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round">
+        <circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>
+      </svg>
+      <b>没有匹配的卡</b>
+      <span>试试：翻牌 / 卡片 / 霓虹 / 扫描线 / 1980s</span>
+      <button id="btn-reset" class="ghost tiny2">清空搜索与筛选</button>
+    </div>
+  </div>
+  <div id="pager" class="pager" hidden></div>
+</main>
+
+<footer class="foot">
+  <span>动效骨架抽取自 motion-prompt（MIT © 2026 Shohei Ohtaki）</span>
+  <span class="sep">·</span>
+  <span>风格条目整理自 Atlas of Visual Effects（配图版权归原机构/创作者）</span>
+  <span class="sep">·</span>
+  <a href="credits.html">许可与署名</a>
+  <span class="sep">·</span>
+  <span id="loadinfo">骨架按需加载</span>
+</footer>
+
+<!-- 详情弹窗（居中） -->
+<div id="pwrap" class="pwrap" hidden>
+  <div class="pbackdrop" data-pclose="1"></div>
+  <div id="panel" class="panel" role="dialog" aria-modal="true">
+    <button class="pclose" id="pclose" aria-label="关闭">✕</button>
+    <div class="pbody" id="pbody"></div>
+  </div>
+</div>
+
+<!-- 混搭台浮窗 -->
+<div id="mwrap" class="mwrap" hidden>
+  <div class="mbackdrop" data-close="1"></div>
+  <div class="mshell">
+    <div class="mbar">
+      <span class="mtitle">混搭台</span>
+      <span class="mhint" id="mhint">把库里的卡片拖进来，或用里面的 🎲 随机</span>
+      <span class="msp"></span>
+      <button id="mreload" class="icobtn" title="重载">⟳</button>
+      <a id="mpop" class="icobtn" href="mixer/index.html" target="_blank" title="新窗口打开">↗</a>
+      <button id="mclose" class="icobtn" title="关闭（Esc）">✕</button>
+    </div>
+    <div class="mbody">
+      <div class="mload" id="mload">正在载入混搭台…</div>
+      <iframe id="mframe" title="混搭台" src="about:blank"></iframe>
+      <div class="mdrop" id="mdrop">松手，丢进混搭台</div>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast" hidden></div>
+
+<!-- 回收站 -->
+<div id="twrap" class="twrap" hidden>
+  <div class="tbackdrop" data-tclose="1"></div>
+  <div class="tshell">
+    <div class="tbar">
+      <span class="ttitle">回收站</span>
+      <span class="thint" id="thint">删掉的卡片会先放在这里，随时能还原</span>
+      <span class="tsp"></span>
+      <button id="tpick-all" class="ghost tiny2">全选</button>
+      <button id="tpurge" class="ghost tiny2 danger">清空回收站</button>
+      <button id="tclose" class="icobtn" title="关闭（Esc）">✕</button>
+    </div>
+    <div class="tbody">
+      <div id="tgrid" class="tgrid"></div>
+      <div id="tempty" class="tempty" hidden>回收站是空的</div>
+    </div>
+    <div class="tfoot">
+      <span id="tsel">未选</span>
+      <span class="tsp"></span>
+      <button id="trestore-sel" class="ghost tiny2">还原选中</button>
+      <button id="tpurge-sel" class="ghost tiny2 danger">永久删除选中</button>
+    </div>
+  </div>
+</div>
+
+<!-- data.js / anim.js 是旧样卡页用的，主页不加载 -->
+<script src="mixer/tokens.js"></script>
+<script src="mixer/sk/index.js"></script>
+<script src="mixer/extract.js"></script>
+<script src="mixer/render.js"></script>
+<script src="styles/styles-list.js"></script>
+<script src="styles/tags.js"></script>
+<script src="home.js"></script>
+<script>
+  // PWA：能装、能离线（file:// 下 Service Worker 不生效，属预期）
+  if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("./sw.js").catch((e) => console.warn("SW 未注册：", e.message));
+    });
+  }
+</script>
+</body>
+</html>

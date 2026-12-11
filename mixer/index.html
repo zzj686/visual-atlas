@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>混搭台 · 视觉参考图鉴</title>
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="../themes.css">
+<link rel="stylesheet" href="mix.css">
+</head>
+<body>
+
+<header class="mtop">
+  <div class="mbrand">
+    <b>视觉参考图鉴</b>
+    <span>混搭台 · 样机 v0.1</span>
+  </div>
+  <div class="mmeta">
+    <span>已解析 <b id="st-parsed">0</b>/<span id="st-total">3</span></span>
+    <span>存库 <b id="st-saved">0</b></span>
+    <button class="mbtn ghost tiny" id="ban-chip" title="查看/恢复已禁止的配方">禁止 0</button>
+    <button class="mbtn ghost" id="btn-pause">暂停动效</button>
+  </div>
+</header>
+
+<main class="mwrap">
+
+  <!-- 左：库 -->
+  <aside class="mcol mleft">
+    <div class="mtabs" role="tablist">
+      <button class="mtab on" data-tab="motion" role="tab">动效 <i id="n-motion">3</i></button>
+      <button class="mtab" data-tab="style" role="tab">风格 <i id="n-style">8</i></button>
+    </div>
+
+    <div class="mlist" id="list-motion"></div>
+    <div class="mlist hide" id="list-style"></div>
+
+    <div class="mhint">
+      <p>拖不进来也没关系：点一下就进槽位。</p>
+      <p>动效来自 motion-prompt（MIT），风格 token 样机阶段手写 8 条。</p>
+    </div>
+  </aside>
+
+  <!-- 中：舞台 -->
+  <section class="mcol mmid">
+    <div class="stage">
+      <canvas id="stage" width="1022" height="340"></canvas>
+      <div class="stage-tag"><span id="stage-name">—</span><em id="stage-fps"></em></div>
+    </div>
+
+    <div class="slots" id="slots"></div>
+
+    <div class="mactions">
+      <button class="mbtn primary" id="btn-roll">🎲 随机一组</button>
+      <button class="mbtn" id="btn-batch">换一批 8 组</button>
+      <button class="mbtn ghost" id="btn-undo">↺ 回退</button>
+      <label class="mcheck"><input type="checkbox" id="chk-keep" checked> 候选里保留当前动效</label>
+    </div>
+
+    <div class="mweights">
+      <span>权重</span>
+      <label title="对比度：画面亮部/暗部差多少。分低 → 容易选出“灰蒙蒙、看不清”的组合">对比 <input type="range" id="w-contrast" min="0" max="100" value="30"><b id="v-contrast">30</b></label>
+      <label title="和谐：A/B 两套配色的色相与明度是否配得上。分低 → 允许撞色、故意冲突">和谐 <input type="range" id="w-harmony" min="0" max="100" value="35"><b id="v-harmony">35</b></label>
+      <label title="亲和：动效节奏与该风格的性格是否搭。分低 → 允许“快节奏配雾感”这种反着来">亲和 <input type="range" id="w-affinity" min="0" max="100" value="25"><b id="v-affinity">25</b></label>
+      <label title="新鲜：与最近存过的组合拉开距离。分高 → 更少抽到和你刚选过的相似的东西">新鲜 <input type="range" id="w-fresh" min="0" max="100" value="10"><b id="v-fresh">10</b></label>
+      <button class="mbtn ghost tiny" id="btn-whelp">这些是什么？</button>
+    </div>
+
+    <div class="wlegend" id="wlegend" hidden>
+      <p><b>数字范围 0–100，表示“这一项在排序里有多重要”，不是分数本身。</b>四项会自动归一化成比例：比如 30 / 35 / 25 / 10 ≈ 30% / 35% / 25% / 10%。全调到 0 就等于纯随机。</p>
+      <dl>
+        <dt>对比 <em>contrast</em></dt>
+        <dd>底色与文字/主体的明暗差（用 WCAG 对比度算，1:1 到 21:1）。<b>调高</b> → 偏向“亮字压暗底 / 暗字压亮底”的干净组合；<b>调低</b> → 允许低对比的雾面、同色系、朦胧感。</dd>
+        <dt>和谐 <em>harmony</em></dt>
+        <dd>风格 A 与风格 B 的色相差 + 明度差是否落在“配得上”的区间（色相差 25°–140° 最好，<15° 会糊成一片，>150° 会打架）。<b>调高</b> → 出安全牌，配色稳；<b>调低</b> → 出撞色、实验性组合。</dd>
+        <dt>亲和 <em>affinity</em></dt>
+        <dd>动效的节奏性格（快/慢、硬切/柔和）与该风格的材质性格是否搭。<b>调高</b> → 快动效只配高对比强光、慢动效配雾面柔光；<b>调低</b> → 允许反差搭配（慢动作 + 荧光色）。</dd>
+        <dt>新鲜 <em>fresh</em></dt>
+        <dd>与最近 8 次存库组合的“色相距离”。<b>调高</b> → 尽量不重复你刚选过的调子；<b>调低</b> → 允许连续出同一色系，便于微调比较。</dd>
+      </dl>
+      <p class="wnote">现在的实现：权重参与「换一批」的排序打分；「🎲 随机一组 / 单个骰子」目前是加权随机，还没接这四项——这是 v0.1 的已知缺口。</p>
+    </div>
+
+    <div class="mbottom">
+      <div class="mlib">
+        <h4>已存库 <span id="lib-count">0</span></h4>
+        <div class="libgrid" id="libgrid"></div>
+      </div>
+      <div class="mtips">
+        <h4>怎么玩</h4>
+        <ol>
+          <li><b>拖</b>左边任一张卡进中间三个槽；也可以点一下（点动效进骨架槽，点风格先进 A 再进 B）</li>
+          <li>动效卡默认自带配色，这里先把它抽成骨架再看组合</li>
+          <li>没主意就按<b>🎲 随机一组</b>，或<b>换一批 8 组</b>横向比较</li>
+          <li>锁定 🔒 后再点骰子，只换没锁的那一格</li>
+          <li>候选卡上 <b>存库</b>只存这一组；<b>⛔ 禁止 ▾</b> 可选三档——<b>禁整组</b>（这个动效配这套色）、<b>只禁动效</b>、<b>只禁配色</b>（任何动效都不再用这套色）。顶栏「禁止 N」可分条恢复</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- 右：解析报告 -->
+  <aside class="mcol mright">
+    <h3>解析报告 <em id="rp-conf"></em></h3>
+    <dl class="rplist" id="rp-stats"></dl>
+    <h4>色位（自动判角色）</h4>
+    <div class="rpcolors" id="rp-colors"></div>
+    <h4>漏掉的</h4>
+    <ul class="rplost" id="rp-lost"></ul>
+    <div class="rphint">这一栏就是「工具化」的证据：机器抓了什么、丢了什么，一眼可见。</div>
+  </aside>
+</main>
+
+<!-- 底部候选抽屉 -->
+<section class="drawer" id="drawer">
+  <div class="dhead">
+    <b>候选</b><span id="dcount">0 / 8</span>
+    <div class="dspacer"></div>
+    <button class="mbtn small ghost" id="btn-save-all">全部存库</button>
+    <button class="mbtn small ghost" id="btn-drawer-fold" title="收起/展开候选区（窗口小的时候很管用）">收起 ▾</button>
+  </div>
+  <div class="banbox" id="banbox" hidden></div>
+  <div class="dgrid" id="dgrid"></div>
+</section>
+
+<script src="../data.js"></script>
+<script src="../anim.js"></script>
+<script src="sk/index.js"></script>
+<script src="extract.js"></script>
+<script src="tokens.js"></script>
+<script src="../styles/tokens-full.js"></script>
+<script>
+  /* 504 条风格卡的 token 和手写 8 条同结构，直接并进同一个池子：
+     混搭台的风格列表、随机、投喂都按 id 查，不用改逻辑。 */
+  if (window.ATLAS_TOKENS_FULL && window.ATLAS_TOKENS_FULL.length) {
+    // 504 条只有英文名，补一个 zh 回落，免得槽位/候选/存库的名字都是空的
+    window.ATLAS_TOKENS.styles = window.ATLAS_TOKENS.styles
+      .concat(window.ATLAS_TOKENS_FULL.map(t => (t.zh ? t : { ...t, zh: t.en })));
+  }
+</script>
+<script src="render.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

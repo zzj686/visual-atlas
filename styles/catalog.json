@@ -1,0 +1,5045 @@
+{
+ "total": 504,
+ "effects": [
+  {
+   "slug": "1-bit-dithering",
+   "title": "1-Bit Dithering",
+   "kind": "historical",
+   "decade": "1980s",
+   "chapter": null,
+   "era": "1980s",
+   "article": "/effect/1-bit-dithering",
+   "resource": "/api/public/atlas/effects/1-bit-dithering"
+  },
+  {
+   "slug": "1-bit-threshold",
+   "title": "1-Bit Threshold",
+   "kind": "digital",
+   "decade": null,
+   "chapter": 4,
+   "era": "04 Print & Dither",
+   "article": "/effect/1-bit-threshold",
+   "resource": "/api/public/atlas/effects/1-bit-threshold"
+  },
+  {
+   "slug": "2-5d-parallax",
+   "title": "2.5D Parallax",
+   "kind": "historical",
+   "decade": "2020s",
+   "chapter": null,
+   "era": "2020s",
+   "article": "/effect/2-5d-parallax",
+   "resource": "/api/public/atlas/effects/2-5d-parallax"
+  },
+  {
+   "slug": "3d-gaussian-splatting",
+   "title": "3D Gaussian Splatting",
+   "kind": "historical",
+   "decade": "2020s",
+   "chapter": null,
+   "era": "2020s",
+   "article": "/effect/3d-gaussian-splatting",
+   "resource": "/api/public/atlas/effects/3d-gaussian-splatting"
+  },
+  {
+   "slug": "360-panorama",
+   "title": "360° Panorama",
+   "kind": "historical",
+   "decade": "2010s",
+   "chapter": null,
+   "era": "2010s",
+   "article": "/effect/360-panorama",
+   "resource": "/api/public/atlas/effects/360-panorama"
+  },
+  {
+   "slug": "active-contour-snake",
+   "title": "Active Contour Snake",
+   "kind": "digital",
+   "decade": null,
+   "chapter": 2,
+   "era": "02 Masks & Control",
+   "article": "/effect/active-contour-snake",
+   "resource": "/api/public/atlas/effects/active-contour-snake"
+  },
+  {
+   "slug": "adaptive-threshold",
+   "title": "Adaptive Thresholding",
+   "kind": "digital",
+   "decade": null,
+   "chapter": 1,
+   "era": "01 Edge & Features",
+   "article": "/effect/adaptive-threshold",
+   "resource": "/api/public/atlas/effects/adaptive-threshold"
+  },
+  {
+   "slug": "aerial-photography",
+   "title": "Aerial Photography",
+   "kind": "historical",
+   "decade": "1850s",
+   "chapter": null,
+   "era": "1850s",
+   "article": "/effect/aerial-photography",
+   "resource": "/api/public/atlas/effects/aerial-photography"
+  },
+  {
+   "slug": "affine-texture-warping",
+   "title": "Affine Texture Warping",
+   "kind": "historical",
+   "decade": "1990s",
+   "chapter": null,
+   "era": "1990s",
+   "article": "/effect/affine-texture-warping",
+   "resource": "/api/public/atlas/effects/affine-texture-warping"
+  },
+  {
+   "slug": "airbrush-illustration",
+   "title": "Airbrush Illustration",
+   "kind": "historical",
+   "decade": "1920s",
+   "chapter": null,
+   "era": "1920s",
+   "article": "/effect/airbrush-illustration",
+   "resource": "/api/public/atlas/effects/airbrush-illustration"
+  },
+  {
+   "slug": "albums-print",
+   "title": "Albumen Print",
+   "kind": "historical",
+   "decade": "1850s",
+   "chapter": null,
+   "era": "1850s",
+   "article": "/effect/albums-print",
+   "resource": "/api/public/atlas/effects/albums-print"
+  },
+  {
+   "slug": "aliasing-jaggies",
+   "title": "Aliasing Jaggies",
+   "kind": "digital",
+   "decade": null,
+   "chapter": 5,
+   "era": "05 Video & Glitch",
+   "article": "/effect/aliasing-jaggies",
+   "resource": "/api/public/atlas/effects/aliasing-jaggies"
+  },
+  {
+   "slug": "alpha-matte",
+   "title": "Alpha Matte",
+   "kind": "digital",
+   "decade": null,
+   "chapter": 2,
+   "era": "02 Masks & Control",
+   "article": "/effect/alpha-matte",
+   "resource": "/api/public/atlas/effects/alpha-matte"
+  },
+  {
+   "slug": "ambient-occlusion",
+   "title": "Ambient Occlusion",
+   "kind": "historical",
+   "decade": "2000s",
+   "chapter": null,
+   "era": "2000s",
+   "article": "/effect/ambient-occlusion",
+   "resource": "/api/public/atlas/effects/ambient-occlusion"
+  },
+  {
+   "slug": "ambrotype",
+   "title": "Ambrotype",
+   "kind": "historical",
+   "decade": "1850s",
+   "chapter": null,
+   "era": "1850s",
+   "article": "/effect/ambrotype",
+   "resource": "/api/public/atlas/effects/ambrotype"
+  },
+  {
+   "slug": "anaglyph-stereo",
+   "title": "Anaglyph Stereo",
+   "kind": "historical",
+   "decade": "1850s",
+   "chapter": null,
+   "era": "1850s",
+   "article": "/effect/anaglyph-stereo",
+   "resource": "/api/public/atlas/effects/anaglyph-stereo"
+  },
+  {
+   "slug": "anamorphic-lens-flare",
+   "title": "Anamorphic Lens Flare",
+   "kind": "historical",
+   "decade": "2000s",
+   "chapter": null,
+   "era": "2000s",
+   "article": "/effect/anamorphic-lens-flare",
+   "resource": "/api/public/atlas/effects/anamorphic-lens-flare"
+  },
+  {
+   "slug": "anamorphic-widescreen",
+   "title": "Anamorphic Widescreen",
+   "kind": "historical",
+   "decade": "1950s",
+   "chapter": null,
+   "era": "1950s",
+   "article": "/effect/anamorphic-widescreen",
+   "resource": "/api/public/atlas/effects/anamorphic-widescreen"
+  },
+  {
+   "slug": "animated-gif",
+   "title": "Animated GIF",
+   "kind": "historical",
+   "decade": "1980s",
+   "chapter": null,
+   "era": "1980s",
+   "article": "/effect/animated-gif",
+   "resource": "/api/public/atlas/effects/animated-gif"
+  },
+  {
+   "slug": "animatronics",
+   "title": "Animatronics",
+   "kind": "historical",
+   "decade": "1970s",
+   "chapter": null,
+   "era": "1970s",
+   "article": "/effect/animatronics",
+   "resource": "/api/public/atlas/effects/animatronics"
+  },
+  {
+   "slug": "anisotropic-diffusion",
+   "title": "Anisotropic Diffusion",
+   "kind": "digital",
+   "decade": null,
+   "chapter": 7,
+   "era": "07 Filters & Motion",
+   "article": "/effect/anisotropic-diffusion",
+   "resource": "/api/public/atlas/effects/anisotropic-diffusion"
+  },
+  {
+   "slug": "ansi-16-color-terminal",
+   "title": "ANSI 16-Color Terminal",
+   "kind": "digital",
+   "decade": null,
+   "chapter": 4,
+   "era": "04 Print & Dither",
+   "article": "/effect/ansi-16-color-terminal",
+   "resource": "/api/public/atlas/effects/ansi-16-color-terminal"
+  },
+  {
+   "slug": "anthotype",
+   "title": "Anthotype",
+   "kind": "historical",
+   "decade": "1840s",
+   "chapter": null,
+   "era": "1840s",
+   "article": "/effect/anthotype",
+   "resource": "/api/public/atlas/effects/anthotype"
+  },
+  {
+   "slug": "ar-face-filters",
+   "title": "AR Face Filters",
+   "kind": "historical",
+   "decade": "2010s",
+   "chapter": null,
+   "era": "2010s",
+   "article": "/effect/ar-face-filters",
+   "resource": "/api/public/atlas/effects/ar-face-filters"
+  },
+  {
+   "slug": "ascii-art",
+   "title": "ASCII Art",
+   "kind": "historical",
+   "decade": "1960s",
+   "chapter": null,
+   "era": "1960s",
+   "article": "/effect/ascii-art",
+   "resource": "/api/public/atlas/effects/ascii-art"
+  },
+  {
+   "slug": "ascii-art-render",
+   "title": "ASCII Art Render",
+   "kind": "digital",
+   "decade": null,
+   "chapter": 4,
+   "era": "04 Print & Dither",
+   "article": "/effect/ascii-art-render",
+   "resource": "/api/public/atlas/effects/ascii-art-render"
+  },
+  {
+   "slug": "astrophotography",
+   "title": "Astrophotography",
+   "kind": "historical",
+   "decade": "1840s",
+   "chapter": null,
+   "era": "1840s",
+   "article": "/effect/astrophotography",
+   "resource": "/api/public/atlas/effects/astrophotography"
+  },
+  {
+   "slug": "atkinson-dither",
+   "title": "Atkinson Dither",
+   "kind": "digital",
+   "decade": null,
+   "chapter": 4,
+   "era": "04 Print & Dither",
+   "article": "/effect/atkinson-dither",
+   "resource": "/api/public/atlas/effects/atkinson-dither"
+  },
+  {
+   "slug": "autochrome-lumiere",
+   "title": "Autochrome Lumière",
+   "kind": "historical",
+   "decade": "1900s",
+   "chapter": null,
+   "era": "1900s",
+   "article": "/effect/autochrome-lumiere",
+   "resource": "/api/public/atlas/effects/autochrome-lumiere"
+  },
+  {
+   "slug": "autostereogram",
+   "title": "Autostereogram",
+   "kind": "historical",
+   "decade": "1990s",
+   "chapter": null,
+   "era": "1990s",
+   "article": "/effect/autostereogram",
+   "resource": "/api/public/atlas/effects/autostereogram"
+  },
+  {
+   "slug": "backlit-animation",
+   "title": "Backlit Animation",
+   "kind": "historical",
+   "decade": "1980s",
+   "chapter": null,
+   "era": "1980s",
+   "article": "/effect/backlit-animation",
+   "resource": "/api/public/atlas/effects/backlit-animation"
+  },
+  {
+   "slug": "barrel-lens-warp",
+   "title": "Barrel Lens Warp",
+   "kind": "digital",
+   "decade": null,
+   "chapter": 6,
+   "era": "06 Space & Optics",
+   "article": "/effect/barrel-lens-warp",
+   "resource": "/api/public/atlas/effects/barrel-lens-warp"
+  },
+  {
+   "slug": "bayer-cfa-mosaic",
+   "title": "Bayer CFA Mosaic",
+   "kind": "digital",
+   "decade": null,
+   "chapter": 5,
+   "era": "05 Video & Glitch",
+   "article": "/effect/bayer-cfa-mosaic",
+   "resource": "/api/public/atlas/effects/bayer-cfa-mosaic"
+  },
+  {
+   "slug": "bayer-ordered-dither",
+   "title": "Bayer Ordered Dither",
+   "kind": "digital",
+   "decade": null,
+   "chapter": 4,
+   "era": "04 Print & Dither",
+   "article": "/effect/bayer-ordered-dither",
+   "resource": "/api/public/atlas/effects/bayer-ordered-dither"
+  },
+  {
+   "slug": "beauty-filter",
+   "title": "Beauty Filter",
+   "kind": "historical",
+   "decade": "2010s",
+   "chapter": null,
+   "era": "2010s",
+   "article": "/effect/beauty-filter",
+   "resource": "/api/public/atlas/effects/beauty-filter"
+  },
+  {
+   "slug": "ben-day-dots",
+   "title": "Ben-Day Dots",
+   "kind": "historical",
+   "decade": "1960s",
+   "chapter": null,
+   "era": "1960s",
+   "article": "/effect/ben-day-dots",
+   "resource": "/api/public/atlas/effects/ben-day-dots"
+  },
+  {
+   "slug": "bevel-and-chrome-look",
+   "title": "Bevel and Chrome",
+   "kind": "historical",
+   "decade": "2000s",
+   "chapter": null,
+   "era": "2000s",
+   "article": "/effect/bevel-and-chrome-look",
+   "resource": "/api/public/atlas/effects/bevel-and-chrome-look"
+  },
+  {
+   "slug": "bilateral-filter",
+   "title": "Bilateral Filter",
+   "kind": "digital",
+   "decade": null,
+   "chapter": 7,
+   "era": "07 Filters & Motion",
+   "article": "/effect/bilateral-filter",
+   "resource": "/api/public/atlas/effects/bilateral-filter"
+  },
+  {
+   "slug": "binary-object-mask",
+   "title": "Binary Object Mask",
+   "kind": "digital",
+   "decade": null,
+   "chapter": 2,
+   "era": "02 Masks & Control",
+   "article": "/effect/binary-object-mask",
+   "resource": "/api/public/atlas/effects/binary-object-mask"
+  },
+  {
+   "slug": "bit-plane-slicing",
+   "title": "Bit-Plane Slicing",
+   "kind": "digital",
+   "decade": null,
+   "chapter": 5,
+   "era": "05 Video & Glitch",
+   "article": "/effect/bit-plane-slicing",
+   "resource": "/api/public/atlas/effects/bit-plane-slicing"
+  },
+  {
+   "slug": "black-and-white-infrared",
+   "title": "Black-and-White Infrared",
+   "kind": "historical",
+   "decade": "1910s",
+   "chapter": null,
+   "era": "1910s",
+   "article": "/effect/black-and-white-infrared",
+   "resource": "/api/public/atlas/effects/black-and-white-infrared"
+  },
+  {
+   "slug": "bleach-bypass",
+   "title": "Bleach Bypass",
+   "kind": "historical",
+   "decade": "1990s",
+   "chapter": null,
+   "era": "1990s",
+   "article": "/effect/bleach-bypass",
+   "resource": "/api/public/atlas/effects/bleach-bypass"
+  },
+  {
+   "slug": "blob-detection",
+   "title": "Blob Detection",
+   "kind": "digital",
+   "decade": null,
+   "chapter": 1,
+   "era": "01 Edge & Features",
+   "article": "/effect/blob-detection",
+   "resource": "/api/public/atlas/effects/blob-detection"
+  },
+  {
+   "slug": "block-glitch",
+   "title": "Block Glitch",
+   "kind": "digital",
+   "decade": null,
+   "chapter": 5,
+   "era": "05 Video & Glitch",
+   "article": "/effect/block-glitch",
+   "resource": "/api/public/atlas/effects/block-glitch"
+  },
+  {
+   "slug": "bloom",
+   "title": "Bloom",
+   "kind": "digital",
+   "decade": null,
+   "chapter": 6,
+   "era": "06 Space & Optics",
+   "article": "/effect/bloom",
+   "resource": "/api/public/atlas/effects/bloom"
+  },
+  {
+   "slug": "blue-noise-dither",
+   "title": "Blue-Noise Dither",
+   "kind": "digital",
+   "decade": null,
+   "chapter": 4,
+   "era": "04 Print & Dither",
+   "article": "/effect/blue-noise-dither",
+   "resource": "/api/public/atlas/effects/blue-noise-dither"
+  },
+  {
+   "slug": "bokeh",
+   "title": "Bokeh",
+   "kind": "historical",
+   "decade": "2010s",
+   "chapter": null,
+   "era": "2010s",
+   "article": "/effect/bokeh",
+   "resource": "/api/public/atlas/effects/bokeh"
+  },
+  {
+   "slug": "bounding-box-detection",
+   "title": "Bounding Box Detection",
+   "kind": "digital",
+   "decade": null,
+   "chapter": 2,
+   "era": "02 Masks & Control",
+   "article": "/effect/bounding-box-detection",
+   "resource": "/api/public/atlas/effects/bounding-box-detection"
+  },
+  {
+   "slug": "box-blur",
+   "title": "Box Blur",
+   "kind": "digital",
+   "decade": null,
+   "chapter": 7,
+   "era": "07 Filters & Motion",
+   "article": "/effect/box-blur",
+   "resource": "/api/public/atlas/effects/box-blur"
+  },
+  {
+   "slug": "brick-mosaic",
+   "title": "Brick Mosaic",
+   "kind": "digital",
+   "decade": null,
+   "chapter": 4,
+   "era": "04 Print & Dither",
+   "article": "/effect/brick-mosaic",
+   "resource": "/api/public/atlas/effects/brick-mosaic"
+  },
+  {
+   "slug": "bromoil-print",
+   "title": "Bromoil Print",
+   "kind": "historical",
+   "decade": "1900s",
+   "chapter": null,
+   "era": "1900s",
+   "article": "/effect/bromoil-print",
+   "resource": "/api/public/atlas/effects/bromoil-print"
+  },
+  {
+   "slug": "brulage",
+   "title": "Brûlage",
+   "kind": "historical",
+   "decade": "1940s",
+   "chapter": null,
+   "era": "1940s",
+   "article": "/effect/brulage",
+   "resource": "/api/public/atlas/effects/brulage"
+  },
+  {
+   "slug": "bullet-time",
+   "title": "Bullet Time",
+   "kind": "historical",
+   "decade": "1990s",
+   "chapter": null,
+   "era": "1990s",
+   "article": "/effect/bullet-time",
+   "resource": "/api/public/atlas/effects/bullet-time"
+  },
+  {
+   "slug": "bump-mapping",
+   "title": "Bump Mapping",
+   "kind": "historical",
+   "decade": "1970s",
+   "chapter": null,
+   "era": "1970s",
+   "article": "/effect/bump-mapping",
+   "resource": "/api/public/atlas/effects/bump-mapping"
+  },
+  {
+   "slug": "busby-berkeley-top-shot",
+   "title": "Busby Berkeley Top Shot",
+   "kind": "historical",
+   "decade": "1930s",
+   "chapter": null,
+   "era": "1930s",
+   "article": "/effect/busby-berkeley-top-shot",
+   "resource": "/api/public/atlas/effects/busby-berkeley-top-shot"
+  },
+  {
+   "slug": "calotype",
+   "title": "Calotype",
+   "kind": "historical",
+   "decade": "1840s",
+   "chapter": null,
+   "era": "1840s",
+   "article": "/effect/calotype",
+   "resource": "/api/public/atlas/effects/calotype"
+  },
+  {
+   "slug": "canny-edge-detection",
+   "title": "Canny Edge Detection",
+   "kind": "digital",
+   "decade": null,
+   "chapter": 1,
+   "era": "01 Edge & Features",
+   "article": "/effect/canny-edge-detection",
+   "resource": "/api/public/atlas/effects/canny-edge-detection"
+  },
+  {
+   "slug": "canvas-extension-schematic",
+   "title": "Canvas Extension",
+   "kind": "digital",
+   "decade": null,
+   "chapter": 8,
+   "era": "08 AI Pipelines",
+   "article": "/effect/canvas-extension-schematic",
+   "resource": "/api/public/atlas/effects/canvas-extension-schematic"
+  },
+  {
+   "slug": "carbon-print",
+   "title": "Carbon Print",
+   "kind": "historical",
+   "decade": "1860s",
+   "chapter": null,
+   "era": "1860s",
+   "article": "/effect/carbon-print",
+   "resource": "/api/public/atlas/effects/carbon-print"
+  },
+  {
+   "slug": "carte-de-visite",
+   "title": "Carte de Visite",
+   "kind": "historical",
+   "decade": "1850s",
+   "chapter": null,
+   "era": "1850s",
+   "article": "/effect/carte-de-visite",
+   "resource": "/api/public/atlas/effects/carte-de-visite"
+  },
+  {
+   "slug": "cel-animation",
+   "title": "Cel Animation",
+   "kind": "historical",
+   "decade": "1910s",
+   "chapter": null,
+   "era": "1910s",
+   "article": "/effect/cel-animation",
+   "resource": "/api/public/atlas/effects/cel-animation"
+  },
+  {
+   "slug": "cel-shading",
+   "title": "Cel Shading",
+   "kind": "historical",
+   "decade": "2000s",
+   "chapter": null,
+   "era": "2000s",
+   "article": "/effect/cel-shading",
+   "resource": "/api/public/atlas/effects/cel-shading"
+  },
+  {
+   "slug": "chan-vese-level-set",
+   "title": "Chan–Vese Level Set",
+   "kind": "digital",
+   "decade": null,
+   "chapter": 2,
+   "era": "02 Masks & Control",
+   "article": "/effect/chan-vese-level-set",
+   "resource": "/api/public/atlas/effects/chan-vese-level-set"
+  },
+  {
+   "slug": "channel-mixer",
+   "title": "Channel Mixer",
+   "kind": "digital",
+   "decade": null,
+   "chapter": 3,
+   "era": "03 Color & Quantization",
+   "article": "/effect/channel-mixer",
+   "resource": "/api/public/atlas/effects/channel-mixer"
+  },
+  {
+   "slug": "charcoal-contour",
+   "title": "Charcoal Contours",
+   "kind": "digital",
+   "decade": null,
+   "chapter": 4,
+   "era": "04 Print & Dither",
+   "article": "/effect/charcoal-contour",
+   "resource": "/api/public/atlas/effects/charcoal-contour"
+  },
+  {
+   "slug": "chemigram",
+   "title": "Chemigram",
+   "kind": "historical",
+   "decade": "1950s",
+   "chapter": null,
+   "era": "1950s",
+   "article": "/effect/chemigram",
+   "resource": "/api/public/atlas/effects/chemigram"
+  },
+  {
+   "slug": "chroma-key",
+   "title": "Chroma Key",
+   "kind": "historical",
+   "decade": "1970s",
+   "chapter": null,
+   "era": "1970s",
+   "article": "/effect/chroma-key",
+   "resource": "/api/public/atlas/effects/chroma-key"
+  },
+  {
+   "slug": "chroma-subsampling",
+   "title": "Chroma Subsampling",
+   "kind": "digital",
+   "decade": null,
+   "chapter": 5,
+   "era": "05 Video & Glitch",
+   "article": "/effect/chroma-subsampling",
+   "resource": "/api/public/atlas/effects/chroma-subsampling"
+  },
+  {
+   "slug": "chromadepth-3d",
+   "title": "ChromaDepth 3D",
+   "kind": "historical",
+   "decade": "1990s",
+   "chapter": null,
+   "era": "1990s",
+   "article": "/effect/chromadepth-3d",
+   "resource": "/api/public/atlas/effects/chromadepth-3d"
+  },
+  {
+   "slug": "chromatic-aberration",
+   "title": "Chromatic Aberration",
+   "kind": "digital",
+   "decade": null,
+   "chapter": 5,
+   "era": "05 Video & Glitch",
+   "article": "/effect/chromatic-aberration",
+   "resource": "/api/public/atlas/effects/chromatic-aberration"
+  },
+  {
+   "slug": "chromolithography",
+   "title": "Chromolithography",
+   "kind": "historical",
+   "decade": "1870s",
+   "chapter": null,
+   "era": "1870s",
+   "article": "/effect/chromolithography",
+   "resource": "/api/public/atlas/effects/chromolithography"
+  },
+  {
+   "slug": "chronophotography",
+   "title": "Chronophotography",
+   "kind": "historical",
+   "decade": "1880s",
+   "chapter": null,
+   "era": "1880s",
+   "article": "/effect/chronophotography",
+   "resource": "/api/public/atlas/effects/chronophotography"
+  },
+  {
+   "slug": "cinemagraph",
+   "title": "Cinemagraph",
+   "kind": "historical",
+   "decade": "2010s",
+   "chapter": null,
+   "era": "2010s",
+   "article": "/effect/cinemagraph",
+   "resource": "/api/public/atlas/effects/cinemagraph"
+  },
+  {
+   "slug": "cinerama",
+   "title": "Cinerama",
+   "kind": "historical",
+   "decade": "1950s",
+   "chapter": null,
+   "era": "1950s",
+   "article": "/effect/cinerama",
+   "resource": "/api/public/atlas/effects/cinerama"
+  },
+  {
+   "slug": "circle-packing-mosaic",
+   "title": "Circle Packing Mosaic",
+   "kind": "digital",
+   "decade": null,
+   "chapter": 4,
+   "era": "04 Print & Dither",
+   "article": "/effect/circle-packing-mosaic",
+   "resource": "/api/public/atlas/effects/circle-packing-mosaic"
+  },
+  {
+   "slug": "clahe-local-contrast",
+   "title": "CLAHE Local Contrast",
+   "kind": "digital",
+   "decade": null,
+   "chapter": 1,
+   "era": "01 Edge & Features",
+   "article": "/effect/clahe-local-contrast",
+   "resource": "/api/public/atlas/effects/clahe-local-contrast"
+  },
+  {
+   "slug": "classical-image-inpainting",
+   "title": "Classical Image Inpainting",
+   "kind": "digital",
+   "decade": null,
+   "chapter": 7,
+   "era": "07 Filters & Motion",
+   "article": "/effect/classical-image-inpainting",
+   "resource": "/api/public/atlas/effects/classical-image-inpainting"
+  },
+  {
+   "slug": "cliche-verre",
+   "title": "Cliché Verre",
+   "kind": "historical",
+   "decade": "1850s",
+   "chapter": null,
+   "era": "1850s",
+   "article": "/effect/cliche-verre",
+   "resource": "/api/public/atlas/effects/cliche-verre"
+  },
+  {
+   "slug": "collotype",
+   "title": "Collotype",
+   "kind": "historical",
+   "decade": "1870s",
+   "chapter": null,
+   "era": "1870s",
+   "article": "/effect/collotype",
+   "resource": "/api/public/atlas/effects/collotype"
+  },
+  {
+   "slug": "color-channel-noise",
+   "title": "Color Channel Noise",
+   "kind": "digital",
+   "decade": null,
+   "chapter": 5,
+   "era": "05 Video & Glitch",
+   "article": "/effect/color-channel-noise",
+   "resource": "/api/public/atlas/effects/color-channel-noise"
+  },
+  {
+   "slug": "color-inversion",
+   "title": "Color Inversion",
+   "kind": "digital",
+   "decade": null,
+   "chapter": 3,
+   "era": "03 Color & Quantization",
+   "article": "/effect/color-inversion",
+   "resource": "/api/public/atlas/effects/color-inversion"
+  },
+  {
+   "slug": "color-negative",
+   "title": "Color Negative",
+   "kind": "digital",
+   "decade": null,
+   "chapter": 3,
+   "era": "03 Color & Quantization",
+   "article": "/effect/color-negative",
+   "resource": "/api/public/atlas/effects/color-negative"
+  },
+  {
+   "slug": "color-blindness-simulation",
+   "title": "Color-Blindness Simulation",
+   "kind": "digital",
+   "decade": null,
+   "chapter": 3,
+   "era": "03 Color & Quantization",
+   "article": "/effect/color-blindness-simulation",
+   "resource": "/api/public/atlas/effects/color-blindness-simulation"
+  },
+  {
+   "slug": "combination-printing",
+   "title": "Combination Printing",
+   "kind": "historical",
+   "decade": "1850s",
+   "chapter": null,
+   "era": "1850s",
+   "article": "/effect/combination-printing",
+   "resource": "/api/public/atlas/effects/combination-printing"
+  },
+  {
+   "slug": "composite-portraiture",
+   "title": "Composite Portraiture",
+   "kind": "historical",
+   "decade": "1870s",
+   "chapter": null,
+   "era": "1870s",
+   "article": "/effect/composite-portraiture",
+   "resource": "/api/public/atlas/effects/composite-portraiture"
+  },
+  {
+   "slug": "computational-night-mode",
+   "title": "Computational Night Mode",
+   "kind": "historical",
+   "decade": "2010s",
+   "chapter": null,
+   "era": "2010s",
+   "article": "/effect/computational-night-mode",
+   "resource": "/api/public/atlas/effects/computational-night-mode"
+  },
+  {
+   "slug": "connected-components",
+   "title": "Connected Components",
+   "kind": "digital",
+   "decade": null,
+   "chapter": 2,
+   "era": "02 Masks & Control",
+   "article": "/effect/connected-components",
+   "resource": "/api/public/atlas/effects/connected-components"
+  },
+  {
+   "slug": "contour-extraction",
+   "title": "Contour Extraction",
+   "kind": "digital",
+   "decade": null,
+   "chapter": 1,
+   "era": "01 Edge & Features",
+   "article": "/effect/contour-extraction",
+   "resource": "/api/public/atlas/effects/contour-extraction"
+  },
+  {
+   "slug": "controlnet-conditioning",
+   "title": "ControlNet Conditioning",
+   "kind": "digital",
+   "decade": null,
+   "chapter": 8,
+   "era": "08 AI Pipelines",
+   "article": "/effect/controlnet-conditioning",
+   "resource": "/api/public/atlas/effects/controlnet-conditioning"
+  },
+  {
+   "slug": "convex-hull-mask",
+   "title": "Convex Hull Mask",
+   "kind": "digital",
+   "decade": null,
+   "chapter": 2,
+   "era": "02 Masks & Control",
+   "article": "/effect/convex-hull-mask",
+   "resource": "/api/public/atlas/effects/convex-hull-mask"
+  },
+  {
+   "slug": "conways-game-of-life",
+   "title": "Conway's Game of Life",
+   "kind": "historical",
+   "decade": "1970s",
+   "chapter": null,
+   "era": "1970s",
+   "article": "/effect/conways-game-of-life",
+   "resource": "/api/public/atlas/effects/conways-game-of-life"
+  },
+  {
+   "slug": "crash-zoom",
+   "title": "Crash Zoom",
+   "kind": "historical",
+   "decade": "1960s",
+   "chapter": null,
+   "era": "1960s",
+   "article": "/effect/crash-zoom",
+   "resource": "/api/public/atlas/effects/crash-zoom"
+  },
+  {
+   "slug": "cross-processing",
+   "title": "Cross Processing",
+   "kind": "historical",
+   "decade": "1990s",
+   "chapter": null,
+   "era": "1990s",
+   "article": "/effect/cross-processing",
+   "resource": "/api/public/atlas/effects/cross-processing"
+  },
+  {
+   "slug": "cross-stitch-pattern",
+   "title": "Cross-Stitch Pattern",
+   "kind": "digital",
+   "decade": null,
+   "chapter": 4,
+   "era": "04 Print & Dither",
+   "article": "/effect/cross-stitch-pattern",
+   "resource": "/api/public/atlas/effects/cross-stitch-pattern"
+  },
+  {
+   "slug": "crosshatching",
+   "title": "Crosshatching",
+   "kind": "digital",
+   "decade": null,
+   "chapter": 4,
+   "era": "04 Print & Dither",
+   "article": "/effect/crosshatching",
+   "resource": "/api/public/atlas/effects/crosshatching"
+  },
+  {
+   "slug": "crowd-simulation",
+   "title": "Crowd Simulation",
+   "kind": "historical",
+   "decade": "2000s",
+   "chapter": null,
+   "era": "2000s",
+   "article": "/effect/crowd-simulation",
+   "resource": "/api/public/atlas/effects/crowd-simulation"
+  },
+  {
+   "slug": "crt-scanlines",
+   "title": "CRT Scanlines",
+   "kind": "historical",
+   "decade": "1980s",
+   "chapter": null,
+   "era": "1980s",
+   "article": "/effect/crt-scanlines",
+   "resource": "/api/public/atlas/effects/crt-scanlines"
+  },
+  {
+   "slug": "crystal-ball-refraction",
+   "title": "Crystal Ball Refraction",
+   "kind": "digital",
+   "decade": null,
+   "chapter": 6,
+   "era": "06 Space & Optics",
+   "article": "/effect/crystal-ball-refraction",
+   "resource": "/api/public/atlas/effects/crystal-ball-refraction"
+  },
+  {
+   "slug": "crystoleum",
+   "title": "Crystoleum",
+   "kind": "historical",
+   "decade": "1880s",
+   "chapter": null,
+   "era": "1880s",
+   "article": "/effect/crystoleum",
+   "resource": "/api/public/atlas/effects/crystoleum"
+  },
+  {
+   "slug": "cyanotype",
+   "title": "Cyanotype",
+   "kind": "historical",
+   "decade": "1840s",
+   "chapter": null,
+   "era": "1840s",
+   "article": "/effect/cyanotype",
+   "resource": "/api/public/atlas/effects/cyanotype"
+  },
+  {
+   "slug": "cyanotype-simulation",
+   "title": "Cyanotype Simulation",
+   "kind": "digital",
+   "decade": null,
+   "chapter": 3,
+   "era": "03 Color & Quantization",
+   "article": "/effect/cyanotype-simulation",
+   "resource": "/api/public/atlas/effects/cyanotype-simulation"
+  },
+  {
+   "slug": "cymatics",
+   "title": "Cymatics",
+   "kind": "historical",
+   "decade": "1960s",
+   "chapter": null,
+   "era": "1960s",
+   "article": "/effect/cymatics",
+   "resource": "/api/public/atlas/effects/cymatics"
+  },
+  {
+   "slug": "daguerreotype",
+   "title": "Daguerreotype",
+   "kind": "historical",
+   "decade": "1830s",
+   "chapter": null,
+   "era": "1830s",
+   "article": "/effect/daguerreotype",
+   "resource": "/api/public/atlas/effects/daguerreotype"
+  },
+  {
+   "slug": "dark-channel-dehaze",
+   "title": "Dark Channel Dehaze",
+   "kind": "digital",
+   "decade": null,
+   "chapter": 7,
+   "era": "07 Filters & Motion",
+   "article": "/effect/dark-channel-dehaze",
+   "resource": "/api/public/atlas/effects/dark-channel-dehaze"
+  },
+  {
+   "slug": "databending",
+   "title": "Databending",
+   "kind": "historical",
+   "decade": "2000s",
+   "chapter": null,
+   "era": "2000s",
+   "article": "/effect/databending",
+   "resource": "/api/public/atlas/effects/databending"
+  },
+  {
+   "slug": "datamoshing",
+   "title": "Datamoshing",
+   "kind": "historical",
+   "decade": "2000s",
+   "chapter": null,
+   "era": "2000s",
+   "article": "/effect/datamoshing",
+   "resource": "/api/public/atlas/effects/datamoshing"
+  },
+  {
+   "slug": "day-for-night",
+   "title": "Day for Night",
+   "kind": "historical",
+   "decade": "1930s",
+   "chapter": null,
+   "era": "1930s",
+   "article": "/effect/day-for-night",
+   "resource": "/api/public/atlas/effects/day-for-night"
+  },
+  {
+   "slug": "decalcomania",
+   "title": "Decalcomania",
+   "kind": "historical",
+   "decade": "1930s",
+   "chapter": null,
+   "era": "1930s",
+   "article": "/effect/decalcomania",
+   "resource": "/api/public/atlas/effects/decalcomania"
+  },
+  {
+   "slug": "decorrelation-stretch",
+   "title": "Decorrelation Stretch",
+   "kind": "digital",
+   "decade": null,
+   "chapter": 3,
+   "era": "03 Color & Quantization",
+   "article": "/effect/decorrelation-stretch",
+   "resource": "/api/public/atlas/effects/decorrelation-stretch"
+  },
+  {
+   "slug": "deep-focus-photography",
+   "title": "Deep Focus",
+   "kind": "historical",
+   "decade": "1940s",
+   "chapter": null,
+   "era": "1940s",
+   "article": "/effect/deep-focus-photography",
+   "resource": "/api/public/atlas/effects/deep-focus-photography"
+  },
+  {
+   "slug": "deep-fried-meme",
+   "title": "Deep-Fried Meme",
+   "kind": "historical",
+   "decade": "2010s",
+   "chapter": null,
+   "era": "2010s",
+   "article": "/effect/deep-fried-meme",
+   "resource": "/api/public/atlas/effects/deep-fried-meme"
+  },
+  {
+   "slug": "deepdream",
+   "title": "DeepDream",
+   "kind": "historical",
+   "decade": "2010s",
+   "chapter": null,
+   "era": "2010s",
+   "article": "/effect/deepdream",
+   "resource": "/api/public/atlas/effects/deepdream"
+  },
+  {
+   "slug": "deepfake",
+   "title": "Deepfake",
+   "kind": "historical",
+   "decade": "2010s",
+   "chapter": null,
+   "era": "2010s",
+   "article": "/effect/deepfake",
+   "resource": "/api/public/atlas/effects/deepfake"
+  },
+  {
+   "slug": "delaunay-triangle-mosaic",
+   "title": "Delaunay Triangle Mosaic",
+   "kind": "digital",
+   "decade": null,
+   "chapter": 4,
+   "era": "04 Print & Dither",
+   "article": "/effect/delaunay-triangle-mosaic",
+   "resource": "/api/public/atlas/effects/delaunay-triangle-mosaic"
+  },
+  {
+   "slug": "depth-map-portrait",
+   "title": "Depth-Map Portrait",
+   "kind": "historical",
+   "decade": "2010s",
+   "chapter": null,
+   "era": "2010s",
+   "article": "/effect/depth-map-portrait",
+   "resource": "/api/public/atlas/effects/depth-map-portrait"
+  },
+  {
+   "slug": "difference-of-gaussians",
+   "title": "Difference of Gaussians",
+   "kind": "digital",
+   "decade": null,
+   "chapter": 1,
+   "era": "01 Edge & Features",
+   "article": "/effect/difference-of-gaussians",
+   "resource": "/api/public/atlas/effects/difference-of-gaussians"
+  },
+  {
+   "slug": "digital-color-grading",
+   "title": "Digital Color Grading",
+   "kind": "historical",
+   "decade": "2000s",
+   "chapter": null,
+   "era": "2000s",
+   "article": "/effect/digital-color-grading",
+   "resource": "/api/public/atlas/effects/digital-color-grading"
+  },
+  {
+   "slug": "digital-de-aging",
+   "title": "Digital De-Aging",
+   "kind": "historical",
+   "decade": "2010s",
+   "chapter": null,
+   "era": "2010s",
+   "article": "/effect/digital-de-aging",
+   "resource": "/api/public/atlas/effects/digital-de-aging"
+  },
+  {
+   "slug": "digital-video-effects",
+   "title": "Digital Video Effects",
+   "kind": "historical",
+   "decade": "1980s",
+   "chapter": null,
+   "era": "1980s",
+   "article": "/effect/digital-video-effects",
+   "resource": "/api/public/atlas/effects/digital-video-effects"
+  },
+  {
+   "slug": "diorama-light-change",
+   "title": "Diorama Light Change",
+   "kind": "historical",
+   "decade": "1820s",
+   "chapter": null,
+   "era": "1820s",
+   "article": "/effect/diorama-light-change",
+   "resource": "/api/public/atlas/effects/diorama-light-change"
+  },
+  {
+   "slug": "direct-animation-on-film",
+   "title": "Direct Animation on Film",
+   "kind": "historical",
+   "decade": "1930s",
+   "chapter": null,
+   "era": "1930s",
+   "article": "/effect/direct-animation-on-film",
+   "resource": "/api/public/atlas/effects/direct-animation-on-film"
+  },
+  {
+   "slug": "displacement-map",
+   "title": "Displacement Map",
+   "kind": "digital",
+   "decade": null,
+   "chapter": 6,
+   "era": "06 Space & Optics",
+   "article": "/effect/displacement-map",
+   "resource": "/api/public/atlas/effects/displacement-map"
+  },
+  {
+   "slug": "displacement-mapping",
+   "title": "Displacement Mapping",
+   "kind": "historical",
+   "decade": "1990s",
+   "chapter": null,
+   "era": "1990s",
+   "article": "/effect/displacement-mapping",
+   "resource": "/api/public/atlas/effects/displacement-mapping"
+  },
+  {
+   "slug": "dissolve",
+   "title": "Dissolve",
+   "kind": "historical",
+   "decade": "1890s",
+   "chapter": null,
+   "era": "1890s",
+   "article": "/effect/dissolve",
+   "resource": "/api/public/atlas/effects/dissolve"
+  },
+  {
+   "slug": "dissolving-views",
+   "title": "Dissolving Views",
+   "kind": "historical",
+   "decade": "1840s",
+   "chapter": null,
+   "era": "1840s",
+   "article": "/effect/dissolving-views",
+   "resource": "/api/public/atlas/effects/dissolving-views"
+  },
+  {
+   "slug": "distance-fog",
+   "title": "Distance Fog",
+   "kind": "historical",
+   "decade": "1990s",
+   "chapter": null,
+   "era": "1990s",
+   "article": "/effect/distance-fog",
+   "resource": "/api/public/atlas/effects/distance-fog"
+  },
+  {
+   "slug": "distance-transform",
+   "title": "Distance Transform",
+   "kind": "digital",
+   "decade": null,
+   "chapter": 2,
+   "era": "02 Masks & Control",
+   "article": "/effect/distance-transform",
+   "resource": "/api/public/atlas/effects/distance-transform"
+  },
+  {
+   "slug": "distortion-photography",
+   "title": "Distortion Photography",
+   "kind": "historical",
+   "decade": "1930s",
+   "chapter": null,
+   "era": "1930s",
+   "article": "/effect/distortion-photography",
+   "resource": "/api/public/atlas/effects/distortion-photography"
+  },
+  {
+   "slug": "dolly-zoom",
+   "title": "Dolly Zoom",
+   "kind": "historical",
+   "decade": "1950s",
+   "chapter": null,
+   "era": "1950s",
+   "article": "/effect/dolly-zoom",
+   "resource": "/api/public/atlas/effects/dolly-zoom"
+  },
+  {
+   "slug": "dot-matrix-printout",
+   "title": "Dot-Matrix Printout",
+   "kind": "historical",
+   "decade": "1970s",
+   "chapter": null,
+   "era": "1970s",
+   "article": "/effect/dot-matrix-printout",
+   "resource": "/api/public/atlas/effects/dot-matrix-printout"
+  },
+  {
+   "slug": "double-exposure",
+   "title": "Double Exposure",
+   "kind": "historical",
+   "decade": "1860s",
+   "chapter": null,
+   "era": "1860s",
+   "article": "/effect/double-exposure",
+   "resource": "/api/public/atlas/effects/double-exposure"
+  },
+  {
+   "slug": "droste-recursion",
+   "title": "Droste Recursion",
+   "kind": "digital",
+   "decade": null,
+   "chapter": 6,
+   "era": "06 Space & Optics",
+   "article": "/effect/droste-recursion",
+   "resource": "/api/public/atlas/effects/droste-recursion"
+  },
+  {
+   "slug": "dunning-process",
+   "title": "Dunning Process",
+   "kind": "historical",
+   "decade": "1920s",
+   "chapter": null,
+   "era": "1920s",
+   "article": "/effect/dunning-process",
+   "resource": "/api/public/atlas/effects/dunning-process"
+  },
+  {
+   "slug": "duotone",
+   "title": "Duotone",
+   "kind": "historical",
+   "decade": "2010s",
+   "chapter": null,
+   "era": "2010s",
+   "article": "/effect/duotone",
+   "resource": "/api/public/atlas/effects/duotone"
+  },
+  {
+   "slug": "duotone-mapping",
+   "title": "Duotone Mapping",
+   "kind": "digital",
+   "decade": null,
+   "chapter": 3,
+   "era": "03 Color & Quantization",
+   "article": "/effect/duotone-mapping",
+   "resource": "/api/public/atlas/effects/duotone-mapping"
+  },
+  {
+   "slug": "dutch-angle",
+   "title": "Dutch Angle",
+   "kind": "historical",
+   "decade": "1940s",
+   "chapter": null,
+   "era": "1940s",
+   "article": "/effect/dutch-angle",
+   "resource": "/api/public/atlas/effects/dutch-angle"
+  },
+  {
+   "slug": "dynamation",
+   "title": "Dynamation",
+   "kind": "historical",
+   "decade": "1950s",
+   "chapter": null,
+   "era": "1950s",
+   "article": "/effect/dynamation",
+   "resource": "/api/public/atlas/effects/dynamation"
+  },
+  {
+   "slug": "emboss",
+   "title": "Emboss",
+   "kind": "historical",
+   "decade": "2000s",
+   "chapter": null,
+   "era": "2000s",
+   "article": "/effect/emboss",
+   "resource": "/api/public/atlas/effects/emboss"
+  },
+  {
+   "slug": "emboss-2",
+   "title": "Embossed Relief",
+   "kind": "digital",
+   "decade": null,
+   "chapter": 4,
+   "era": "04 Print & Dither",
+   "article": "/effect/emboss-2",
+   "resource": "/api/public/atlas/effects/emboss-2"
+  },
+  {
+   "slug": "false-color-infrared",
+   "title": "False-Color Infrared",
+   "kind": "historical",
+   "decade": "1960s",
+   "chapter": null,
+   "era": "1960s",
+   "article": "/effect/false-color-infrared",
+   "resource": "/api/public/atlas/effects/false-color-infrared"
+  },
+  {
+   "slug": "fast-corners",
+   "title": "FAST Corners",
+   "kind": "digital",
+   "decade": null,
+   "chapter": 1,
+   "era": "01 Edge & Features",
+   "article": "/effect/fast-corners",
+   "resource": "/api/public/atlas/effects/fast-corners"
+  },
+  {
+   "slug": "film-colorization",
+   "title": "Film Colorization",
+   "kind": "historical",
+   "decade": "1980s",
+   "chapter": null,
+   "era": "1980s",
+   "article": "/effect/film-colorization",
+   "resource": "/api/public/atlas/effects/film-colorization"
+  },
+  {
+   "slug": "film-grain",
+   "title": "Film Grain",
+   "kind": "historical",
+   "decade": "1960s",
+   "chapter": null,
+   "era": "1960s",
+   "article": "/effect/film-grain",
+   "resource": "/api/public/atlas/effects/film-grain"
+  },
+  {
+   "slug": "film-noir-lighting",
+   "title": "Film Noir Lighting",
+   "kind": "historical",
+   "decade": "1940s",
+   "chapter": null,
+   "era": "1940s",
+   "article": "/effect/film-noir-lighting",
+   "resource": "/api/public/atlas/effects/film-noir-lighting"
+  },
+  {
+   "slug": "film-tinting",
+   "title": "Film Tinting",
+   "kind": "historical",
+   "decade": "1900s",
+   "chapter": null,
+   "era": "1900s",
+   "article": "/effect/film-tinting",
+   "resource": "/api/public/atlas/effects/film-tinting"
+  },
+  {
+   "slug": "fisheye-distortion",
+   "title": "Fisheye Distortion",
+   "kind": "digital",
+   "decade": null,
+   "chapter": 6,
+   "era": "06 Space & Optics",
+   "article": "/effect/fisheye-distortion",
+   "resource": "/api/public/atlas/effects/fisheye-distortion"
+  },
+  {
+   "slug": "fisheye-lens",
+   "title": "Fisheye Lens",
+   "kind": "historical",
+   "decade": "1960s",
+   "chapter": null,
+   "era": "1960s",
+   "article": "/effect/fisheye-lens",
+   "resource": "/api/public/atlas/effects/fisheye-lens"
+  },
+  {
+   "slug": "flash-powder-photography",
+   "title": "Flash Powder Photography",
+   "kind": "historical",
+   "decade": "1880s",
+   "chapter": null,
+   "era": "1880s",
+   "article": "/effect/flash-powder-photography",
+   "resource": "/api/public/atlas/effects/flash-powder-photography"
+  },
+  {
+   "slug": "flat-design",
+   "title": "Flat Design",
+   "kind": "historical",
+   "decade": "2010s",
+   "chapter": null,
+   "era": "2010s",
+   "article": "/effect/flat-design",
+   "resource": "/api/public/atlas/effects/flat-design"
+  },
+  {
+   "slug": "flicker-film",
+   "title": "Flicker Film",
+   "kind": "historical",
+   "decade": "1960s",
+   "chapter": null,
+   "era": "1960s",
+   "article": "/effect/flicker-film",
+   "resource": "/api/public/atlas/effects/flicker-film"
+  },
+  {
+   "slug": "flip-book",
+   "title": "Flip Book",
+   "kind": "historical",
+   "decade": "1860s",
+   "chapter": null,
+   "era": "1860s",
+   "article": "/effect/flip-book",
+   "resource": "/api/public/atlas/effects/flip-book"
+  },
+  {
+   "slug": "flood-fill",
+   "title": "Flood Fill",
+   "kind": "digital",
+   "decade": null,
+   "chapter": 2,
+   "era": "02 Masks & Control",
+   "article": "/effect/flood-fill",
+   "resource": "/api/public/atlas/effects/flood-fill"
+  },
+  {
+   "slug": "floydsteinberg-dither",
+   "title": "Floyd–Steinberg Dither",
+   "kind": "digital",
+   "decade": null,
+   "chapter": 4,
+   "era": "04 Print & Dither",
+   "article": "/effect/floydsteinberg-dither",
+   "resource": "/api/public/atlas/effects/floydsteinberg-dither"
+  },
+  {
+   "slug": "fluid-simulation",
+   "title": "Fluid Simulation",
+   "kind": "historical",
+   "decade": "2000s",
+   "chapter": null,
+   "era": "2000s",
+   "article": "/effect/fluid-simulation",
+   "resource": "/api/public/atlas/effects/fluid-simulation"
+  },
+  {
+   "slug": "focus-stacking",
+   "title": "Focus Stacking",
+   "kind": "historical",
+   "decade": "2000s",
+   "chapter": null,
+   "era": "2000s",
+   "article": "/effect/focus-stacking",
+   "resource": "/api/public/atlas/effects/focus-stacking"
+  },
+  {
+   "slug": "forced-perspective",
+   "title": "Forced Perspective",
+   "kind": "historical",
+   "decade": "1950s",
+   "chapter": null,
+   "era": "1950s",
+   "article": "/effect/forced-perspective",
+   "resource": "/api/public/atlas/effects/forced-perspective"
+  },
+  {
+   "slug": "forward-diffusion-noising",
+   "title": "Forward Diffusion Noising",
+   "kind": "digital",
+   "decade": null,
+   "chapter": 8,
+   "era": "08 AI Pipelines",
+   "article": "/effect/forward-diffusion-noising",
+   "resource": "/api/public/atlas/effects/forward-diffusion-noising"
+  },
+  {
+   "slug": "fourier-high-pass-filter",
+   "title": "Fourier High-Pass Filter",
+   "kind": "digital",
+   "decade": null,
+   "chapter": 7,
+   "era": "07 Filters & Motion",
+   "article": "/effect/fourier-high-pass-filter",
+   "resource": "/api/public/atlas/effects/fourier-high-pass-filter"
+  },
+  {
+   "slug": "fourier-low-pass-filter",
+   "title": "Fourier Low-Pass Filter",
+   "kind": "digital",
+   "decade": null,
+   "chapter": 7,
+   "era": "07 Filters & Motion",
+   "article": "/effect/fourier-low-pass-filter",
+   "resource": "/api/public/atlas/effects/fourier-low-pass-filter"
+  },
+  {
+   "slug": "fourier-magnitude-spectrum",
+   "title": "Fourier Magnitude Spectrum",
+   "kind": "digital",
+   "decade": null,
+   "chapter": 7,
+   "era": "07 Filters & Motion",
+   "article": "/effect/fourier-magnitude-spectrum",
+   "resource": "/api/public/atlas/effects/fourier-magnitude-spectrum"
+  },
+  {
+   "slug": "fractal-flames",
+   "title": "Fractal Flames",
+   "kind": "historical",
+   "decade": "1990s",
+   "chapter": null,
+   "era": "1990s",
+   "article": "/effect/fractal-flames",
+   "resource": "/api/public/atlas/effects/fractal-flames"
+  },
+  {
+   "slug": "fractal-landscape",
+   "title": "Fractal Landscape",
+   "kind": "historical",
+   "decade": "1980s",
+   "chapter": null,
+   "era": "1980s",
+   "article": "/effect/fractal-landscape",
+   "resource": "/api/public/atlas/effects/fractal-landscape"
+  },
+  {
+   "slug": "frame-differencing",
+   "title": "Frame Differencing",
+   "kind": "digital",
+   "decade": null,
+   "chapter": 7,
+   "era": "07 Filters & Motion",
+   "article": "/effect/frame-differencing",
+   "resource": "/api/public/atlas/effects/frame-differencing"
+  },
+  {
+   "slug": "frame-interpolation",
+   "title": "Frame Interpolation",
+   "kind": "digital",
+   "decade": null,
+   "chapter": 8,
+   "era": "08 AI Pipelines",
+   "article": "/effect/frame-interpolation",
+   "resource": "/api/public/atlas/effects/frame-interpolation"
+  },
+  {
+   "slug": "frangi-ridge-filter",
+   "title": "Frangi Ridge Filter",
+   "kind": "digital",
+   "decade": null,
+   "chapter": 1,
+   "era": "01 Edge & Features",
+   "article": "/effect/frangi-ridge-filter",
+   "resource": "/api/public/atlas/effects/frangi-ridge-filter"
+  },
+  {
+   "slug": "freelensing",
+   "title": "Freelensing",
+   "kind": "historical",
+   "decade": "2010s",
+   "chapter": null,
+   "era": "2010s",
+   "article": "/effect/freelensing",
+   "resource": "/api/public/atlas/effects/freelensing"
+  },
+  {
+   "slug": "freeze-frame",
+   "title": "Freeze Frame",
+   "kind": "historical",
+   "decade": "1950s",
+   "chapter": null,
+   "era": "1950s",
+   "article": "/effect/freeze-frame",
+   "resource": "/api/public/atlas/effects/freeze-frame"
+  },
+  {
+   "slug": "front-projection",
+   "title": "Front Projection",
+   "kind": "historical",
+   "decade": "1960s",
+   "chapter": null,
+   "era": "1960s",
+   "article": "/effect/front-projection",
+   "resource": "/api/public/atlas/effects/front-projection"
+  },
+  {
+   "slug": "frosted-glass",
+   "title": "Frosted Glass",
+   "kind": "digital",
+   "decade": null,
+   "chapter": 6,
+   "era": "06 Space & Optics",
+   "article": "/effect/frosted-glass",
+   "resource": "/api/public/atlas/effects/frosted-glass"
+  },
+  {
+   "slug": "frutiger-aero",
+   "title": "Frutiger Aero",
+   "kind": "historical",
+   "decade": "2000s",
+   "chapter": null,
+   "era": "2000s",
+   "article": "/effect/frutiger-aero",
+   "resource": "/api/public/atlas/effects/frutiger-aero"
+  },
+  {
+   "slug": "fumage",
+   "title": "Fumage",
+   "kind": "historical",
+   "decade": "1930s",
+   "chapter": null,
+   "era": "1930s",
+   "article": "/effect/fumage",
+   "resource": "/api/public/atlas/effects/fumage"
+  },
+  {
+   "slug": "fur-simulation",
+   "title": "Fur Simulation",
+   "kind": "historical",
+   "decade": "2000s",
+   "chapter": null,
+   "era": "2000s",
+   "article": "/effect/fur-simulation",
+   "resource": "/api/public/atlas/effects/fur-simulation"
+  },
+  {
+   "slug": "gabor-filter-bank",
+   "title": "Gabor Filter Bank",
+   "kind": "digital",
+   "decade": null,
+   "chapter": 1,
+   "era": "01 Edge & Features",
+   "article": "/effect/gabor-filter-bank",
+   "resource": "/api/public/atlas/effects/gabor-filter-bank"
+  },
+  {
+   "slug": "gamma-curve",
+   "title": "Gamma Curve",
+   "kind": "digital",
+   "decade": null,
+   "chapter": 3,
+   "era": "03 Color & Quantization",
+   "article": "/effect/gamma-curve",
+   "resource": "/api/public/atlas/effects/gamma-curve"
+  },
+  {
+   "slug": "gan-portraits",
+   "title": "GAN Portraits",
+   "kind": "historical",
+   "decade": "2010s",
+   "chapter": null,
+   "era": "2010s",
+   "article": "/effect/gan-portraits",
+   "resource": "/api/public/atlas/effects/gan-portraits"
+  },
+  {
+   "slug": "gaussian-blur",
+   "title": "Gaussian Blur",
+   "kind": "digital",
+   "decade": null,
+   "chapter": 7,
+   "era": "07 Filters & Motion",
+   "article": "/effect/gaussian-blur",
+   "resource": "/api/public/atlas/effects/gaussian-blur"
+  },
+  {
+   "slug": "gaussian-pyramid",
+   "title": "Gaussian Pyramid",
+   "kind": "digital",
+   "decade": null,
+   "chapter": 1,
+   "era": "01 Edge & Features",
+   "article": "/effect/gaussian-pyramid",
+   "resource": "/api/public/atlas/effects/gaussian-pyramid"
+  },
+  {
+   "slug": "generative-image-to-video",
+   "title": "Generative Image-to-Video",
+   "kind": "historical",
+   "decade": "2020s",
+   "chapter": null,
+   "era": "2020s",
+   "article": "/effect/generative-image-to-video",
+   "resource": "/api/public/atlas/effects/generative-image-to-video"
+  },
+  {
+   "slug": "generative-inpainting",
+   "title": "Generative Inpainting",
+   "kind": "historical",
+   "decade": "2020s",
+   "chapter": null,
+   "era": "2020s",
+   "article": "/effect/generative-inpainting",
+   "resource": "/api/public/atlas/effects/generative-inpainting"
+  },
+  {
+   "slug": "generative-outpainting",
+   "title": "Generative Outpainting",
+   "kind": "historical",
+   "decade": "2020s",
+   "chapter": null,
+   "era": "2020s",
+   "article": "/effect/generative-outpainting",
+   "resource": "/api/public/atlas/effects/generative-outpainting"
+  },
+  {
+   "slug": "glass-shot",
+   "title": "Glass Shot",
+   "kind": "historical",
+   "decade": "1900s",
+   "chapter": null,
+   "era": "1900s",
+   "article": "/effect/glass-shot",
+   "resource": "/api/public/atlas/effects/glass-shot"
+  },
+  {
+   "slug": "go-motion",
+   "title": "Go Motion",
+   "kind": "historical",
+   "decade": "1980s",
+   "chapter": null,
+   "era": "1980s",
+   "article": "/effect/go-motion",
+   "resource": "/api/public/atlas/effects/go-motion"
+  },
+  {
+   "slug": "gouraud-shading",
+   "title": "Gouraud Shading",
+   "kind": "historical",
+   "decade": "1970s",
+   "chapter": null,
+   "era": "1970s",
+   "article": "/effect/gouraud-shading",
+   "resource": "/api/public/atlas/effects/gouraud-shading"
+  },
+  {
+   "slug": "grabcut-mask",
+   "title": "GrabCut Mask",
+   "kind": "digital",
+   "decade": null,
+   "chapter": 2,
+   "era": "02 Masks & Control",
+   "article": "/effect/grabcut-mask",
+   "resource": "/api/public/atlas/effects/grabcut-mask"
+  },
+  {
+   "slug": "gradient-map",
+   "title": "Gradient Map",
+   "kind": "historical",
+   "decade": "2010s",
+   "chapter": null,
+   "era": "2010s",
+   "article": "/effect/gradient-map",
+   "resource": "/api/public/atlas/effects/gradient-map"
+  },
+  {
+   "slug": "graduated-filter",
+   "title": "Graduated Filter",
+   "kind": "historical",
+   "decade": "1970s",
+   "chapter": null,
+   "era": "1970s",
+   "article": "/effect/graduated-filter",
+   "resource": "/api/public/atlas/effects/graduated-filter"
+  },
+  {
+   "slug": "graph-segmentation",
+   "title": "Graph Segmentation",
+   "kind": "digital",
+   "decade": null,
+   "chapter": 2,
+   "era": "02 Masks & Control",
+   "article": "/effect/graph-segmentation",
+   "resource": "/api/public/atlas/effects/graph-segmentation"
+  },
+  {
+   "slug": "grunge-typography",
+   "title": "Grunge Typography",
+   "kind": "historical",
+   "decade": "1990s",
+   "chapter": null,
+   "era": "1990s",
+   "article": "/effect/grunge-typography",
+   "resource": "/api/public/atlas/effects/grunge-typography"
+  },
+  {
+   "slug": "gum-bichromate",
+   "title": "Gum Bichromate",
+   "kind": "historical",
+   "decade": "1890s",
+   "chapter": null,
+   "era": "1890s",
+   "article": "/effect/gum-bichromate",
+   "resource": "/api/public/atlas/effects/gum-bichromate"
+  },
+  {
+   "slug": "halation",
+   "title": "Halation",
+   "kind": "historical",
+   "decade": "2010s",
+   "chapter": null,
+   "era": "2010s",
+   "article": "/effect/halation",
+   "resource": "/api/public/atlas/effects/halation"
+  },
+  {
+   "slug": "halftone",
+   "title": "Halftone",
+   "kind": "historical",
+   "decade": "1880s",
+   "chapter": null,
+   "era": "1880s",
+   "article": "/effect/halftone",
+   "resource": "/api/public/atlas/effects/halftone"
+  },
+  {
+   "slug": "halftone-dot-screen",
+   "title": "Halftone Dot Screen",
+   "kind": "digital",
+   "decade": null,
+   "chapter": 4,
+   "era": "04 Print & Dither",
+   "article": "/effect/halftone-dot-screen",
+   "resource": "/api/public/atlas/effects/halftone-dot-screen"
+  },
+  {
+   "slug": "hand-coloring",
+   "title": "Hand Coloring",
+   "kind": "historical",
+   "decade": "1860s",
+   "chapter": null,
+   "era": "1860s",
+   "article": "/effect/hand-coloring",
+   "resource": "/api/public/atlas/effects/hand-coloring"
+  },
+  {
+   "slug": "harmonograph",
+   "title": "Harmonograph",
+   "kind": "historical",
+   "decade": "1840s",
+   "chapter": null,
+   "era": "1840s",
+   "article": "/effect/harmonograph",
+   "resource": "/api/public/atlas/effects/harmonograph"
+  },
+  {
+   "slug": "harris-corner-detection",
+   "title": "Harris Corner Detection",
+   "kind": "digital",
+   "decade": null,
+   "chapter": 1,
+   "era": "01 Edge & Features",
+   "article": "/effect/harris-corner-detection",
+   "resource": "/api/public/atlas/effects/harris-corner-detection"
+  },
+  {
+   "slug": "hdr-imaging",
+   "title": "HDR Imaging",
+   "kind": "historical",
+   "decade": "2000s",
+   "chapter": null,
+   "era": "2000s",
+   "article": "/effect/hdr-imaging",
+   "resource": "/api/public/atlas/effects/hdr-imaging"
+  },
+  {
+   "slug": "heliography",
+   "title": "Heliography",
+   "kind": "historical",
+   "decade": "1820s",
+   "chapter": null,
+   "era": "1820s",
+   "article": "/effect/heliography",
+   "resource": "/api/public/atlas/effects/heliography"
+  },
+  {
+   "slug": "hexagonal-pixels",
+   "title": "Hexagonal Pixels",
+   "kind": "digital",
+   "decade": null,
+   "chapter": 4,
+   "era": "04 Print & Dither",
+   "article": "/effect/hexagonal-pixels",
+   "resource": "/api/public/atlas/effects/hexagonal-pixels"
+  },
+  {
+   "slug": "histogram-equalization",
+   "title": "Histogram Equalization",
+   "kind": "digital",
+   "decade": null,
+   "chapter": 1,
+   "era": "01 Edge & Features",
+   "article": "/effect/histogram-equalization",
+   "resource": "/api/public/atlas/effects/histogram-equalization"
+  },
+  {
+   "slug": "hog-gradients",
+   "title": "HOG Gradients",
+   "kind": "digital",
+   "decade": null,
+   "chapter": 1,
+   "era": "01 Edge & Features",
+   "article": "/effect/hog-gradients",
+   "resource": "/api/public/atlas/effects/hog-gradients"
+  },
+  {
+   "slug": "hollywood-glamour-lighting",
+   "title": "Hollywood Glamour Lighting",
+   "kind": "historical",
+   "decade": "1940s",
+   "chapter": null,
+   "era": "1940s",
+   "article": "/effect/hollywood-glamour-lighting",
+   "resource": "/api/public/atlas/effects/hollywood-glamour-lighting"
+  },
+  {
+   "slug": "holography",
+   "title": "Holography",
+   "kind": "historical",
+   "decade": "1960s",
+   "chapter": null,
+   "era": "1960s",
+   "article": "/effect/holography",
+   "resource": "/api/public/atlas/effects/holography"
+  },
+  {
+   "slug": "hot-pixel-noise",
+   "title": "Hot Pixel Noise",
+   "kind": "digital",
+   "decade": null,
+   "chapter": 5,
+   "era": "05 Video & Glitch",
+   "article": "/effect/hot-pixel-noise",
+   "resource": "/api/public/atlas/effects/hot-pixel-noise"
+  },
+  {
+   "slug": "hough-circle-transform",
+   "title": "Hough Circle Transform",
+   "kind": "digital",
+   "decade": null,
+   "chapter": 1,
+   "era": "01 Edge & Features",
+   "article": "/effect/hough-circle-transform",
+   "resource": "/api/public/atlas/effects/hough-circle-transform"
+  },
+  {
+   "slug": "hough-line-transform",
+   "title": "Hough Line Transform",
+   "kind": "digital",
+   "decade": null,
+   "chapter": 1,
+   "era": "01 Edge & Features",
+   "article": "/effect/hough-line-transform",
+   "resource": "/api/public/atlas/effects/hough-line-transform"
+  },
+  {
+   "slug": "hsv-channel-split",
+   "title": "HSV Channel Split",
+   "kind": "digital",
+   "decade": null,
+   "chapter": 3,
+   "era": "03 Color & Quantization",
+   "article": "/effect/hsv-channel-split",
+   "resource": "/api/public/atlas/effects/hsv-channel-split"
+  },
+  {
+   "slug": "hue-rotation",
+   "title": "Hue Rotation",
+   "kind": "digital",
+   "decade": null,
+   "chapter": 3,
+   "era": "03 Color & Quantization",
+   "article": "/effect/hue-rotation",
+   "resource": "/api/public/atlas/effects/hue-rotation"
+  },
+  {
+   "slug": "hyperlapse",
+   "title": "Hyperlapse",
+   "kind": "historical",
+   "decade": "2010s",
+   "chapter": null,
+   "era": "2010s",
+   "article": "/effect/hyperlapse",
+   "resource": "/api/public/atlas/effects/hyperlapse"
+  },
+  {
+   "slug": "image-morphing",
+   "title": "Image Morphing",
+   "kind": "historical",
+   "decade": "1980s",
+   "chapter": null,
+   "era": "1980s",
+   "article": "/effect/image-morphing",
+   "resource": "/api/public/atlas/effects/image-morphing"
+  },
+  {
+   "slug": "image-prompt-adapter",
+   "title": "Image Prompt Adapter",
+   "kind": "digital",
+   "decade": null,
+   "chapter": 8,
+   "era": "08 AI Pipelines",
+   "article": "/effect/image-prompt-adapter",
+   "resource": "/api/public/atlas/effects/image-prompt-adapter"
+  },
+  {
+   "slug": "image-based-lighting",
+   "title": "Image-Based Lighting",
+   "kind": "historical",
+   "decade": "2000s",
+   "chapter": null,
+   "era": "2000s",
+   "article": "/effect/image-based-lighting",
+   "resource": "/api/public/atlas/effects/image-based-lighting"
+  },
+  {
+   "slug": "image-to-image-diffusion",
+   "title": "Image-to-Image Diffusion",
+   "kind": "digital",
+   "decade": null,
+   "chapter": 8,
+   "era": "08 AI Pipelines",
+   "article": "/effect/image-to-image-diffusion",
+   "resource": "/api/public/atlas/effects/image-to-image-diffusion"
+  },
+  {
+   "slug": "indexed-color-palette",
+   "title": "Indexed Color Palette",
+   "kind": "digital",
+   "decade": null,
+   "chapter": 3,
+   "era": "03 Color & Quantization",
+   "article": "/effect/indexed-color-palette",
+   "resource": "/api/public/atlas/effects/indexed-color-palette"
+  },
+  {
+   "slug": "ink-bleed",
+   "title": "Ink Bleed",
+   "kind": "historical",
+   "decade": "2020s",
+   "chapter": null,
+   "era": "2020s",
+   "article": "/effect/ink-bleed",
+   "resource": "/api/public/atlas/effects/ink-bleed"
+  },
+  {
+   "slug": "instagram-filters",
+   "title": "Instagram Filters",
+   "kind": "historical",
+   "decade": "2010s",
+   "chapter": null,
+   "era": "2010s",
+   "article": "/effect/instagram-filters",
+   "resource": "/api/public/atlas/effects/instagram-filters"
+  },
+  {
+   "slug": "instance-segmentation",
+   "title": "Instance Segmentation",
+   "kind": "digital",
+   "decade": null,
+   "chapter": 2,
+   "era": "02 Masks & Control",
+   "article": "/effect/instance-segmentation",
+   "resource": "/api/public/atlas/effects/instance-segmentation"
+  },
+  {
+   "slug": "interlacing",
+   "title": "Interlacing",
+   "kind": "historical",
+   "decade": "1930s",
+   "chapter": null,
+   "era": "1930s",
+   "article": "/effect/interlacing",
+   "resource": "/api/public/atlas/effects/interlacing"
+  },
+  {
+   "slug": "iris-shot",
+   "title": "Iris Shot",
+   "kind": "historical",
+   "decade": "1910s",
+   "chapter": null,
+   "era": "1910s",
+   "article": "/effect/iris-shot",
+   "resource": "/api/public/atlas/effects/iris-shot"
+  },
+  {
+   "slug": "isometric-pixel-graphics",
+   "title": "Isometric Pixel Graphics",
+   "kind": "historical",
+   "decade": "1990s",
+   "chapter": null,
+   "era": "1990s",
+   "article": "/effect/isometric-pixel-graphics",
+   "resource": "/api/public/atlas/effects/isometric-pixel-graphics"
+  },
+  {
+   "slug": "jpeg-compression-artifacts",
+   "title": "JPEG Compression Artifacts",
+   "kind": "digital",
+   "decade": null,
+   "chapter": 5,
+   "era": "05 Video & Glitch",
+   "article": "/effect/jpeg-compression-artifacts",
+   "resource": "/api/public/atlas/effects/jpeg-compression-artifacts"
+  },
+  {
+   "slug": "jpeg-glitch",
+   "title": "JPEG Glitch",
+   "kind": "historical",
+   "decade": "2010s",
+   "chapter": null,
+   "era": "2010s",
+   "article": "/effect/jpeg-glitch",
+   "resource": "/api/public/atlas/effects/jpeg-glitch"
+  },
+  {
+   "slug": "jump-cut",
+   "title": "Jump Cut",
+   "kind": "historical",
+   "decade": "1960s",
+   "chapter": null,
+   "era": "1960s",
+   "article": "/effect/jump-cut",
+   "resource": "/api/public/atlas/effects/jump-cut"
+  },
+  {
+   "slug": "k-means-color-quantization",
+   "title": "K-Means Color Quantization",
+   "kind": "digital",
+   "decade": null,
+   "chapter": 3,
+   "era": "03 Color & Quantization",
+   "article": "/effect/k-means-color-quantization",
+   "resource": "/api/public/atlas/effects/k-means-color-quantization"
+  },
+  {
+   "slug": "kaleidoscope",
+   "title": "Kaleidoscope",
+   "kind": "historical",
+   "decade": "1820s",
+   "chapter": null,
+   "era": "1820s",
+   "article": "/effect/kaleidoscope",
+   "resource": "/api/public/atlas/effects/kaleidoscope"
+  },
+  {
+   "slug": "kaleidoscope-mirror",
+   "title": "Kaleidoscope Mirror",
+   "kind": "digital",
+   "decade": null,
+   "chapter": 6,
+   "era": "06 Space & Optics",
+   "article": "/effect/kaleidoscope-mirror",
+   "resource": "/api/public/atlas/effects/kaleidoscope-mirror"
+  },
+  {
+   "slug": "kinemacolor",
+   "title": "Kinemacolor",
+   "kind": "historical",
+   "decade": "1900s",
+   "chapter": null,
+   "era": "1900s",
+   "article": "/effect/kinemacolor",
+   "resource": "/api/public/atlas/effects/kinemacolor"
+  },
+  {
+   "slug": "kinetic-typography",
+   "title": "Kinetic Typography",
+   "kind": "historical",
+   "decade": "1950s",
+   "chapter": null,
+   "era": "1950s",
+   "article": "/effect/kinetic-typography",
+   "resource": "/api/public/atlas/effects/kinetic-typography"
+  },
+  {
+   "slug": "kirlian-photography",
+   "title": "Kirlian Photography",
+   "kind": "historical",
+   "decade": "1930s",
+   "chapter": null,
+   "era": "1930s",
+   "article": "/effect/kirlian-photography",
+   "resource": "/api/public/atlas/effects/kirlian-photography"
+  },
+  {
+   "slug": "kirsch-compass-edges",
+   "title": "Kirsch Compass Edges",
+   "kind": "digital",
+   "decade": null,
+   "chapter": 1,
+   "era": "01 Edge & Features",
+   "article": "/effect/kirsch-compass-edges",
+   "resource": "/api/public/atlas/effects/kirsch-compass-edges"
+  },
+  {
+   "slug": "kodachrome-color",
+   "title": "Kodachrome Color",
+   "kind": "historical",
+   "decade": "1930s",
+   "chapter": null,
+   "era": "1930s",
+   "article": "/effect/kodachrome-color",
+   "resource": "/api/public/atlas/effects/kodachrome-color"
+  },
+  {
+   "slug": "kuwahara-filter",
+   "title": "Kuwahara Filter",
+   "kind": "digital",
+   "decade": null,
+   "chapter": 7,
+   "era": "07 Filters & Motion",
+   "article": "/effect/kuwahara-filter",
+   "resource": "/api/public/atlas/effects/kuwahara-filter"
+  },
+  {
+   "slug": "l-system-plants",
+   "title": "L-System Plants",
+   "kind": "historical",
+   "decade": "1990s",
+   "chapter": null,
+   "era": "1990s",
+   "article": "/effect/l-system-plants",
+   "resource": "/api/public/atlas/effects/l-system-plants"
+  },
+  {
+   "slug": "lab-opponent-channels",
+   "title": "Lab Opponent Channels",
+   "kind": "digital",
+   "decade": null,
+   "chapter": 3,
+   "era": "03 Color & Quantization",
+   "article": "/effect/lab-opponent-channels",
+   "resource": "/api/public/atlas/effects/lab-opponent-channels"
+  },
+  {
+   "slug": "lantern-slide",
+   "title": "Lantern Slide",
+   "kind": "historical",
+   "decade": "1850s",
+   "chapter": null,
+   "era": "1850s",
+   "article": "/effect/lantern-slide",
+   "resource": "/api/public/atlas/effects/lantern-slide"
+  },
+  {
+   "slug": "laplacian-edge",
+   "title": "Laplacian Edges",
+   "kind": "digital",
+   "decade": null,
+   "chapter": 1,
+   "era": "01 Edge & Features",
+   "article": "/effect/laplacian-edge",
+   "resource": "/api/public/atlas/effects/laplacian-edge"
+  },
+  {
+   "slug": "laplacian-of-gaussian",
+   "title": "Laplacian of Gaussian",
+   "kind": "digital",
+   "decade": null,
+   "chapter": 1,
+   "era": "01 Edge & Features",
+   "article": "/effect/laplacian-of-gaussian",
+   "resource": "/api/public/atlas/effects/laplacian-of-gaussian"
+  },
+  {
+   "slug": "latent-space-interpolation",
+   "title": "Latent Space Interpolation",
+   "kind": "digital",
+   "decade": null,
+   "chapter": 8,
+   "era": "08 AI Pipelines",
+   "article": "/effect/latent-space-interpolation",
+   "resource": "/api/public/atlas/effects/latent-space-interpolation"
+  },
+  {
+   "slug": "latent-space",
+   "title": "Latent-Space Morphing",
+   "kind": "historical",
+   "decade": "2020s",
+   "chapter": null,
+   "era": "2020s",
+   "article": "/effect/latent-space",
+   "resource": "/api/public/atlas/effects/latent-space"
+  },
+  {
+   "slug": "lcd-subpixel-view",
+   "title": "LCD Subpixel View",
+   "kind": "digital",
+   "decade": null,
+   "chapter": 5,
+   "era": "05 Video & Glitch",
+   "article": "/effect/lcd-subpixel-view",
+   "resource": "/api/public/atlas/effects/lcd-subpixel-view"
+  },
+  {
+   "slug": "led-volume",
+   "title": "LED Volume",
+   "kind": "historical",
+   "decade": "2020s",
+   "chapter": null,
+   "era": "2020s",
+   "article": "/effect/led-volume",
+   "resource": "/api/public/atlas/effects/led-volume"
+  },
+  {
+   "slug": "lenticular-print",
+   "title": "Lenticular Print",
+   "kind": "historical",
+   "decade": "1960s",
+   "chapter": null,
+   "era": "1960s",
+   "article": "/effect/lenticular-print",
+   "resource": "/api/public/atlas/effects/lenticular-print"
+  },
+  {
+   "slug": "levels-stretch",
+   "title": "Levels Stretch",
+   "kind": "digital",
+   "decade": null,
+   "chapter": 3,
+   "era": "03 Color & Quantization",
+   "article": "/effect/levels-stretch",
+   "resource": "/api/public/atlas/effects/levels-stretch"
+  },
+  {
+   "slug": "light-field-refocus",
+   "title": "Light Field Refocus",
+   "kind": "historical",
+   "decade": "2010s",
+   "chapter": null,
+   "era": "2010s",
+   "article": "/effect/light-field-refocus",
+   "resource": "/api/public/atlas/effects/light-field-refocus"
+  },
+  {
+   "slug": "light-leaks",
+   "title": "Light Leaks",
+   "kind": "historical",
+   "decade": "1990s",
+   "chapter": null,
+   "era": "1990s",
+   "article": "/effect/light-leaks",
+   "resource": "/api/public/atlas/effects/light-leaks"
+  },
+  {
+   "slug": "light-painting",
+   "title": "Light Painting",
+   "kind": "historical",
+   "decade": "1930s",
+   "chapter": null,
+   "era": "1930s",
+   "article": "/effect/light-painting",
+   "resource": "/api/public/atlas/effects/light-painting"
+  },
+  {
+   "slug": "light-trails",
+   "title": "Light Trails",
+   "kind": "historical",
+   "decade": "2010s",
+   "chapter": null,
+   "era": "2010s",
+   "article": "/effect/light-trails",
+   "resource": "/api/public/atlas/effects/light-trails"
+  },
+  {
+   "slug": "limited-animation",
+   "title": "Limited Animation",
+   "kind": "historical",
+   "decade": "1950s",
+   "chapter": null,
+   "era": "1950s",
+   "article": "/effect/limited-animation",
+   "resource": "/api/public/atlas/effects/limited-animation"
+  },
+  {
+   "slug": "lineart-control",
+   "title": "Line Art Control",
+   "kind": "digital",
+   "decade": null,
+   "chapter": 2,
+   "era": "02 Masks & Control",
+   "article": "/effect/lineart-control",
+   "resource": "/api/public/atlas/effects/lineart-control"
+  },
+  {
+   "slug": "linear-motion-blur",
+   "title": "Linear Motion Blur",
+   "kind": "digital",
+   "decade": null,
+   "chapter": 6,
+   "era": "06 Space & Optics",
+   "article": "/effect/linear-motion-blur",
+   "resource": "/api/public/atlas/effects/linear-motion-blur"
+  },
+  {
+   "slug": "lippmann-interference-photography",
+   "title": "Lippmann Interference Photography",
+   "kind": "historical",
+   "decade": "1890s",
+   "chapter": null,
+   "era": "1890s",
+   "article": "/effect/lippmann-interference-photography",
+   "resource": "/api/public/atlas/effects/lippmann-interference-photography"
+  },
+  {
+   "slug": "liquid-glass-interface",
+   "title": "Liquid Glass Interface",
+   "kind": "historical",
+   "decade": "2020s",
+   "chapter": null,
+   "era": "2020s",
+   "article": "/effect/liquid-glass-interface",
+   "resource": "/api/public/atlas/effects/liquid-glass-interface"
+  },
+  {
+   "slug": "liquid-light-show",
+   "title": "Liquid Light Show",
+   "kind": "historical",
+   "decade": "1960s",
+   "chapter": null,
+   "era": "1960s",
+   "article": "/effect/liquid-light-show",
+   "resource": "/api/public/atlas/effects/liquid-light-show"
+  },
+  {
+   "slug": "liquify",
+   "title": "Liquify",
+   "kind": "historical",
+   "decade": "2000s",
+   "chapter": null,
+   "era": "2000s",
+   "article": "/effect/liquify",
+   "resource": "/api/public/atlas/effects/liquify"
+  },
+  {
+   "slug": "liquify-brush",
+   "title": "Liquify Brush",
+   "kind": "digital",
+   "decade": null,
+   "chapter": 6,
+   "era": "06 Space & Optics",
+   "article": "/effect/liquify-brush",
+   "resource": "/api/public/atlas/effects/liquify-brush"
+  },
+  {
+   "slug": "lith-printing",
+   "title": "Lith Printing",
+   "kind": "historical",
+   "decade": "1980s",
+   "chapter": null,
+   "era": "1980s",
+   "article": "/effect/lith-printing",
+   "resource": "/api/public/atlas/effects/lith-printing"
+  },
+  {
+   "slug": "lithophane",
+   "title": "Lithophane",
+   "kind": "historical",
+   "decade": "1820s",
+   "chapter": null,
+   "era": "1820s",
+   "article": "/effect/lithophane",
+   "resource": "/api/public/atlas/effects/lithophane"
+  },
+  {
+   "slug": "local-binary-pattern",
+   "title": "Local Binary Pattern",
+   "kind": "digital",
+   "decade": null,
+   "chapter": 1,
+   "era": "01 Edge & Features",
+   "article": "/effect/local-binary-pattern",
+   "resource": "/api/public/atlas/effects/local-binary-pattern"
+  },
+  {
+   "slug": "lomography",
+   "title": "Lomography",
+   "kind": "historical",
+   "decade": "1990s",
+   "chapter": null,
+   "era": "1990s",
+   "article": "/effect/lomography",
+   "resource": "/api/public/atlas/effects/lomography"
+  },
+  {
+   "slug": "long-exposure-water",
+   "title": "Long Exposure Water",
+   "kind": "historical",
+   "decade": "2000s",
+   "chapter": null,
+   "era": "2000s",
+   "article": "/effect/long-exposure-water",
+   "resource": "/api/public/atlas/effects/long-exposure-water"
+  },
+  {
+   "slug": "lora-style-adapter",
+   "title": "LoRA Style Adapter",
+   "kind": "digital",
+   "decade": null,
+   "chapter": 8,
+   "era": "08 AI Pipelines",
+   "article": "/effect/lora-style-adapter",
+   "resource": "/api/public/atlas/effects/lora-style-adapter"
+  },
+  {
+   "slug": "low-poly",
+   "title": "Low Poly",
+   "kind": "historical",
+   "decade": "2010s",
+   "chapter": null,
+   "era": "2010s",
+   "article": "/effect/low-poly",
+   "resource": "/api/public/atlas/effects/low-poly"
+  },
+  {
+   "slug": "luminance",
+   "title": "Luminance Grayscale",
+   "kind": "digital",
+   "decade": null,
+   "chapter": 3,
+   "era": "03 Color & Quantization",
+   "article": "/effect/luminance",
+   "resource": "/api/public/atlas/effects/luminance"
+  },
+  {
+   "slug": "m-lsd",
+   "title": "M-LSD Structural Lines",
+   "kind": "digital",
+   "decade": null,
+   "chapter": 2,
+   "era": "02 Masks & Control",
+   "article": "/effect/m-lsd",
+   "resource": "/api/public/atlas/effects/m-lsd"
+  },
+  {
+   "slug": "magnetic-crt-distortion",
+   "title": "Magnetic CRT Distortion",
+   "kind": "historical",
+   "decade": "1960s",
+   "chapter": null,
+   "era": "1960s",
+   "article": "/effect/magnetic-crt-distortion",
+   "resource": "/api/public/atlas/effects/magnetic-crt-distortion"
+  },
+  {
+   "slug": "mandelbrot-set",
+   "title": "Mandelbrot Set",
+   "kind": "historical",
+   "decade": "1980s",
+   "chapter": null,
+   "era": "1980s",
+   "article": "/effect/mandelbrot-set",
+   "resource": "/api/public/atlas/effects/mandelbrot-set"
+  },
+  {
+   "slug": "masked-generation",
+   "title": "Masked Generation",
+   "kind": "digital",
+   "decade": null,
+   "chapter": 8,
+   "era": "08 AI Pipelines",
+   "article": "/effect/masked-generation",
+   "resource": "/api/public/atlas/effects/masked-generation"
+  },
+  {
+   "slug": "match-cut",
+   "title": "Match Cut",
+   "kind": "historical",
+   "decade": "1960s",
+   "chapter": null,
+   "era": "1960s",
+   "article": "/effect/match-cut",
+   "resource": "/api/public/atlas/effects/match-cut"
+  },
+  {
+   "slug": "matrix-digital-rain",
+   "title": "Matrix Digital Rain",
+   "kind": "historical",
+   "decade": "1990s",
+   "chapter": null,
+   "era": "1990s",
+   "article": "/effect/matrix-digital-rain",
+   "resource": "/api/public/atlas/effects/matrix-digital-rain"
+  },
+  {
+   "slug": "mean-shift-segmentation",
+   "title": "Mean Shift Segmentation",
+   "kind": "digital",
+   "decade": null,
+   "chapter": 2,
+   "era": "02 Masks & Control",
+   "article": "/effect/mean-shift-segmentation",
+   "resource": "/api/public/atlas/effects/mean-shift-segmentation"
+  },
+  {
+   "slug": "median-filter",
+   "title": "Median Filter",
+   "kind": "digital",
+   "decade": null,
+   "chapter": 7,
+   "era": "07 Filters & Motion",
+   "article": "/effect/median-filter",
+   "resource": "/api/public/atlas/effects/median-filter"
+  },
+  {
+   "slug": "mezzotint",
+   "title": "Mezzotint",
+   "kind": "digital",
+   "decade": null,
+   "chapter": 4,
+   "era": "04 Print & Dither",
+   "article": "/effect/mezzotint",
+   "resource": "/api/public/atlas/effects/mezzotint"
+  },
+  {
+   "slug": "miniature-effects",
+   "title": "Miniature Effects",
+   "kind": "historical",
+   "decade": "1920s",
+   "chapter": null,
+   "era": "1920s",
+   "article": "/effect/miniature-effects",
+   "resource": "/api/public/atlas/effects/miniature-effects"
+  },
+  {
+   "slug": "miniature-faking",
+   "title": "Miniature Faking",
+   "kind": "historical",
+   "decade": "2000s",
+   "chapter": null,
+   "era": "2000s",
+   "article": "/effect/miniature-faking",
+   "resource": "/api/public/atlas/effects/miniature-faking"
+  },
+  {
+   "slug": "mirror-repeat",
+   "title": "Mirror Repeat",
+   "kind": "historical",
+   "decade": "2000s",
+   "chapter": null,
+   "era": "2000s",
+   "article": "/effect/mirror-repeat",
+   "resource": "/api/public/atlas/effects/mirror-repeat"
+  },
+  {
+   "slug": "mirror-tiling",
+   "title": "Mirror Tiling",
+   "kind": "digital",
+   "decade": null,
+   "chapter": 6,
+   "era": "06 Space & Optics",
+   "article": "/effect/mirror-tiling",
+   "resource": "/api/public/atlas/effects/mirror-tiling"
+  },
+  {
+   "slug": "mobius-transformation",
+   "title": "Möbius Transformation",
+   "kind": "digital",
+   "decade": null,
+   "chapter": 6,
+   "era": "06 Space & Optics",
+   "article": "/effect/mobius-transformation",
+   "resource": "/api/public/atlas/effects/mobius-transformation"
+  },
+  {
+   "slug": "mode-7",
+   "title": "Mode 7",
+   "kind": "historical",
+   "decade": "1990s",
+   "chapter": null,
+   "era": "1990s",
+   "article": "/effect/mode-7",
+   "resource": "/api/public/atlas/effects/mode-7"
+  },
+  {
+   "slug": "moire-pattern",
+   "title": "Moiré Pattern",
+   "kind": "historical",
+   "decade": "2010s",
+   "chapter": null,
+   "era": "2010s",
+   "article": "/effect/moire-pattern",
+   "resource": "/api/public/atlas/effects/moire-pattern"
+  },
+  {
+   "slug": "monocular-depth-map",
+   "title": "Monocular Depth Map",
+   "kind": "digital",
+   "decade": null,
+   "chapter": 2,
+   "era": "02 Masks & Control",
+   "article": "/effect/monocular-depth-map",
+   "resource": "/api/public/atlas/effects/monocular-depth-map"
+  },
+  {
+   "slug": "mordancage",
+   "title": "Mordançage",
+   "kind": "historical",
+   "decade": "1960s",
+   "chapter": null,
+   "era": "1960s",
+   "article": "/effect/mordancage",
+   "resource": "/api/public/atlas/effects/mordancage"
+  },
+  {
+   "slug": "morphological-closing",
+   "title": "Morphological Closing",
+   "kind": "digital",
+   "decade": null,
+   "chapter": 7,
+   "era": "07 Filters & Motion",
+   "article": "/effect/morphological-closing",
+   "resource": "/api/public/atlas/effects/morphological-closing"
+  },
+  {
+   "slug": "morphological-gradient",
+   "title": "Morphological Gradient",
+   "kind": "digital",
+   "decade": null,
+   "chapter": 7,
+   "era": "07 Filters & Motion",
+   "article": "/effect/morphological-gradient",
+   "resource": "/api/public/atlas/effects/morphological-gradient"
+  },
+  {
+   "slug": "morphological-opening",
+   "title": "Morphological Opening",
+   "kind": "digital",
+   "decade": null,
+   "chapter": 7,
+   "era": "07 Filters & Motion",
+   "article": "/effect/morphological-opening",
+   "resource": "/api/public/atlas/effects/morphological-opening"
+  },
+  {
+   "slug": "motion-blur",
+   "title": "Motion Blur",
+   "kind": "historical",
+   "decade": "1910s",
+   "chapter": null,
+   "era": "1910s",
+   "article": "/effect/motion-blur",
+   "resource": "/api/public/atlas/effects/motion-blur"
+  },
+  {
+   "slug": "motion-capture",
+   "title": "Motion Capture",
+   "kind": "historical",
+   "decade": "2000s",
+   "chapter": null,
+   "era": "2000s",
+   "article": "/effect/motion-capture",
+   "resource": "/api/public/atlas/effects/motion-capture"
+  },
+  {
+   "slug": "motion-sequence",
+   "title": "Motion Sequence",
+   "kind": "historical",
+   "decade": "1870s",
+   "chapter": null,
+   "era": "1870s",
+   "article": "/effect/motion-sequence",
+   "resource": "/api/public/atlas/effects/motion-sequence"
+  },
+  {
+   "slug": "motion-control-photography",
+   "title": "Motion-Control Photography",
+   "kind": "historical",
+   "decade": "1970s",
+   "chapter": null,
+   "era": "1970s",
+   "article": "/effect/motion-control-photography",
+   "resource": "/api/public/atlas/effects/motion-control-photography"
+  },
+  {
+   "slug": "mser-regions",
+   "title": "MSER Regions",
+   "kind": "digital",
+   "decade": null,
+   "chapter": 1,
+   "era": "01 Edge & Features",
+   "article": "/effect/mser-regions",
+   "resource": "/api/public/atlas/effects/mser-regions"
+  },
+  {
+   "slug": "multi-scale-retinex",
+   "title": "Multi-Scale Retinex",
+   "kind": "digital",
+   "decade": null,
+   "chapter": 7,
+   "era": "07 Filters & Motion",
+   "article": "/effect/multi-scale-retinex",
+   "resource": "/api/public/atlas/effects/multi-scale-retinex"
+  },
+  {
+   "slug": "multiplane-camera",
+   "title": "Multiplane Camera",
+   "kind": "historical",
+   "decade": "1930s",
+   "chapter": null,
+   "era": "1930s",
+   "article": "/effect/multiplane-camera",
+   "resource": "/api/public/atlas/effects/multiplane-camera"
+  },
+  {
+   "slug": "pixelation-2",
+   "title": "Nearest-Neighbor Pixelation",
+   "kind": "digital",
+   "decade": null,
+   "chapter": 4,
+   "era": "04 Print & Dither",
+   "article": "/effect/pixelation-2",
+   "resource": "/api/public/atlas/effects/pixelation-2"
+  },
+  {
+   "slug": "neon-sign-glow",
+   "title": "Neon Sign Glow",
+   "kind": "historical",
+   "decade": "1910s",
+   "chapter": null,
+   "era": "1910s",
+   "article": "/effect/neon-sign-glow",
+   "resource": "/api/public/atlas/effects/neon-sign-glow"
+  },
+  {
+   "slug": "neumorphism",
+   "title": "Neumorphism",
+   "kind": "historical",
+   "decade": "2020s",
+   "chapter": null,
+   "era": "2020s",
+   "article": "/effect/neumorphism",
+   "resource": "/api/public/atlas/effects/neumorphism"
+  },
+  {
+   "slug": "neural-radiance-fields",
+   "title": "Neural Radiance Fields",
+   "kind": "historical",
+   "decade": "2020s",
+   "chapter": null,
+   "era": "2020s",
+   "article": "/effect/neural-radiance-fields",
+   "resource": "/api/public/atlas/effects/neural-radiance-fields"
+  },
+  {
+   "slug": "neural-relighting",
+   "title": "Neural Relighting",
+   "kind": "historical",
+   "decade": "2020s",
+   "chapter": null,
+   "era": "2020s",
+   "article": "/effect/neural-relighting",
+   "resource": "/api/public/atlas/effects/neural-relighting"
+  },
+  {
+   "slug": "neural-style-transfer",
+   "title": "Neural Style Transfer",
+   "kind": "historical",
+   "decade": "2010s",
+   "chapter": null,
+   "era": "2010s",
+   "article": "/effect/neural-style-transfer",
+   "resource": "/api/public/atlas/effects/neural-style-transfer"
+  },
+  {
+   "slug": "night-vision",
+   "title": "Night Vision",
+   "kind": "historical",
+   "decade": "1990s",
+   "chapter": null,
+   "era": "1990s",
+   "article": "/effect/night-vision",
+   "resource": "/api/public/atlas/effects/night-vision"
+  },
+  {
+   "slug": "non-local-means-denoise",
+   "title": "Non-Local Means Denoising",
+   "kind": "digital",
+   "decade": null,
+   "chapter": 7,
+   "era": "07 Filters & Motion",
+   "article": "/effect/non-local-means-denoise",
+   "resource": "/api/public/atlas/effects/non-local-means-denoise"
+  },
+  {
+   "slug": "normal-map",
+   "title": "Normal Map",
+   "kind": "digital",
+   "decade": null,
+   "chapter": 2,
+   "era": "02 Masks & Control",
+   "article": "/effect/normal-map",
+   "resource": "/api/public/atlas/effects/normal-map"
+  },
+  {
+   "slug": "normal-mapping",
+   "title": "Normal Mapping",
+   "kind": "historical",
+   "decade": "1990s",
+   "chapter": null,
+   "era": "1990s",
+   "article": "/effect/normal-mapping",
+   "resource": "/api/public/atlas/effects/normal-mapping"
+  },
+  {
+   "slug": "ntsc-composite-artifacts",
+   "title": "NTSC Composite Artifacts",
+   "kind": "historical",
+   "decade": "1950s",
+   "chapter": null,
+   "era": "1950s",
+   "article": "/effect/ntsc-composite-artifacts",
+   "resource": "/api/public/atlas/effects/ntsc-composite-artifacts"
+  },
+  {
+   "slug": "ntsc",
+   "title": "NTSC Composite Bleed",
+   "kind": "digital",
+   "decade": null,
+   "chapter": 5,
+   "era": "05 Video & Glitch",
+   "article": "/effect/ntsc",
+   "resource": "/api/public/atlas/effects/ntsc"
+  },
+  {
+   "slug": "op-art",
+   "title": "Op Art",
+   "kind": "historical",
+   "decade": "1960s",
+   "chapter": null,
+   "era": "1960s",
+   "article": "/effect/op-art",
+   "resource": "/api/public/atlas/effects/op-art"
+  },
+  {
+   "slug": "openpose",
+   "title": "OpenPose Skeleton",
+   "kind": "digital",
+   "decade": null,
+   "chapter": 2,
+   "era": "02 Masks & Control",
+   "article": "/effect/openpose",
+   "resource": "/api/public/atlas/effects/openpose"
+  },
+  {
+   "slug": "optical-flow-frame-interpolation",
+   "title": "Optical Flow Interpolation",
+   "kind": "historical",
+   "decade": "2010s",
+   "chapter": null,
+   "era": "2010s",
+   "article": "/effect/optical-flow-frame-interpolation",
+   "resource": "/api/public/atlas/effects/optical-flow-frame-interpolation"
+  },
+  {
+   "slug": "optical-flow-vector-field",
+   "title": "Optical Flow Vectors",
+   "kind": "digital",
+   "decade": null,
+   "chapter": 7,
+   "era": "07 Filters & Motion",
+   "article": "/effect/optical-flow-vector-field",
+   "resource": "/api/public/atlas/effects/optical-flow-vector-field"
+  },
+  {
+   "slug": "optical-printer",
+   "title": "Optical Printer",
+   "kind": "historical",
+   "decade": "1930s",
+   "chapter": null,
+   "era": "1930s",
+   "article": "/effect/optical-printer",
+   "resource": "/api/public/atlas/effects/optical-printer"
+  },
+  {
+   "slug": "orb-keypoints",
+   "title": "ORB Keypoints",
+   "kind": "digital",
+   "decade": null,
+   "chapter": 1,
+   "era": "01 Edge & Features",
+   "article": "/effect/orb-keypoints",
+   "resource": "/api/public/atlas/effects/orb-keypoints"
+  },
+  {
+   "slug": "orton-effect",
+   "title": "Orton Effect",
+   "kind": "historical",
+   "decade": "1980s",
+   "chapter": null,
+   "era": "1980s",
+   "article": "/effect/orton-effect",
+   "resource": "/api/public/atlas/effects/orton-effect"
+  },
+  {
+   "slug": "oscilloscope-art",
+   "title": "Oscilloscope Art",
+   "kind": "historical",
+   "decade": "1950s",
+   "chapter": null,
+   "era": "1950s",
+   "article": "/effect/oscilloscope-art",
+   "resource": "/api/public/atlas/effects/oscilloscope-art"
+  },
+  {
+   "slug": "otsu-binarization",
+   "title": "Otsu Binarization",
+   "kind": "digital",
+   "decade": null,
+   "chapter": 1,
+   "era": "01 Edge & Features",
+   "article": "/effect/otsu-binarization",
+   "resource": "/api/public/atlas/effects/otsu-binarization"
+  },
+  {
+   "slug": "paik-abe-video-synthesizer",
+   "title": "Paik–Abe Video Synthesizer",
+   "kind": "historical",
+   "decade": "1960s",
+   "chapter": null,
+   "era": "1960s",
+   "article": "/effect/paik-abe-video-synthesizer",
+   "resource": "/api/public/atlas/effects/paik-abe-video-synthesizer"
+  },
+  {
+   "slug": "paint-on-glass-animation",
+   "title": "Paint-on-Glass Animation",
+   "kind": "historical",
+   "decade": "1980s",
+   "chapter": null,
+   "era": "1980s",
+   "article": "/effect/paint-on-glass-animation",
+   "resource": "/api/public/atlas/effects/paint-on-glass-animation"
+  },
+  {
+   "slug": "palette-cycling",
+   "title": "Palette Cycling",
+   "kind": "historical",
+   "decade": "1980s",
+   "chapter": null,
+   "era": "1980s",
+   "article": "/effect/palette-cycling",
+   "resource": "/api/public/atlas/effects/palette-cycling"
+  },
+  {
+   "slug": "palette-glitch",
+   "title": "Palette Glitch",
+   "kind": "digital",
+   "decade": null,
+   "chapter": 5,
+   "era": "05 Video & Glitch",
+   "article": "/effect/palette-glitch",
+   "resource": "/api/public/atlas/effects/palette-glitch"
+  },
+  {
+   "slug": "panning-shot",
+   "title": "Panning Shot",
+   "kind": "historical",
+   "decade": "2000s",
+   "chapter": null,
+   "era": "2000s",
+   "article": "/effect/panning-shot",
+   "resource": "/api/public/atlas/effects/panning-shot"
+  },
+  {
+   "slug": "panoramic-photography",
+   "title": "Panoramic Photography",
+   "kind": "historical",
+   "decade": "1850s",
+   "chapter": null,
+   "era": "1850s",
+   "article": "/effect/panoramic-photography",
+   "resource": "/api/public/atlas/effects/panoramic-photography"
+  },
+  {
+   "slug": "particle-systems",
+   "title": "Particle Systems",
+   "kind": "historical",
+   "decade": "1980s",
+   "chapter": null,
+   "era": "1980s",
+   "article": "/effect/particle-systems",
+   "resource": "/api/public/atlas/effects/particle-systems"
+  },
+  {
+   "slug": "patch-tokenization-grid",
+   "title": "Patch Tokenization Grid",
+   "kind": "digital",
+   "decade": null,
+   "chapter": 8,
+   "era": "08 AI Pipelines",
+   "article": "/effect/patch-tokenization-grid",
+   "resource": "/api/public/atlas/effects/patch-tokenization-grid"
+  },
+  {
+   "slug": "pen-plotter-art",
+   "title": "Pen Plotter Art",
+   "kind": "historical",
+   "decade": "1960s",
+   "chapter": null,
+   "era": "1960s",
+   "article": "/effect/pen-plotter-art",
+   "resource": "/api/public/atlas/effects/pen-plotter-art"
+  },
+  {
+   "slug": "pencil-sketch",
+   "title": "Pencil Sketch",
+   "kind": "digital",
+   "decade": null,
+   "chapter": 4,
+   "era": "04 Print & Dither",
+   "article": "/effect/pencil-sketch",
+   "resource": "/api/public/atlas/effects/pencil-sketch"
+  },
+  {
+   "slug": "pepper-s-ghost",
+   "title": "Pepper’s Ghost",
+   "kind": "historical",
+   "decade": "1860s",
+   "chapter": null,
+   "era": "1860s",
+   "article": "/effect/pepper-s-ghost",
+   "resource": "/api/public/atlas/effects/pepper-s-ghost"
+  },
+  {
+   "slug": "perlin-noise",
+   "title": "Perlin Noise",
+   "kind": "historical",
+   "decade": "1980s",
+   "chapter": null,
+   "era": "1980s",
+   "article": "/effect/perlin-noise",
+   "resource": "/api/public/atlas/effects/perlin-noise"
+  },
+  {
+   "slug": "perspective-warp",
+   "title": "Perspective Warp",
+   "kind": "digital",
+   "decade": null,
+   "chapter": 6,
+   "era": "06 Space & Optics",
+   "article": "/effect/perspective-warp",
+   "resource": "/api/public/atlas/effects/perspective-warp"
+  },
+  {
+   "slug": "petzval-swirl-bokeh",
+   "title": "Petzval Swirl Bokeh",
+   "kind": "historical",
+   "decade": "1840s",
+   "chapter": null,
+   "era": "1840s",
+   "article": "/effect/petzval-swirl-bokeh",
+   "resource": "/api/public/atlas/effects/petzval-swirl-bokeh"
+  },
+  {
+   "slug": "phenakistiscope-loop",
+   "title": "Phenakistiscope Loop",
+   "kind": "historical",
+   "decade": "1830s",
+   "chapter": null,
+   "era": "1830s",
+   "article": "/effect/phenakistiscope-loop",
+   "resource": "/api/public/atlas/effects/phenakistiscope-loop"
+  },
+  {
+   "slug": "phong-shading",
+   "title": "Phong Shading",
+   "kind": "historical",
+   "decade": "1970s",
+   "chapter": null,
+   "era": "1970s",
+   "article": "/effect/phong-shading",
+   "resource": "/api/public/atlas/effects/phong-shading"
+  },
+  {
+   "slug": "photo-booth-strip",
+   "title": "Photo Booth Strip",
+   "kind": "historical",
+   "decade": "1920s",
+   "chapter": null,
+   "era": "1920s",
+   "article": "/effect/photo-booth-strip",
+   "resource": "/api/public/atlas/effects/photo-booth-strip"
+  },
+  {
+   "slug": "photochrom",
+   "title": "Photochrom",
+   "kind": "historical",
+   "decade": "1890s",
+   "chapter": null,
+   "era": "1890s",
+   "article": "/effect/photochrom",
+   "resource": "/api/public/atlas/effects/photochrom"
+  },
+  {
+   "slug": "photocopy-aesthetic",
+   "title": "Photocopy Aesthetic",
+   "kind": "historical",
+   "decade": "1970s",
+   "chapter": null,
+   "era": "1970s",
+   "article": "/effect/photocopy-aesthetic",
+   "resource": "/api/public/atlas/effects/photocopy-aesthetic"
+  },
+  {
+   "slug": "photodynamism",
+   "title": "Photodynamism",
+   "kind": "historical",
+   "decade": "1910s",
+   "chapter": null,
+   "era": "1910s",
+   "article": "/effect/photodynamism",
+   "resource": "/api/public/atlas/effects/photodynamism"
+  },
+  {
+   "slug": "photoelasticity",
+   "title": "Photoelasticity",
+   "kind": "historical",
+   "decade": "1930s",
+   "chapter": null,
+   "era": "1930s",
+   "article": "/effect/photoelasticity",
+   "resource": "/api/public/atlas/effects/photoelasticity"
+  },
+  {
+   "slug": "photogram",
+   "title": "Photogram",
+   "kind": "historical",
+   "decade": "1920s",
+   "chapter": null,
+   "era": "1920s",
+   "article": "/effect/photogram",
+   "resource": "/api/public/atlas/effects/photogram"
+  },
+  {
+   "slug": "photogrammetry",
+   "title": "Photogrammetry",
+   "kind": "historical",
+   "decade": "2010s",
+   "chapter": null,
+   "era": "2010s",
+   "article": "/effect/photogrammetry",
+   "resource": "/api/public/atlas/effects/photogrammetry"
+  },
+  {
+   "slug": "photographic-joiners",
+   "title": "Photographic Joiners",
+   "kind": "historical",
+   "decade": "1980s",
+   "chapter": null,
+   "era": "1980s",
+   "article": "/effect/photographic-joiners",
+   "resource": "/api/public/atlas/effects/photographic-joiners"
+  },
+  {
+   "slug": "photogravure",
+   "title": "Photogravure",
+   "kind": "historical",
+   "decade": "1880s",
+   "chapter": null,
+   "era": "1880s",
+   "article": "/effect/photogravure",
+   "resource": "/api/public/atlas/effects/photogravure"
+  },
+  {
+   "slug": "photomicrography",
+   "title": "Photomicrography",
+   "kind": "historical",
+   "decade": "1840s",
+   "chapter": null,
+   "era": "1840s",
+   "article": "/effect/photomicrography",
+   "resource": "/api/public/atlas/effects/photomicrography"
+  },
+  {
+   "slug": "photomontage",
+   "title": "Photomontage",
+   "kind": "historical",
+   "decade": "1920s",
+   "chapter": null,
+   "era": "1920s",
+   "article": "/effect/photomontage",
+   "resource": "/api/public/atlas/effects/photomontage"
+  },
+  {
+   "slug": "photorealistic-cgi",
+   "title": "Photorealistic CGI",
+   "kind": "historical",
+   "decade": "1990s",
+   "chapter": null,
+   "era": "1990s",
+   "article": "/effect/photorealistic-cgi",
+   "resource": "/api/public/atlas/effects/photorealistic-cgi"
+  },
+  {
+   "slug": "photosculpture",
+   "title": "Photosculpture",
+   "kind": "historical",
+   "decade": "1860s",
+   "chapter": null,
+   "era": "1860s",
+   "article": "/effect/photosculpture",
+   "resource": "/api/public/atlas/effects/photosculpture"
+  },
+  {
+   "slug": "pincushion-distortion",
+   "title": "Pincushion Distortion",
+   "kind": "digital",
+   "decade": null,
+   "chapter": 6,
+   "era": "06 Space & Optics",
+   "article": "/effect/pincushion-distortion",
+   "resource": "/api/public/atlas/effects/pincushion-distortion"
+  },
+  {
+   "slug": "pinhole-photography",
+   "title": "Pinhole Photography",
+   "kind": "historical",
+   "decade": "1890s",
+   "chapter": null,
+   "era": "1890s",
+   "article": "/effect/pinhole-photography",
+   "resource": "/api/public/atlas/effects/pinhole-photography"
+  },
+  {
+   "slug": "pinscreen-animation",
+   "title": "Pinscreen Animation",
+   "kind": "historical",
+   "decade": "1930s",
+   "chapter": null,
+   "era": "1930s",
+   "article": "/effect/pinscreen-animation",
+   "resource": "/api/public/atlas/effects/pinscreen-animation"
+  },
+  {
+   "slug": "pixel-art",
+   "title": "Pixel Art",
+   "kind": "historical",
+   "decade": "1980s",
+   "chapter": null,
+   "era": "1980s",
+   "article": "/effect/pixel-art",
+   "resource": "/api/public/atlas/effects/pixel-art"
+  },
+  {
+   "slug": "pixel-sorting",
+   "title": "Pixel Sorting",
+   "kind": "historical",
+   "decade": "2010s",
+   "chapter": null,
+   "era": "2010s",
+   "article": "/effect/pixel-sorting",
+   "resource": "/api/public/atlas/effects/pixel-sorting"
+  },
+  {
+   "slug": "pixelation",
+   "title": "Pixelation",
+   "kind": "historical",
+   "decade": "1990s",
+   "chapter": null,
+   "era": "1990s",
+   "article": "/effect/pixelation",
+   "resource": "/api/public/atlas/effects/pixelation"
+  },
+  {
+   "slug": "pixilation",
+   "title": "Pixilation",
+   "kind": "historical",
+   "decade": "1950s",
+   "chapter": null,
+   "era": "1950s",
+   "article": "/effect/pixilation",
+   "resource": "/api/public/atlas/effects/pixilation"
+  },
+  {
+   "slug": "plasma-effect",
+   "title": "Plasma Effect",
+   "kind": "historical",
+   "decade": "1990s",
+   "chapter": null,
+   "era": "1990s",
+   "article": "/effect/plasma-effect",
+   "resource": "/api/public/atlas/effects/plasma-effect"
+  },
+  {
+   "slug": "platinum-print",
+   "title": "Platinum Print",
+   "kind": "historical",
+   "decade": "1880s",
+   "chapter": null,
+   "era": "1880s",
+   "article": "/effect/platinum-print",
+   "resource": "/api/public/atlas/effects/platinum-print"
+  },
+  {
+   "slug": "pochoir-stencil-print",
+   "title": "Pochoir Stencil Print",
+   "kind": "historical",
+   "decade": "1910s",
+   "chapter": null,
+   "era": "1910s",
+   "article": "/effect/pochoir-stencil-print",
+   "resource": "/api/public/atlas/effects/pochoir-stencil-print"
+  },
+  {
+   "slug": "point-cloud-proxy",
+   "title": "Point Cloud Proxy",
+   "kind": "digital",
+   "decade": null,
+   "chapter": 2,
+   "era": "02 Masks & Control",
+   "article": "/effect/point-cloud-proxy",
+   "resource": "/api/public/atlas/effects/point-cloud-proxy"
+  },
+  {
+   "slug": "point-cloud-rendering",
+   "title": "Point Cloud Rendering",
+   "kind": "historical",
+   "decade": "2000s",
+   "chapter": null,
+   "era": "2000s",
+   "article": "/effect/point-cloud-rendering",
+   "resource": "/api/public/atlas/effects/point-cloud-rendering"
+  },
+  {
+   "slug": "polar-coordinates",
+   "title": "Polar Coordinates",
+   "kind": "historical",
+   "decade": "2000s",
+   "chapter": null,
+   "era": "2000s",
+   "article": "/effect/polar-coordinates",
+   "resource": "/api/public/atlas/effects/polar-coordinates"
+  },
+  {
+   "slug": "polaroid-manipulation",
+   "title": "Polaroid Manipulation",
+   "kind": "historical",
+   "decade": "1970s",
+   "chapter": null,
+   "era": "1970s",
+   "article": "/effect/polaroid-manipulation",
+   "resource": "/api/public/atlas/effects/polaroid-manipulation"
+  },
+  {
+   "slug": "polaroid-sx-70",
+   "title": "Polaroid SX-70",
+   "kind": "historical",
+   "decade": "1970s",
+   "chapter": null,
+   "era": "1970s",
+   "article": "/effect/polaroid-sx-70",
+   "resource": "/api/public/atlas/effects/polaroid-sx-70"
+  },
+  {
+   "slug": "political-retouching",
+   "title": "Political Retouching",
+   "kind": "historical",
+   "decade": "1930s",
+   "chapter": null,
+   "era": "1930s",
+   "article": "/effect/political-retouching",
+   "resource": "/api/public/atlas/effects/political-retouching"
+  },
+  {
+   "slug": "portrait-vignette",
+   "title": "Portrait Vignette",
+   "kind": "historical",
+   "decade": "1860s",
+   "chapter": null,
+   "era": "1860s",
+   "article": "/effect/portrait-vignette",
+   "resource": "/api/public/atlas/effects/portrait-vignette"
+  },
+  {
+   "slug": "posterization",
+   "title": "Posterization",
+   "kind": "historical",
+   "decade": "1990s",
+   "chapter": null,
+   "era": "1990s",
+   "article": "/effect/posterization",
+   "resource": "/api/public/atlas/effects/posterization"
+  },
+  {
+   "slug": "praxinoscope",
+   "title": "Praxinoscope",
+   "kind": "historical",
+   "decade": "1870s",
+   "chapter": null,
+   "era": "1870s",
+   "article": "/effect/praxinoscope",
+   "resource": "/api/public/atlas/effects/praxinoscope"
+  },
+  {
+   "slug": "prewitt-edge",
+   "title": "Prewitt Edges",
+   "kind": "digital",
+   "decade": null,
+   "chapter": 1,
+   "era": "01 Edge & Features",
+   "article": "/effect/prewitt-edge",
+   "resource": "/api/public/atlas/effects/prewitt-edge"
+  },
+  {
+   "slug": "psychedelic-poster-art",
+   "title": "Psychedelic Poster Art",
+   "kind": "historical",
+   "decade": "1960s",
+   "chapter": null,
+   "era": "1960s",
+   "article": "/effect/psychedelic-poster-art",
+   "resource": "/api/public/atlas/effects/psychedelic-poster-art"
+  },
+  {
+   "slug": "pulfrich-effect",
+   "title": "Pulfrich Effect",
+   "kind": "historical",
+   "decade": "1920s",
+   "chapter": null,
+   "era": "1920s",
+   "article": "/effect/pulfrich-effect",
+   "resource": "/api/public/atlas/effects/pulfrich-effect"
+  },
+  {
+   "slug": "push-processing",
+   "title": "Push Processing",
+   "kind": "historical",
+   "decade": "1960s",
+   "chapter": null,
+   "era": "1960s",
+   "article": "/effect/push-processing",
+   "resource": "/api/public/atlas/effects/push-processing"
+  },
+  {
+   "slug": "quantel-paintbox",
+   "title": "Quantel Paintbox",
+   "kind": "historical",
+   "decade": "1980s",
+   "chapter": null,
+   "era": "1980s",
+   "article": "/effect/quantel-paintbox",
+   "resource": "/api/public/atlas/effects/quantel-paintbox"
+  },
+  {
+   "slug": "quickshift-superpixels",
+   "title": "Quickshift Superpixels",
+   "kind": "digital",
+   "decade": null,
+   "chapter": 2,
+   "era": "02 Masks & Control",
+   "article": "/effect/quickshift-superpixels",
+   "resource": "/api/public/atlas/effects/quickshift-superpixels"
+  },
+  {
+   "slug": "rack-focus",
+   "title": "Rack Focus",
+   "kind": "historical",
+   "decade": "1960s",
+   "chapter": null,
+   "era": "1960s",
+   "article": "/effect/rack-focus",
+   "resource": "/api/public/atlas/effects/rack-focus"
+  },
+  {
+   "slug": "radial-zoom-blur",
+   "title": "Radial Zoom Blur",
+   "kind": "digital",
+   "decade": null,
+   "chapter": 6,
+   "era": "06 Space & Optics",
+   "article": "/effect/radial-zoom-blur",
+   "resource": "/api/public/atlas/effects/radial-zoom-blur"
+  },
+  {
+   "slug": "radiosity",
+   "title": "Radiosity",
+   "kind": "historical",
+   "decade": "1980s",
+   "chapter": null,
+   "era": "1980s",
+   "article": "/effect/radiosity",
+   "resource": "/api/public/atlas/effects/radiosity"
+  },
+  {
+   "slug": "random-walker-segmentation",
+   "title": "Random Walker Segmentation",
+   "kind": "digital",
+   "decade": null,
+   "chapter": 2,
+   "era": "02 Masks & Control",
+   "article": "/effect/random-walker-segmentation",
+   "resource": "/api/public/atlas/effects/random-walker-segmentation"
+  },
+  {
+   "slug": "raster-bars",
+   "title": "Raster Bars",
+   "kind": "historical",
+   "decade": "1980s",
+   "chapter": null,
+   "era": "1980s",
+   "article": "/effect/raster-bars",
+   "resource": "/api/public/atlas/effects/raster-bars"
+  },
+  {
+   "slug": "raycasting",
+   "title": "Raycasting",
+   "kind": "historical",
+   "decade": "1990s",
+   "chapter": null,
+   "era": "1990s",
+   "article": "/effect/raycasting",
+   "resource": "/api/public/atlas/effects/raycasting"
+  },
+  {
+   "slug": "reaction-diffusion-patterns",
+   "title": "Reaction-Diffusion Patterns",
+   "kind": "historical",
+   "decade": "1990s",
+   "chapter": null,
+   "era": "1990s",
+   "article": "/effect/reaction-diffusion-patterns",
+   "resource": "/api/public/atlas/effects/reaction-diffusion-patterns"
+  },
+  {
+   "slug": "rear-projection",
+   "title": "Rear Projection",
+   "kind": "historical",
+   "decade": "1930s",
+   "chapter": null,
+   "era": "1930s",
+   "article": "/effect/rear-projection",
+   "resource": "/api/public/atlas/effects/rear-projection"
+  },
+  {
+   "slug": "recursive-ray-tracing",
+   "title": "Recursive Ray Tracing",
+   "kind": "historical",
+   "decade": "1980s",
+   "chapter": null,
+   "era": "1980s",
+   "article": "/effect/recursive-ray-tracing",
+   "resource": "/api/public/atlas/effects/recursive-ray-tracing"
+  },
+  {
+   "slug": "redscale-film",
+   "title": "Redscale Film",
+   "kind": "historical",
+   "decade": "2000s",
+   "chapter": null,
+   "era": "2000s",
+   "article": "/effect/redscale-film",
+   "resource": "/api/public/atlas/effects/redscale-film"
+  },
+  {
+   "slug": "reinhard-color-transfer",
+   "title": "Reinhard Color Transfer",
+   "kind": "digital",
+   "decade": null,
+   "chapter": 3,
+   "era": "03 Color & Quantization",
+   "article": "/effect/reinhard-color-transfer",
+   "resource": "/api/public/atlas/effects/reinhard-color-transfer"
+  },
+  {
+   "slug": "reverse-motion",
+   "title": "Reverse Motion",
+   "kind": "historical",
+   "decade": "1900s",
+   "chapter": null,
+   "era": "1900s",
+   "article": "/effect/reverse-motion",
+   "resource": "/api/public/atlas/effects/reverse-motion"
+  },
+  {
+   "slug": "rgb-channel-isolation",
+   "title": "RGB Channel Isolation",
+   "kind": "digital",
+   "decade": null,
+   "chapter": 3,
+   "era": "03 Color & Quantization",
+   "article": "/effect/rgb-channel-isolation",
+   "resource": "/api/public/atlas/effects/rgb-channel-isolation"
+  },
+  {
+   "slug": "rgb-channel-split",
+   "title": "RGB Channel Split",
+   "kind": "digital",
+   "decade": null,
+   "chapter": 5,
+   "era": "05 Video & Glitch",
+   "article": "/effect/rgb-channel-split",
+   "resource": "/api/public/atlas/effects/rgb-channel-split"
+  },
+  {
+   "slug": "rgb-split",
+   "title": "RGB Split",
+   "kind": "historical",
+   "decade": "2010s",
+   "chapter": null,
+   "era": "2010s",
+   "article": "/effect/rgb-split",
+   "resource": "/api/public/atlas/effects/rgb-split"
+  },
+  {
+   "slug": "risograph",
+   "title": "Risograph",
+   "kind": "historical",
+   "decade": "1980s",
+   "chapter": null,
+   "era": "1980s",
+   "article": "/effect/risograph",
+   "resource": "/api/public/atlas/effects/risograph"
+  },
+  {
+   "slug": "risograph-register-error",
+   "title": "Risograph Registration Error",
+   "kind": "digital",
+   "decade": null,
+   "chapter": 4,
+   "era": "04 Print & Dither",
+   "article": "/effect/risograph-register-error",
+   "resource": "/api/public/atlas/effects/risograph-register-error"
+  },
+  {
+   "slug": "roberts-cross",
+   "title": "Roberts Cross",
+   "kind": "digital",
+   "decade": null,
+   "chapter": 1,
+   "era": "01 Edge & Features",
+   "article": "/effect/roberts-cross",
+   "resource": "/api/public/atlas/effects/roberts-cross"
+  },
+  {
+   "slug": "rolling-shutter-wobble",
+   "title": "Rolling Shutter Wobble",
+   "kind": "digital",
+   "decade": null,
+   "chapter": 5,
+   "era": "05 Video & Glitch",
+   "article": "/effect/rolling-shutter-wobble",
+   "resource": "/api/public/atlas/effects/rolling-shutter-wobble"
+  },
+  {
+   "slug": "rolling-ball-background",
+   "title": "Rolling-Ball Background",
+   "kind": "digital",
+   "decade": null,
+   "chapter": 7,
+   "era": "07 Filters & Motion",
+   "article": "/effect/rolling-ball-background",
+   "resource": "/api/public/atlas/effects/rolling-ball-background"
+  },
+  {
+   "slug": "rotoscoping",
+   "title": "Rotoscoping",
+   "kind": "historical",
+   "decade": "1910s",
+   "chapter": null,
+   "era": "1910s",
+   "article": "/effect/rotoscoping",
+   "resource": "/api/public/atlas/effects/rotoscoping"
+  },
+  {
+   "slug": "rutt-etra-scan-processing",
+   "title": "Rutt–Etra Scan Processing",
+   "kind": "historical",
+   "decade": "1970s",
+   "chapter": null,
+   "era": "1970s",
+   "article": "/effect/rutt-etra-scan-processing",
+   "resource": "/api/public/atlas/effects/rutt-etra-scan-processing"
+  },
+  {
+   "slug": "saliency-map",
+   "title": "Saliency Map",
+   "kind": "digital",
+   "decade": null,
+   "chapter": 2,
+   "era": "02 Masks & Control",
+   "article": "/effect/saliency-map",
+   "resource": "/api/public/atlas/effects/saliency-map"
+  },
+  {
+   "slug": "salted-paper-print",
+   "title": "Salted Paper Print",
+   "kind": "historical",
+   "decade": "1840s",
+   "chapter": null,
+   "era": "1840s",
+   "article": "/effect/salted-paper-print",
+   "resource": "/api/public/atlas/effects/salted-paper-print"
+  },
+  {
+   "slug": "sand-animation",
+   "title": "Sand Animation",
+   "kind": "historical",
+   "decade": "1960s",
+   "chapter": null,
+   "era": "1960s",
+   "article": "/effect/sand-animation",
+   "resource": "/api/public/atlas/effects/sand-animation"
+  },
+  {
+   "slug": "saturation-boost",
+   "title": "Saturation Boost",
+   "kind": "digital",
+   "decade": null,
+   "chapter": 3,
+   "era": "03 Color & Quantization",
+   "article": "/effect/saturation-boost",
+   "resource": "/api/public/atlas/effects/saturation-boost"
+  },
+  {
+   "slug": "scanimate-analog-animation",
+   "title": "Scanimate Analog Animation",
+   "kind": "historical",
+   "decade": "1970s",
+   "chapter": null,
+   "era": "1970s",
+   "article": "/effect/scanimate-analog-animation",
+   "resource": "/api/public/atlas/effects/scanimate-analog-animation"
+  },
+  {
+   "slug": "scanline-displacement",
+   "title": "Scanline Displacement",
+   "kind": "digital",
+   "decade": null,
+   "chapter": 5,
+   "era": "05 Video & Glitch",
+   "article": "/effect/scanline-displacement",
+   "resource": "/api/public/atlas/effects/scanline-displacement"
+  },
+  {
+   "slug": "scanning-electron-micrograph",
+   "title": "Scanning Electron Micrograph",
+   "kind": "historical",
+   "decade": "1960s",
+   "chapter": null,
+   "era": "1960s",
+   "article": "/effect/scanning-electron-micrograph",
+   "resource": "/api/public/atlas/effects/scanning-electron-micrograph"
+  },
+  {
+   "slug": "scharr-filter",
+   "title": "Scharr Filter",
+   "kind": "digital",
+   "decade": null,
+   "chapter": 1,
+   "era": "01 Edge & Features",
+   "article": "/effect/scharr-filter",
+   "resource": "/api/public/atlas/effects/scharr-filter"
+  },
+  {
+   "slug": "schlieren-photography",
+   "title": "Schlieren Photography",
+   "kind": "historical",
+   "decade": "1860s",
+   "chapter": null,
+   "era": "1860s",
+   "article": "/effect/schlieren-photography",
+   "resource": "/api/public/atlas/effects/schlieren-photography"
+  },
+  {
+   "slug": "schufftan-process",
+   "title": "Schüfftan Process",
+   "kind": "historical",
+   "decade": "1920s",
+   "chapter": null,
+   "era": "1920s",
+   "article": "/effect/schufftan-process",
+   "resource": "/api/public/atlas/effects/schufftan-process"
+  },
+  {
+   "slug": "screen-tearing",
+   "title": "Screen Tearing",
+   "kind": "digital",
+   "decade": null,
+   "chapter": 5,
+   "era": "05 Video & Glitch",
+   "article": "/effect/screen-tearing",
+   "resource": "/api/public/atlas/effects/screen-tearing"
+  },
+  {
+   "slug": "scribble-control",
+   "title": "Scribble Control",
+   "kind": "digital",
+   "decade": null,
+   "chapter": 2,
+   "era": "02 Masks & Control",
+   "article": "/effect/scribble-control",
+   "resource": "/api/public/atlas/effects/scribble-control"
+  },
+  {
+   "slug": "seam-carving",
+   "title": "Seam Carving",
+   "kind": "digital",
+   "decade": null,
+   "chapter": 7,
+   "era": "07 Filters & Motion",
+   "article": "/effect/seam-carving",
+   "resource": "/api/public/atlas/effects/seam-carving"
+  },
+  {
+   "slug": "seamless-tiling",
+   "title": "Seamless Tiling",
+   "kind": "digital",
+   "decade": null,
+   "chapter": 8,
+   "era": "08 AI Pipelines",
+   "article": "/effect/seamless-tiling",
+   "resource": "/api/public/atlas/effects/seamless-tiling"
+  },
+  {
+   "slug": "segmentation-boundaries",
+   "title": "Segmentation Boundaries",
+   "kind": "digital",
+   "decade": null,
+   "chapter": 2,
+   "era": "02 Masks & Control",
+   "article": "/effect/segmentation-boundaries",
+   "resource": "/api/public/atlas/effects/segmentation-boundaries"
+  },
+  {
+   "slug": "selective-color",
+   "title": "Selective Color",
+   "kind": "historical",
+   "decade": "1990s",
+   "chapter": null,
+   "era": "1990s",
+   "article": "/effect/selective-color",
+   "resource": "/api/public/atlas/effects/selective-color"
+  },
+  {
+   "slug": "semantic-segmentation-map",
+   "title": "Semantic Segmentation Map",
+   "kind": "digital",
+   "decade": null,
+   "chapter": 2,
+   "era": "02 Masks & Control",
+   "article": "/effect/semantic-segmentation-map",
+   "resource": "/api/public/atlas/effects/semantic-segmentation-map"
+  },
+  {
+   "slug": "sepia-matrix",
+   "title": "Sepia Matrix",
+   "kind": "digital",
+   "decade": null,
+   "chapter": 3,
+   "era": "03 Color & Quantization",
+   "article": "/effect/sepia-matrix",
+   "resource": "/api/public/atlas/effects/sepia-matrix"
+  },
+  {
+   "slug": "sepia-toning",
+   "title": "Sepia Toning",
+   "kind": "historical",
+   "decade": "1890s",
+   "chapter": null,
+   "era": "1890s",
+   "article": "/effect/sepia-toning",
+   "resource": "/api/public/atlas/effects/sepia-toning"
+  },
+  {
+   "slug": "shaky-cam",
+   "title": "Shaky Cam",
+   "kind": "historical",
+   "decade": "1990s",
+   "chapter": null,
+   "era": "1990s",
+   "article": "/effect/shaky-cam",
+   "resource": "/api/public/atlas/effects/shaky-cam"
+  },
+  {
+   "slug": "shitomasi-corners",
+   "title": "Shi–Tomasi Corners",
+   "kind": "digital",
+   "decade": null,
+   "chapter": 1,
+   "era": "01 Edge & Features",
+   "article": "/effect/shitomasi-corners",
+   "resource": "/api/public/atlas/effects/shitomasi-corners"
+  },
+  {
+   "slug": "sift-scale-space",
+   "title": "SIFT Scale Space",
+   "kind": "digital",
+   "decade": null,
+   "chapter": 1,
+   "era": "01 Edge & Features",
+   "article": "/effect/sift-scale-space",
+   "resource": "/api/public/atlas/effects/sift-scale-space"
+  },
+  {
+   "slug": "silhouette-animation",
+   "title": "Silhouette Animation",
+   "kind": "historical",
+   "decade": "1920s",
+   "chapter": null,
+   "era": "1920s",
+   "article": "/effect/silhouette-animation",
+   "resource": "/api/public/atlas/effects/silhouette-animation"
+  },
+  {
+   "slug": "silkscreen-print",
+   "title": "Silkscreen Print",
+   "kind": "historical",
+   "decade": "1960s",
+   "chapter": null,
+   "era": "1960s",
+   "article": "/effect/silkscreen-print",
+   "resource": "/api/public/atlas/effects/silkscreen-print"
+  },
+  {
+   "slug": "skeletonization",
+   "title": "Skeletonization",
+   "kind": "digital",
+   "decade": null,
+   "chapter": 2,
+   "era": "02 Masks & Control",
+   "article": "/effect/skeletonization",
+   "resource": "/api/public/atlas/effects/skeletonization"
+  },
+  {
+   "slug": "skeuomorphic-interface",
+   "title": "Skeuomorphic Interface",
+   "kind": "historical",
+   "decade": "2000s",
+   "chapter": null,
+   "era": "2000s",
+   "article": "/effect/skeuomorphic-interface",
+   "resource": "/api/public/atlas/effects/skeuomorphic-interface"
+  },
+  {
+   "slug": "slic-superpixels",
+   "title": "SLIC Superpixels",
+   "kind": "digital",
+   "decade": null,
+   "chapter": 2,
+   "era": "02 Masks & Control",
+   "article": "/effect/slic-superpixels",
+   "resource": "/api/public/atlas/effects/slic-superpixels"
+  },
+  {
+   "slug": "slit-scan-photography",
+   "title": "Slit-Scan Photography",
+   "kind": "historical",
+   "decade": "1960s",
+   "chapter": null,
+   "era": "1960s",
+   "article": "/effect/slit-scan-photography",
+   "resource": "/api/public/atlas/effects/slit-scan-photography"
+  },
+  {
+   "slug": "slow-motion",
+   "title": "Slow Motion",
+   "kind": "historical",
+   "decade": "1920s",
+   "chapter": null,
+   "era": "1920s",
+   "article": "/effect/slow-motion",
+   "resource": "/api/public/atlas/effects/slow-motion"
+  },
+  {
+   "slug": "snorricam",
+   "title": "SnorriCam",
+   "kind": "historical",
+   "decade": "1990s",
+   "chapter": null,
+   "era": "1990s",
+   "article": "/effect/snorricam",
+   "resource": "/api/public/atlas/effects/snorricam"
+  },
+  {
+   "slug": "sobel-magnitude",
+   "title": "Sobel Magnitude",
+   "kind": "digital",
+   "decade": null,
+   "chapter": 1,
+   "era": "01 Edge & Features",
+   "article": "/effect/sobel-magnitude",
+   "resource": "/api/public/atlas/effects/sobel-magnitude"
+  },
+  {
+   "slug": "sobel-x",
+   "title": "Sobel X",
+   "kind": "digital",
+   "decade": null,
+   "chapter": 1,
+   "era": "01 Edge & Features",
+   "article": "/effect/sobel-x",
+   "resource": "/api/public/atlas/effects/sobel-x"
+  },
+  {
+   "slug": "sobel-y",
+   "title": "Sobel Y",
+   "kind": "digital",
+   "decade": null,
+   "chapter": 1,
+   "era": "01 Edge & Features",
+   "article": "/effect/sobel-y",
+   "resource": "/api/public/atlas/effects/sobel-y"
+  },
+  {
+   "slug": "sodium-vapor-process",
+   "title": "Sodium Vapor Process",
+   "kind": "historical",
+   "decade": "1960s",
+   "chapter": null,
+   "era": "1960s",
+   "article": "/effect/sodium-vapor-process",
+   "resource": "/api/public/atlas/effects/sodium-vapor-process"
+  },
+  {
+   "slug": "soft-edge",
+   "title": "Soft Edges",
+   "kind": "digital",
+   "decade": null,
+   "chapter": 2,
+   "era": "02 Masks & Control",
+   "article": "/effect/soft-edge",
+   "resource": "/api/public/atlas/effects/soft-edge"
+  },
+  {
+   "slug": "soft-focus",
+   "title": "Soft Focus",
+   "kind": "historical",
+   "decade": "1860s",
+   "chapter": null,
+   "era": "1860s",
+   "article": "/effect/soft-focus",
+   "resource": "/api/public/atlas/effects/soft-focus"
+  },
+  {
+   "slug": "solarization",
+   "title": "Solarization",
+   "kind": "historical",
+   "decade": "1920s",
+   "chapter": null,
+   "era": "1920s",
+   "article": "/effect/solarization",
+   "resource": "/api/public/atlas/effects/solarization"
+  },
+  {
+   "slug": "solarization-filter",
+   "title": "Solarization Filter",
+   "kind": "digital",
+   "decade": null,
+   "chapter": 3,
+   "era": "03 Color & Quantization",
+   "article": "/effect/solarization-filter",
+   "resource": "/api/public/atlas/effects/solarization-filter"
+  },
+  {
+   "slug": "special-effects-makeup",
+   "title": "Special Effects Makeup",
+   "kind": "historical",
+   "decade": "1920s",
+   "chapter": null,
+   "era": "1920s",
+   "article": "/effect/special-effects-makeup",
+   "resource": "/api/public/atlas/effects/special-effects-makeup"
+  },
+  {
+   "slug": "speed-ramping",
+   "title": "Speed Ramping",
+   "kind": "historical",
+   "decade": "2000s",
+   "chapter": null,
+   "era": "2000s",
+   "article": "/effect/speed-ramping",
+   "resource": "/api/public/atlas/effects/speed-ramping"
+  },
+  {
+   "slug": "spiral-halftone",
+   "title": "Spiral Halftone",
+   "kind": "digital",
+   "decade": null,
+   "chapter": 4,
+   "era": "04 Print & Dither",
+   "article": "/effect/spiral-halftone",
+   "resource": "/api/public/atlas/effects/spiral-halftone"
+  },
+  {
+   "slug": "spirit-duplicator",
+   "title": "Spirit Duplicator",
+   "kind": "historical",
+   "decade": "1920s",
+   "chapter": null,
+   "era": "1920s",
+   "article": "/effect/spirit-duplicator",
+   "resource": "/api/public/atlas/effects/spirit-duplicator"
+  },
+  {
+   "slug": "spirit-photography",
+   "title": "Spirit Photography",
+   "kind": "historical",
+   "decade": "1860s",
+   "chapter": null,
+   "era": "1860s",
+   "article": "/effect/spirit-photography",
+   "resource": "/api/public/atlas/effects/spirit-photography"
+  },
+  {
+   "slug": "spirograph",
+   "title": "Spirograph",
+   "kind": "historical",
+   "decade": "1960s",
+   "chapter": null,
+   "era": "1960s",
+   "article": "/effect/spirograph",
+   "resource": "/api/public/atlas/effects/spirograph"
+  },
+  {
+   "slug": "split-screen",
+   "title": "Split Screen",
+   "kind": "historical",
+   "decade": "1920s",
+   "chapter": null,
+   "era": "1920s",
+   "article": "/effect/split-screen",
+   "resource": "/api/public/atlas/effects/split-screen"
+  },
+  {
+   "slug": "split-toning",
+   "title": "Split Toning",
+   "kind": "historical",
+   "decade": "2010s",
+   "chapter": null,
+   "era": "2010s",
+   "article": "/effect/split-toning",
+   "resource": "/api/public/atlas/effects/split-toning"
+  },
+  {
+   "slug": "split-field-diopter",
+   "title": "Split-Field Diopter",
+   "kind": "historical",
+   "decade": "1970s",
+   "chapter": null,
+   "era": "1970s",
+   "article": "/effect/split-field-diopter",
+   "resource": "/api/public/atlas/effects/split-field-diopter"
+  },
+  {
+   "slug": "sprite-scaling",
+   "title": "Sprite Scaling",
+   "kind": "historical",
+   "decade": "1980s",
+   "chapter": null,
+   "era": "1980s",
+   "article": "/effect/sprite-scaling",
+   "resource": "/api/public/atlas/effects/sprite-scaling"
+  },
+  {
+   "slug": "star-filter",
+   "title": "Star Filter",
+   "kind": "historical",
+   "decade": "1960s",
+   "chapter": null,
+   "era": "1960s",
+   "article": "/effect/star-filter",
+   "resource": "/api/public/atlas/effects/star-filter"
+  },
+  {
+   "slug": "steadicam-float",
+   "title": "Steadicam Float",
+   "kind": "historical",
+   "decade": "1970s",
+   "chapter": null,
+   "era": "1970s",
+   "article": "/effect/steadicam-float",
+   "resource": "/api/public/atlas/effects/steadicam-float"
+  },
+  {
+   "slug": "steel-engraving",
+   "title": "Steel Engraving",
+   "kind": "historical",
+   "decade": "1820s",
+   "chapter": null,
+   "era": "1820s",
+   "article": "/effect/steel-engraving",
+   "resource": "/api/public/atlas/effects/steel-engraving"
+  },
+  {
+   "slug": "stencil-coloring",
+   "title": "Stencil Coloring",
+   "kind": "historical",
+   "decade": "1900s",
+   "chapter": null,
+   "era": "1900s",
+   "article": "/effect/stencil-coloring",
+   "resource": "/api/public/atlas/effects/stencil-coloring"
+  },
+  {
+   "slug": "stereo-day-night-tissue",
+   "title": "Stereo Day-Night Tissue",
+   "kind": "historical",
+   "decade": "1850s",
+   "chapter": null,
+   "era": "1850s",
+   "article": "/effect/stereo-day-night-tissue",
+   "resource": "/api/public/atlas/effects/stereo-day-night-tissue"
+  },
+  {
+   "slug": "stereoscopic-3d-cinema",
+   "title": "Stereoscopic 3D Cinema",
+   "kind": "historical",
+   "decade": "1950s",
+   "chapter": null,
+   "era": "1950s",
+   "article": "/effect/stereoscopic-3d-cinema",
+   "resource": "/api/public/atlas/effects/stereoscopic-3d-cinema"
+  },
+  {
+   "slug": "stereoscopy",
+   "title": "Stereoscopy",
+   "kind": "historical",
+   "decade": "1850s",
+   "chapter": null,
+   "era": "1850s",
+   "article": "/effect/stereoscopy",
+   "resource": "/api/public/atlas/effects/stereoscopy"
+  },
+  {
+   "slug": "stipple-pointillism",
+   "title": "Stipple Pointillism",
+   "kind": "digital",
+   "decade": null,
+   "chapter": 4,
+   "era": "04 Print & Dither",
+   "article": "/effect/stipple-pointillism",
+   "resource": "/api/public/atlas/effects/stipple-pointillism"
+  },
+  {
+   "slug": "stop-trick",
+   "title": "Stop Trick",
+   "kind": "historical",
+   "decade": "1890s",
+   "chapter": null,
+   "era": "1890s",
+   "article": "/effect/stop-trick",
+   "resource": "/api/public/atlas/effects/stop-trick"
+  },
+  {
+   "slug": "stop-motion-animation",
+   "title": "Stop-Motion Animation",
+   "kind": "historical",
+   "decade": "1910s",
+   "chapter": null,
+   "era": "1910s",
+   "article": "/effect/stop-motion-animation",
+   "resource": "/api/public/atlas/effects/stop-motion-animation"
+  },
+  {
+   "slug": "stroboscopic-photography",
+   "title": "Stroboscopic Photography",
+   "kind": "historical",
+   "decade": "1930s",
+   "chapter": null,
+   "era": "1930s",
+   "article": "/effect/stroboscopic-photography",
+   "resource": "/api/public/atlas/effects/stroboscopic-photography"
+  },
+  {
+   "slug": "structure-tensor-orientation",
+   "title": "Structure Tensor Orientation",
+   "kind": "digital",
+   "decade": null,
+   "chapter": 1,
+   "era": "01 Edge & Features",
+   "article": "/effect/structure-tensor-orientation",
+   "resource": "/api/public/atlas/effects/structure-tensor-orientation"
+  },
+  {
+   "slug": "subsurface-scattering",
+   "title": "Subsurface Scattering",
+   "kind": "historical",
+   "decade": "2000s",
+   "chapter": null,
+   "era": "2000s",
+   "article": "/effect/subsurface-scattering",
+   "resource": "/api/public/atlas/effects/subsurface-scattering"
+  },
+  {
+   "slug": "super-resolution",
+   "title": "Super-Resolution",
+   "kind": "digital",
+   "decade": null,
+   "chapter": 8,
+   "era": "08 AI Pipelines",
+   "article": "/effect/super-resolution",
+   "resource": "/api/public/atlas/effects/super-resolution"
+  },
+  {
+   "slug": "swirl",
+   "title": "Swirl",
+   "kind": "digital",
+   "decade": null,
+   "chapter": 6,
+   "era": "06 Space & Optics",
+   "article": "/effect/swirl",
+   "resource": "/api/public/atlas/effects/swirl"
+  },
+  {
+   "slug": "teal-and-orange-color-grading",
+   "title": "Teal and Orange",
+   "kind": "historical",
+   "decade": "2000s",
+   "chapter": null,
+   "era": "2000s",
+   "article": "/effect/teal-and-orange-color-grading",
+   "resource": "/api/public/atlas/effects/teal-and-orange-color-grading"
+  },
+  {
+   "slug": "teletext-graphics",
+   "title": "Teletext Graphics",
+   "kind": "historical",
+   "decade": "1970s",
+   "chapter": null,
+   "era": "1970s",
+   "article": "/effect/teletext-graphics",
+   "resource": "/api/public/atlas/effects/teletext-graphics"
+  },
+  {
+   "slug": "template-matching-heatmap",
+   "title": "Template Matching Heatmap",
+   "kind": "digital",
+   "decade": null,
+   "chapter": 1,
+   "era": "01 Edge & Features",
+   "article": "/effect/template-matching-heatmap",
+   "resource": "/api/public/atlas/effects/template-matching-heatmap"
+  },
+  {
+   "slug": "temporal-echo",
+   "title": "Temporal Echo",
+   "kind": "digital",
+   "decade": null,
+   "chapter": 7,
+   "era": "07 Filters & Motion",
+   "article": "/effect/temporal-echo",
+   "resource": "/api/public/atlas/effects/temporal-echo"
+  },
+  {
+   "slug": "text-to-image-generation",
+   "title": "Text-to-Image Generation",
+   "kind": "historical",
+   "decade": "2020s",
+   "chapter": null,
+   "era": "2020s",
+   "article": "/effect/text-to-image-generation",
+   "resource": "/api/public/atlas/effects/text-to-image-generation"
+  },
+  {
+   "slug": "texture-mapping",
+   "title": "Texture Mapping",
+   "kind": "historical",
+   "decade": "1970s",
+   "chapter": null,
+   "era": "1970s",
+   "article": "/effect/texture-mapping",
+   "resource": "/api/public/atlas/effects/texture-mapping"
+  },
+  {
+   "slug": "thaumatrope",
+   "title": "Thaumatrope",
+   "kind": "historical",
+   "decade": "1820s",
+   "chapter": null,
+   "era": "1820s",
+   "article": "/effect/thaumatrope",
+   "resource": "/api/public/atlas/effects/thaumatrope"
+  },
+  {
+   "slug": "thermal-false-color-look",
+   "title": "Thermal False Color",
+   "kind": "historical",
+   "decade": "2020s",
+   "chapter": null,
+   "era": "2020s",
+   "article": "/effect/thermal-false-color-look",
+   "resource": "/api/public/atlas/effects/thermal-false-color-look"
+  },
+  {
+   "slug": "thin-plate-spline-warp",
+   "title": "Thin-Plate Spline Warp",
+   "kind": "digital",
+   "decade": null,
+   "chapter": 6,
+   "era": "06 Space & Optics",
+   "article": "/effect/thin-plate-spline-warp",
+   "resource": "/api/public/atlas/effects/thin-plate-spline-warp"
+  },
+  {
+   "slug": "three-strip-technicolor",
+   "title": "Three-Strip Technicolor",
+   "kind": "historical",
+   "decade": "1930s",
+   "chapter": null,
+   "era": "1930s",
+   "article": "/effect/three-strip-technicolor",
+   "resource": "/api/public/atlas/effects/three-strip-technicolor"
+  },
+  {
+   "slug": "threshold",
+   "title": "Threshold",
+   "kind": "historical",
+   "decade": "1990s",
+   "chapter": null,
+   "era": "1990s",
+   "article": "/effect/threshold",
+   "resource": "/api/public/atlas/effects/threshold"
+  },
+  {
+   "slug": "tilt-shift-miniature-look",
+   "title": "Tilt-Shift Miniature",
+   "kind": "digital",
+   "decade": null,
+   "chapter": 6,
+   "era": "06 Space & Optics",
+   "article": "/effect/tilt-shift-miniature-look",
+   "resource": "/api/public/atlas/effects/tilt-shift-miniature-look"
+  },
+  {
+   "slug": "time-displacement",
+   "title": "Time Displacement",
+   "kind": "historical",
+   "decade": "2010s",
+   "chapter": null,
+   "era": "2010s",
+   "article": "/effect/time-displacement",
+   "resource": "/api/public/atlas/effects/time-displacement"
+  },
+  {
+   "slug": "time-lapse",
+   "title": "Time-Lapse",
+   "kind": "historical",
+   "decade": "1980s",
+   "chapter": null,
+   "era": "1980s",
+   "article": "/effect/time-lapse",
+   "resource": "/api/public/atlas/effects/time-lapse"
+  },
+  {
+   "slug": "tintype",
+   "title": "Tintype",
+   "kind": "historical",
+   "decade": "1860s",
+   "chapter": null,
+   "era": "1860s",
+   "article": "/effect/tintype",
+   "resource": "/api/public/atlas/effects/tintype"
+  },
+  {
+   "slug": "total-variation-denoising",
+   "title": "Total Variation Denoising",
+   "kind": "digital",
+   "decade": null,
+   "chapter": 7,
+   "era": "07 Filters & Motion",
+   "article": "/effect/total-variation-denoising",
+   "resource": "/api/public/atlas/effects/total-variation-denoising"
+  },
+  {
+   "slug": "traveling-mat",
+   "title": "Travelling Matte",
+   "kind": "historical",
+   "decade": "1930s",
+   "chapter": null,
+   "era": "1930s",
+   "article": "/effect/traveling-mat",
+   "resource": "/api/public/atlas/effects/traveling-mat"
+  },
+  {
+   "slug": "trimap",
+   "title": "Trimap",
+   "kind": "digital",
+   "decade": null,
+   "chapter": 2,
+   "era": "02 Masks & Control",
+   "article": "/effect/trimap",
+   "resource": "/api/public/atlas/effects/trimap"
+  },
+  {
+   "slug": "truchet-tiles",
+   "title": "Truchet Tiles",
+   "kind": "digital",
+   "decade": null,
+   "chapter": 4,
+   "era": "04 Print & Dither",
+   "article": "/effect/truchet-tiles",
+   "resource": "/api/public/atlas/effects/truchet-tiles"
+  },
+  {
+   "slug": "tv-static-snow",
+   "title": "TV Static Snow",
+   "kind": "digital",
+   "decade": null,
+   "chapter": 5,
+   "era": "05 Video & Glitch",
+   "article": "/effect/tv-static-snow",
+   "resource": "/api/public/atlas/effects/tv-static-snow"
+  },
+  {
+   "slug": "two-color-technicolor",
+   "title": "Two-Color Technicolor",
+   "kind": "historical",
+   "decade": "1920s",
+   "chapter": null,
+   "era": "1920s",
+   "article": "/effect/two-color-technicolor",
+   "resource": "/api/public/atlas/effects/two-color-technicolor"
+  },
+  {
+   "slug": "ultraviolet-photography",
+   "title": "Ultraviolet Photography",
+   "kind": "historical",
+   "decade": "1910s",
+   "chapter": null,
+   "era": "1910s",
+   "article": "/effect/ultraviolet-photography",
+   "resource": "/api/public/atlas/effects/ultraviolet-photography"
+  },
+  {
+   "slug": "undercranking",
+   "title": "Undercranking",
+   "kind": "historical",
+   "decade": "1920s",
+   "chapter": null,
+   "era": "1920s",
+   "article": "/effect/undercranking",
+   "resource": "/api/public/atlas/effects/undercranking"
+  },
+  {
+   "slug": "unsharp-mask",
+   "title": "Unsharp Mask",
+   "kind": "digital",
+   "decade": null,
+   "chapter": 7,
+   "era": "07 Filters & Motion",
+   "article": "/effect/unsharp-mask",
+   "resource": "/api/public/atlas/effects/unsharp-mask"
+  },
+  {
+   "slug": "van-dyke-brown-print",
+   "title": "Van Dyke Brown Print",
+   "kind": "historical",
+   "decade": "1890s",
+   "chapter": null,
+   "era": "1890s",
+   "article": "/effect/van-dyke-brown-print",
+   "resource": "/api/public/atlas/effects/van-dyke-brown-print"
+  },
+  {
+   "slug": "vaporwave-aesthetic",
+   "title": "Vaporwave Aesthetic",
+   "kind": "historical",
+   "decade": "2010s",
+   "chapter": null,
+   "era": "2010s",
+   "article": "/effect/vaporwave-aesthetic",
+   "resource": "/api/public/atlas/effects/vaporwave-aesthetic"
+  },
+  {
+   "slug": "vector-display-graphics",
+   "title": "Vector Display Graphics",
+   "kind": "historical",
+   "decade": "1970s",
+   "chapter": null,
+   "era": "1970s",
+   "article": "/effect/vector-display-graphics",
+   "resource": "/api/public/atlas/effects/vector-display-graphics"
+  },
+  {
+   "slug": "vhs-tape-artifacts",
+   "title": "VHS Tape Artifacts",
+   "kind": "historical",
+   "decade": "1980s",
+   "chapter": null,
+   "era": "1980s",
+   "article": "/effect/vhs-tape-artifacts",
+   "resource": "/api/public/atlas/effects/vhs-tape-artifacts"
+  },
+  {
+   "slug": "vhs-tracking-noise",
+   "title": "VHS Tracking Noise",
+   "kind": "digital",
+   "decade": null,
+   "chapter": 5,
+   "era": "05 Video & Glitch",
+   "article": "/effect/vhs-tracking-noise",
+   "resource": "/api/public/atlas/effects/vhs-tracking-noise"
+  },
+  {
+   "slug": "video-feedback",
+   "title": "Video Feedback",
+   "kind": "historical",
+   "decade": "1970s",
+   "chapter": null,
+   "era": "1970s",
+   "article": "/effect/video-feedback",
+   "resource": "/api/public/atlas/effects/video-feedback"
+  },
+  {
+   "slug": "volumetric-light",
+   "title": "Volumetric Light",
+   "kind": "historical",
+   "decade": "2000s",
+   "chapter": null,
+   "era": "2000s",
+   "article": "/effect/volumetric-light",
+   "resource": "/api/public/atlas/effects/volumetric-light"
+  },
+  {
+   "slug": "voronoi-mosaic",
+   "title": "Voronoi Mosaic",
+   "kind": "digital",
+   "decade": null,
+   "chapter": 4,
+   "era": "04 Print & Dither",
+   "article": "/effect/voronoi-mosaic",
+   "resource": "/api/public/atlas/effects/voronoi-mosaic"
+  },
+  {
+   "slug": "vortograph",
+   "title": "Vortograph",
+   "kind": "historical",
+   "decade": "1910s",
+   "chapter": null,
+   "era": "1910s",
+   "article": "/effect/vortograph",
+   "resource": "/api/public/atlas/effects/vortograph"
+  },
+  {
+   "slug": "voxel-graphics",
+   "title": "Voxel Graphics",
+   "kind": "historical",
+   "decade": "1990s",
+   "chapter": null,
+   "era": "1990s",
+   "article": "/effect/voxel-graphics",
+   "resource": "/api/public/atlas/effects/voxel-graphics"
+  },
+  {
+   "slug": "watercolor-wash",
+   "title": "Watercolor Wash",
+   "kind": "digital",
+   "decade": null,
+   "chapter": 4,
+   "era": "04 Print & Dither",
+   "article": "/effect/watercolor-wash",
+   "resource": "/api/public/atlas/effects/watercolor-wash"
+  },
+  {
+   "slug": "watershed-regions",
+   "title": "Watershed Regions",
+   "kind": "digital",
+   "decade": null,
+   "chapter": 2,
+   "era": "02 Masks & Control",
+   "article": "/effect/watershed-regions",
+   "resource": "/api/public/atlas/effects/watershed-regions"
+  },
+  {
+   "slug": "wave-displacement",
+   "title": "Wave Displacement",
+   "kind": "digital",
+   "decade": null,
+   "chapter": 6,
+   "era": "06 Space & Optics",
+   "article": "/effect/wave-displacement",
+   "resource": "/api/public/atlas/effects/wave-displacement"
+  },
+  {
+   "slug": "wet-plate-collodion",
+   "title": "Wet-Plate Collodion",
+   "kind": "historical",
+   "decade": "1850s",
+   "chapter": null,
+   "era": "1850s",
+   "article": "/effect/wet-plate-collodion",
+   "resource": "/api/public/atlas/effects/wet-plate-collodion"
+  },
+  {
+   "slug": "whip-pan",
+   "title": "Whip Pan",
+   "kind": "historical",
+   "decade": "1950s",
+   "chapter": null,
+   "era": "1950s",
+   "article": "/effect/whip-pan",
+   "resource": "/api/public/atlas/effects/whip-pan"
+  },
+  {
+   "slug": "white-balance-shift",
+   "title": "White Balance Shift",
+   "kind": "digital",
+   "decade": null,
+   "chapter": 3,
+   "era": "03 Color & Quantization",
+   "article": "/effect/white-balance-shift",
+   "resource": "/api/public/atlas/effects/white-balance-shift"
+  },
+  {
+   "slug": "wiener-deblurring",
+   "title": "Wiener Deblurring",
+   "kind": "digital",
+   "decade": null,
+   "chapter": 7,
+   "era": "07 Filters & Motion",
+   "article": "/effect/wiener-deblurring",
+   "resource": "/api/public/atlas/effects/wiener-deblurring"
+  },
+  {
+   "slug": "williams-process",
+   "title": "Williams Process",
+   "kind": "historical",
+   "decade": "1910s",
+   "chapter": null,
+   "era": "1910s",
+   "article": "/effect/williams-process",
+   "resource": "/api/public/atlas/effects/williams-process"
+  },
+  {
+   "slug": "wipe",
+   "title": "Wipe",
+   "kind": "historical",
+   "decade": "1900s",
+   "chapter": null,
+   "era": "1900s",
+   "article": "/effect/wipe",
+   "resource": "/api/public/atlas/effects/wipe"
+  },
+  {
+   "slug": "wire-removal",
+   "title": "Wire Removal",
+   "kind": "historical",
+   "decade": "1990s",
+   "chapter": null,
+   "era": "1990s",
+   "article": "/effect/wire-removal",
+   "resource": "/api/public/atlas/effects/wire-removal"
+  },
+  {
+   "slug": "wireframe-cgi",
+   "title": "Wireframe CGI",
+   "kind": "historical",
+   "decade": "1970s",
+   "chapter": null,
+   "era": "1970s",
+   "article": "/effect/wireframe-cgi",
+   "resource": "/api/public/atlas/effects/wireframe-cgi"
+  },
+  {
+   "slug": "wireframe-overlay",
+   "title": "Wireframe Overlay",
+   "kind": "digital",
+   "decade": null,
+   "chapter": 2,
+   "era": "02 Masks & Control",
+   "article": "/effect/wireframe-overlay",
+   "resource": "/api/public/atlas/effects/wireframe-overlay"
+  },
+  {
+   "slug": "woodburytype",
+   "title": "Woodburytype",
+   "kind": "historical",
+   "decade": "1860s",
+   "chapter": null,
+   "era": "1860s",
+   "article": "/effect/woodburytype",
+   "resource": "/api/public/atlas/effects/woodburytype"
+  },
+  {
+   "slug": "woodcut-print",
+   "title": "Woodcut Print",
+   "kind": "digital",
+   "decade": null,
+   "chapter": 4,
+   "era": "04 Print & Dither",
+   "article": "/effect/woodcut-print",
+   "resource": "/api/public/atlas/effects/woodcut-print"
+  },
+  {
+   "slug": "wordart",
+   "title": "WordArt",
+   "kind": "historical",
+   "decade": "1990s",
+   "chapter": null,
+   "era": "1990s",
+   "article": "/effect/wordart",
+   "resource": "/api/public/atlas/effects/wordart"
+  },
+  {
+   "slug": "x-ray-radiograph",
+   "title": "X-Ray Radiograph",
+   "kind": "historical",
+   "decade": "1890s",
+   "chapter": null,
+   "era": "1890s",
+   "article": "/effect/x-ray-radiograph",
+   "resource": "/api/public/atlas/effects/x-ray-radiograph"
+  },
+  {
+   "slug": "xerographic-animation",
+   "title": "Xerographic Animation",
+   "kind": "historical",
+   "decade": "1960s",
+   "chapter": null,
+   "era": "1960s",
+   "article": "/effect/xerographic-animation",
+   "resource": "/api/public/atlas/effects/xerographic-animation"
+  },
+  {
+   "slug": "zoetrope",
+   "title": "Zoetrope",
+   "kind": "historical",
+   "decade": "1830s",
+   "chapter": null,
+   "era": "1830s",
+   "article": "/effect/zoetrope",
+   "resource": "/api/public/atlas/effects/zoetrope"
+  },
+  {
+   "slug": "zone-system",
+   "title": "Zone System",
+   "kind": "historical",
+   "decade": "1930s",
+   "chapter": null,
+   "era": "1930s",
+   "article": "/effect/zone-system",
+   "resource": "/api/public/atlas/effects/zone-system"
+  },
+  {
+   "slug": "zoom-blur",
+   "title": "Zoom Blur",
+   "kind": "historical",
+   "decade": "2010s",
+   "chapter": null,
+   "era": "2010s",
+   "article": "/effect/zoom-blur",
+   "resource": "/api/public/atlas/effects/zoom-blur"
+  }
+ ]
+}

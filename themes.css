@@ -1,0 +1,288 @@
+/* 主题皮肤：默认「苹果风 × 莫兰迪」+ 三套赛博朋克配色
+   只换颜色，版式、字号、间距一律不动。                             */
+
+/* ---------- 基础色板（默认 = 莫兰迪米白） ---------- */
+:root {
+  --chart-1: #7C8EA6;
+  --chart-2: #C4B3A4;
+  --chart-3: #D3C49B;
+  --chart-4: #8FA396;
+
+  --plate: #EBE7DC;
+  --plate-ink: #3B3E44;
+  --plate-line: rgba(180, 174, 160, .55);
+  --plate-seam: rgba(150, 144, 130, .4);
+  --plate-shade: 60, 60, 60;
+
+  --dot: #FBFAF7;
+  --dot-stroke: rgba(124, 142, 166, .55);
+
+  --half-bg: #F1F5FF;
+  --half-sun: #2F6BEB;
+  --half-mid: #9DB8F6;
+
+  --s1: #C0483C;
+  --s2: #2E7358;
+  --s3: #35597F;
+  --figure: #3F4348;
+  --still-bg-1: #F6F3EC;
+  --still-bg-2: #E4E1D6;
+  --line-strong: #B9AE9C;
+  --still-blend: multiply;
+
+  --zh-glow: none;
+}
+
+/* ================= 赛博 A · 霓虹紫青 ================= */
+html[data-theme="violet"] {
+  --bg: #07060D;
+  --bg-deep: #161227;
+  --card: #100D1C;
+  --line: #272238;
+  --ink: #ECE8FA;
+  --ink-soft: #B5AFCC;
+  --muted: #7B7499;
+
+  --blue: #35E0F0;
+  --sage: #63F5B8;
+  --clay: #FF3D8B;
+
+  --surface-2: #150F22;
+  --surface-2-line: rgba(255, 255, 255, .07);
+  --prompt-ink: #D3CDEA;
+  --prompt-label: #8E86AC;
+  --glass: rgba(16, 13, 28, .72);
+  --glass-2: rgba(16, 13, 28, .62);
+  --link: #6FE3F2;
+  --link-line: rgba(53, 224, 240, .3);
+  --chip-bg: #1B1730;
+  --chip-ink: #A9A2C6;
+  --chip-cat-bg: rgba(53, 224, 240, .14);
+  --chip-cat-ink: #7DE9F5;
+  --chip-style-bg: rgba(255, 61, 139, .16);
+  --chip-style-ink: #FF8AB6;
+  --tag-motion: #8FE9F3;
+  --tag-style: #FFA3C4;
+  --hairline: rgba(255, 255, 255, .07);
+  --seam: rgba(255, 255, 255, .08);
+  --placeholder: #6B6488;
+  --media-from: #141126;
+  --media-to: #0B0913;
+
+  --shadow: 0 1px 0 rgba(255, 255, 255, .04) inset, 0 10px 30px rgba(0, 0, 0, .55);
+  --shadow-hover: 0 1px 0 rgba(255, 255, 255, .07) inset, 0 18px 44px rgba(0, 0, 0, .7), 0 0 26px rgba(53, 224, 240, .18);
+  --card-border: 1px solid rgba(255, 255, 255, .07);
+  --card-border-hover: 1px solid rgba(53, 224, 240, .45);
+  --glow-1: rgba(53, 224, 240, .16);
+  --glow-2: rgba(255, 61, 139, .13);
+  --topbar-bg: rgba(7, 6, 13, .74);
+  --topbar-line: rgba(255, 255, 255, .06);
+  --zh-glow: 0 0 20px rgba(53, 224, 240, .35);
+
+  --chart-1: #35E0F0;
+  --chart-2: #8A6BFF;
+  --chart-3: #FF3D8B;
+  --chart-4: #63F5B8;
+
+  --plate: #1A1630;
+  --plate-ink: #BFE9F5;
+  --plate-line: rgba(53, 224, 240, .35);
+  --plate-seam: rgba(53, 224, 240, .3);
+  --plate-shade: 255, 255, 255;
+
+  --dot: #F2FEFF;
+  --dot-stroke: rgba(53, 224, 240, .75);
+
+  --half-bg: #0A0813;
+  --half-sun: #35E0F0;
+  --half-mid: #3F5FCE;
+
+  --s1: #FF3D8B;
+  --s2: #35E0F0;
+  --s3: #8A6BFF;
+  --figure: #EDE9FF;
+  --still-bg-1: #1C1733;
+  --still-blend: screen;
+  --still-bg-2: #0A0813;
+  --line-strong: rgba(140, 160, 255, .55);
+}
+
+/* ================= 赛博 B · 青绿终端 ================= */
+html[data-theme="jade"] {
+  --bg: #04090A;
+  --bg-deep: #0C1917;
+  --card: #08100F;
+  --line: #17302B;
+  --ink: #DFF7EE;
+  --ink-soft: #A7CDC1;
+  --muted: #6E8E86;
+
+  --blue: #22E3B4;
+  --sage: #A8FF60;
+  --clay: #FFB020;
+
+  --surface-2: #0A1614;
+  --surface-2-line: rgba(255, 255, 255, .06);
+  --prompt-ink: #C6E8DD;
+  --prompt-label: #7FA79C;
+  --glass: rgba(8, 16, 15, .72);
+  --glass-2: rgba(8, 16, 15, .62);
+  --link: #4FF0C4;
+  --link-line: rgba(34, 227, 180, .3);
+  --chip-bg: #10221F;
+  --chip-ink: #9CC3B7;
+  --chip-cat-bg: rgba(34, 227, 180, .14);
+  --chip-cat-ink: #6EF2CB;
+  --chip-style-bg: rgba(255, 176, 32, .16);
+  --chip-style-ink: #FFC968;
+  --tag-motion: #8CF2D6;
+  --tag-style: #FFD07A;
+  --hairline: rgba(255, 255, 255, .06);
+  --seam: rgba(255, 255, 255, .07);
+  --placeholder: #5E7A72;
+  --media-from: #0B1A18;
+  --media-to: #050C0B;
+
+  --shadow: 0 1px 0 rgba(255, 255, 255, .04) inset, 0 10px 30px rgba(0, 0, 0, .55);
+  --shadow-hover: 0 1px 0 rgba(255, 255, 255, .06) inset, 0 18px 44px rgba(0, 0, 0, .7), 0 0 26px rgba(34, 227, 180, .16);
+  --card-border: 1px solid rgba(255, 255, 255, .06);
+  --card-border-hover: 1px solid rgba(34, 227, 180, .45);
+  --glow-1: rgba(34, 227, 180, .13);
+  --glow-2: rgba(168, 255, 96, .07);
+  --topbar-bg: rgba(4, 9, 10, .76);
+  --topbar-line: rgba(255, 255, 255, .06);
+  --zh-glow: 0 0 20px rgba(34, 227, 180, .3);
+
+  --chart-1: #22E3B4;
+  --chart-2: #4CC9F0;
+  --chart-3: #FFB020;
+  --chart-4: #A8FF60;
+
+  --plate: #0E1F1C;
+  --plate-ink: #B8F5E1;
+  --plate-line: rgba(34, 227, 180, .32);
+  --plate-seam: rgba(34, 227, 180, .26);
+  --plate-shade: 255, 255, 255;
+
+  --dot: #EAFFF9;
+  --dot-stroke: rgba(34, 227, 180, .75);
+
+  --half-bg: #050D0C;
+  --half-sun: #22E3B4;
+  --half-mid: #2F8FA0;
+
+  --s1: #FFB020;
+  --s2: #22E3B4;
+  --s3: #4CC9F0;
+  --figure: #E6FFF8;
+  --still-bg-1: #0E211E;
+  --still-blend: screen;
+  --still-bg-2: #050C0B;
+  --line-strong: rgba(90, 220, 190, .5);
+}
+
+/* ================= 赛博 C · 落日霓虹 ================= */
+html[data-theme="sunset"] {
+  --bg: #12061C;
+  --bg-deep: #26102F;
+  --card: #1B0A28;
+  --line: #34184A;
+  --ink: #F6E9FF;
+  --ink-soft: #C9AEDA;
+  --muted: #9374A6;
+
+  --blue: #FF4D9D;
+  --sage: #9B6BFF;
+  --clay: #FF8A3D;
+
+  --surface-2: #200E2E;
+  --surface-2-line: rgba(255, 255, 255, .08);
+  --prompt-ink: #E4CFF3;
+  --prompt-label: #A583B9;
+  --glass: rgba(27, 10, 40, .74);
+  --glass-2: rgba(27, 10, 40, .64);
+  --link: #FF82BC;
+  --link-line: rgba(255, 77, 157, .32);
+  --chip-bg: #2A123D;
+  --chip-ink: #C3A5D8;
+  --chip-cat-bg: rgba(255, 77, 157, .16);
+  --chip-cat-ink: #FF9CC9;
+  --chip-style-bg: rgba(155, 107, 255, .18);
+  --chip-style-ink: #C8AEFF;
+  --tag-motion: #FFA6CE;
+  --tag-style: #CDB4FF;
+  --hairline: rgba(255, 255, 255, .08);
+  --seam: rgba(255, 255, 255, .09);
+  --placeholder: #7C5F92;
+  --media-from: #241033;
+  --media-to: #140721;
+
+  --shadow: 0 1px 0 rgba(255, 255, 255, .05) inset, 0 10px 30px rgba(0, 0, 0, .55);
+  --shadow-hover: 0 1px 0 rgba(255, 255, 255, .08) inset, 0 18px 44px rgba(0, 0, 0, .68), 0 0 26px rgba(255, 77, 157, .2);
+  --card-border: 1px solid rgba(255, 255, 255, .08);
+  --card-border-hover: 1px solid rgba(255, 77, 157, .5);
+  --glow-1: rgba(255, 77, 157, .16);
+  --glow-2: rgba(255, 138, 61, .12);
+  --topbar-bg: rgba(18, 6, 28, .76);
+  --topbar-line: rgba(255, 255, 255, .07);
+  --zh-glow: 0 0 20px rgba(255, 77, 157, .32);
+
+  --chart-1: #FF4D9D;
+  --chart-2: #9B6BFF;
+  --chart-3: #FF8A3D;
+  --chart-4: #4CC9F0;
+
+  --plate: #2A123D;
+  --plate-ink: #FFD9EC;
+  --plate-line: rgba(255, 77, 157, .35);
+  --plate-seam: rgba(255, 77, 157, .3);
+  --plate-shade: 255, 255, 255;
+
+  --dot: #FFF0F8;
+  --dot-stroke: rgba(255, 77, 157, .7);
+
+  --half-bg: #150822;
+  --half-sun: #FF4D9D;
+  --half-mid: #7A4BD0;
+
+  --s1: #FF8A3D;
+  --s2: #FF4D9D;
+  --s3: #9B6BFF;
+  --figure: #FBEDFF;
+  --still-bg-1: #2A123D;
+  --still-blend: screen;
+  --still-bg-2: #150822;
+  --line-strong: rgba(200, 140, 255, .55);
+}
+
+/* 赛博主题下的卡片细节：顶部一条霓虹细线 + 数字微光 */
+html[data-theme="violet"] .card .media,
+html[data-theme="jade"] .card .media,
+html[data-theme="sunset"] .card .media {
+  background-image:
+    linear-gradient(var(--hairline) 1px, transparent 1px),
+    linear-gradient(90deg, var(--hairline) 1px, transparent 1px),
+    linear-gradient(180deg, var(--media-from), var(--media-to));
+  background-size: 26px 26px, 26px 26px, 100% 100%;
+}
+
+html[data-theme="violet"] .card .media::before,
+html[data-theme="jade"] .card .media::before,
+html[data-theme="sunset"] .card .media::before {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; top: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--blue), transparent);
+  opacity: .7;
+  z-index: 2;
+}
+html[data-theme="violet"] .names .zh,
+html[data-theme="jade"] .names .zh,
+html[data-theme="sunset"] .names .zh { text-shadow: var(--zh-glow); }
+html[data-theme="violet"] .stat b,
+html[data-theme="jade"] .stat b,
+html[data-theme="sunset"] .stat b { color: var(--blue); }
+html[data-theme="violet"] .themebar,
+html[data-theme="jade"] .themebar,
+html[data-theme="sunset"] .themebar { box-shadow: 0 10px 34px rgba(0, 0, 0, .6); }

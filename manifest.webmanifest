@@ -1,0 +1,17 @@
+{
+  "name": "视觉素材库 · AI 视频视觉参考图鉴",
+  "short_name": "视觉图鉴",
+  "description": "264 条动效骨架 + 504 条视觉风格，可预览、可搜索、可拖进混搭台。",
+  "lang": "zh-CN",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#F4F1EC",
+  "theme_color": "#F4F1EC",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
