@@ -20,7 +20,7 @@
     <div class="logo">素</div>
     <div class="bt">
       <h1>视觉素材库</h1>
-      <p>动效骨架 264 · 风格 token 8 · 本地离线</p>
+      <p id="subline">动效骨架 264 · 风格 512 · 本地离线</p>
     </div>
   </div>
 
@@ -169,6 +169,14 @@
       navigator.serviceWorker.register("./sw.js").catch((e) => console.warn("SW 未注册：", e.message));
     });
   }
+  // 副标题按打开方式说人话：在线版提"可离线"，本地双击走"本地离线"
+  addEventListener("DOMContentLoaded", () => {
+    const s = document.getElementById("subline");
+    if (!s) return;
+    s.textContent = location.protocol.startsWith("http")
+      ? "动效骨架 264 · 风格 512 · 在线 · 可离线缓存"
+      : "动效骨架 264 · 风格 512 · 本地离线";
+  });
 </script>
 </body>
 </html>
