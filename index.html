@@ -45,6 +45,11 @@
 </header>
 
 <nav class="filters">
+  <button id="btn-filters" class="filters-toggle" aria-expanded="false">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"></path></svg>
+    <span>筛选</span><b id="ftoggle-n" hidden>0</b>
+  </button>
+  <div class="filters-body" id="filters-body">
   <div class="seg" id="seg">
     <button data-f="all" class="on">全部 <b>776</b></button>
     <button data-f="motion">动效 <b>264</b></button>
@@ -71,6 +76,7 @@
       <option value="conf">按置信度</option>
     </select>
   </div>
+  </div><!-- /.filters-body -->
 </nav>
 
 <main>

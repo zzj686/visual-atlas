@@ -684,6 +684,8 @@
     $("#fcount").hidden = total === 0;
     $("#btn-clear-f").hidden = total === 0;
     $("#fcount").textContent = "已选 " + total + " 个标签";
+    const badge = $("#ftoggle-n");           // 窄屏折叠按钮上的角标
+    if (badge) { badge.hidden = total === 0; badge.textContent = total; }
   }
 
   /* ---------- 详情侧栏 ---------- */
@@ -1221,6 +1223,16 @@
       TAGS.facets.forEach(f => state.tags[f.key].clear());
       render(true);
     });
+
+    // 窄屏「筛选」折叠；计数徽章跟着选中标签走
+    const ft = $("#btn-filters");
+    if (ft) {
+      ft.addEventListener("click", () => {
+        const f = document.querySelector(".filters");
+        const open = f.classList.toggle("open");
+        ft.setAttribute("aria-expanded", open ? "true" : "false");
+      });
+    }
 
     const pl = $("#btn-pause-lib");
     pl.addEventListener("click", () => {

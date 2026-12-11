@@ -1,6 +1,6 @@
 /* 视觉素材库 · Service Worker
    目标：第二次打开基本不联网；骨架包/图片/详情按需缓存，各自限容量，别把几十 MB 全囤在手机上。 */
-const V = "atlas-v3";   // 改任何静态资源都要抬这个号，否则老用户吃旧缓存
+const V = "atlas-v4";   // 改任何静态资源都要抬这个号，否则老用户吃旧缓存
 const SHELL = `${V}-shell`;
 const IMG = `${V}-img`;
 const DETAIL = `${V}-detail`;

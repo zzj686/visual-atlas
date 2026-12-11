@@ -417,15 +417,71 @@ main { padding: 6px 26px 40px; flex: 1 0 auto; }
 }
 .toast.on { opacity: 1; transform: translateX(-50%); }
 
+/* 筛选区的折叠按钮：只在窄屏出现 */
+.filters-toggle {
+  display: none;
+  align-items: center; gap: 7px;
+  height: 34px; padding: 0 12px; border-radius: 9px;
+  border: 1px solid var(--line); background: #fff; color: var(--ink);
+  font: 600 13px/1 inherit; cursor: pointer;
+}
+.filters-toggle svg { width: 15px; height: 15px; stroke: currentColor; fill: none; stroke-width: 1.6; stroke-linecap: round; }
+.filters-toggle b {
+  min-width: 17px; height: 17px; padding: 0 5px; border-radius: 9px;
+  background: var(--ink); color: #fff; font-size: 10.5px; line-height: 17px;
+}
+
 @media (max-width: 860px) {
-  .top { flex-wrap: wrap; gap: 10px; padding: 10px 14px; }
-  .searchbox { order: 3; max-width: none; width: 100%; }
-  .filters { position: static; padding: 10px 14px; }
+  /* 顶栏：两行网格，标题、按钮各自一格，搜索独占一行 */
+  .top {
+    display: grid; grid-template-columns: 1fr auto;
+    grid-template-areas: "brand actions" "search search";
+    align-items: start; gap: 6px 10px; padding: 10px 14px 12px;
+  }
+  .brand { grid-area: brand; min-width: 0; align-self: start; }
+  .brand .bt { min-width: 0; }
+  .brand .bt h1 { font-size: 15px; }
+  .brand .bt p { font-size: 10.5px; line-height: 1.35; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .topr { grid-area: actions; gap: 6px; }
+  .searchbox { grid-area: search; max-width: none; width: auto; }
+  .stat { display: none; }               /* 结果数在下边分页行有 */
+  .trashbtn { padding: 0 10px; font-size: 0; }   /* 窄屏只留图标 */
+  .trashbtn b { font-size: 11px; margin-left: 3px; }
+  .trashbtn svg { width: 16px; height: 16px; }
+
+  /* 筛选：默认收起，点「筛选」展开；标签行改成横向滑动的一条 */
+  .filters { position: static; padding: 8px 14px 10px; display: block; }
+  .filters-toggle { display: inline-flex; }
+  .filters-body { display: none; margin-top: 10px; }
+  .filters.open .filters-body { display: block; }
+  .frow {
+    flex-wrap: nowrap; overflow-x: auto; overflow-y: hidden;
+    -webkit-overflow-scrolling: touch; scrollbar-width: none;
+    padding-bottom: 2px; gap: 5px;
+  }
+  .frow::-webkit-scrollbar { display: none; }
+  .fbox { display: flex; flex-wrap: nowrap; gap: 5px; }
+  .frow .chip, .frow .flabel { flex: 0 0 auto; }
+  .flabel { width: 40px; font-size: 11px; }
+  .filters.open .filters-body { max-height: 58vh; overflow-y: auto; padding-right: 2px; }
+  .sortwrap { flex-wrap: wrap; gap: 6px 8px; }
+  .chips {
+    flex-wrap: nowrap; overflow-x: auto; overflow-y: hidden;
+    -webkit-overflow-scrolling: touch; scrollbar-width: none;
+  }
+  .chips::-webkit-scrollbar { display: none; }
+  .chips .chip { flex: 0 0 auto; }
+
   main { padding: 4px 14px 30px; }
-  .grid { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 10px; }
-  .pwrap { padding: 12px 10px; }
-  .panel { max-height: 92vh; }
-  .pbody h2, .pbody > *:not(.pv) { margin-left: 16px; margin-right: 16px; }
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .card h3 { font-size: 13px; }
+  .card .meta { font-size: 11px; }
+  .card .badge { font-size: 9.5px; padding: 1px 5px; }
+  .pager { flex-wrap: wrap; gap: 6px; }
+  .pinfo { flex: 1 0 100%; order: 9; text-align: center; font-size: 11.5px; }
+  .pwrap { padding: 10px 8px; }
+  .panel { width: 100%; max-height: 94vh; border-radius: 14px; }
+  .pbody h2 { font-size: 17px; }
   .mshell { inset: 1vh 1vw; }
-  .foot { padding: 14px; }
+  .foot { padding: 14px; font-size: 11px; }
 }
