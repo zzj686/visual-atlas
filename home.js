@@ -129,7 +129,13 @@
       s.src = "mixer/sk/pack-" + pack + ".js";
       s.onload = () => {
         const map = SK_PACKS[pack] || {};
-        Object.keys(map).forEach(id => { SK[id] = map[id]; });
+        Object.keys(map).forEach(id => {
+          // 轨道对象本身不带包/序号，补上：原版渲染要按 "包 + 第几格" 找到对应 cell
+          const sk = map[id];
+          sk.pack = pack;
+          sk.cell = Number(String(id).split("#")[1]) || 0;
+          SK[id] = sk;
+        });
         loadedPacks.add(pack);
         $("#loadinfo").textContent = "已载入 " + loadedPacks.size + " 个包";
         res(true);
@@ -164,6 +170,9 @@
   /* ---------- 缩略图 ---------- */
   function paint(canvas, skel, tk, tRatio) {
     window.__paintN = (window.__paintN || 0) + 1;
+    /* 优先跑原版包代码：骨架是扁平化录制，path 只剩 bbox、字被换字体，重画必然走形。
+       包没到位就先按骨架画着，包一到补一帧（视口内的卡下一帧自然会用上）。 */
+    if (paintReal(canvas, skel, tRatio)) return;
     const W = skel.W || 539, H = skel.H || 208;
     // 分页之后同屏只有 24 张，不必再为省位图而降到 1x；按设备像素比画，线条和字才不发虚
     const dpr = Math.min(2, Math.max(1, window.devicePixelRatio || 1));
@@ -186,6 +195,33 @@
       ctx.fillStyle = tk.palette.bg || "#EEE";
       ctx.fillRect(0, 0, W, H);
     }
+  }
+
+  /* 原版渲染：拿到包就返回 true；包还没到就顺手发起加载（加载完补画一帧）。 */
+  function paintReal(canvas, skel, tRatio) {
+    const PV = window.AtlasPackView;
+    if (!PV || !canvas || window.ATLAS_REAL === false) return false;
+    const key = PV.keyOf(skel);
+    if (!key) return false;
+    const pk = PV.get(key.pack);
+    if (!pk) {
+      // 包还没到：先按骨架画一帧，包到齐了再覆盖成原版
+      PV.load(key.pack).then(ok => {
+        if (ok && canvas.isConnected && !POOL.live.has(canvas)) paint(canvas, skel, tRatio, null);
+      });
+      return false;
+    }
+    const cyc = pk.cycle || skel.cycle || 4;
+    const u = tRatio == null ? PV.poster(pk, key.no) : cyc * tRatio;
+    const ok = PV.paint(canvas, pk, key.no, u);
+    if (ok && tRatio == null && !canvas.dataset.realU) {
+      canvas.dataset.realU = String(u);
+      PV.load(key.pack).then(() => {
+        // 包加载前画过骨架的卡，等包到了用静态帧覆盖一次
+        if (canvas.isConnected && !POOL.live.has(canvas)) paint(canvas, skel, null, null);
+      });
+    }
+    return ok;
   }
 
   // 离开视口很久的缩略图把位图缩掉，别让 264 张 canvas 常驻显存
@@ -234,6 +270,7 @@
       }
     } else {
       const cv = document.createElement("canvas");
+      cv.dataset.sid = item.id;
       thumb.appendChild(cv);
       const ph = el("span", "ph dots");
       ph.innerHTML = "<i></i><i></i><i></i>";
@@ -320,10 +357,8 @@
       const id = cv.dataset.sid;
       if (!id) return;
       if (e.isIntersecting) {
-        const sk = SK[id];
         const item = MOT.find(m => m.id === id);
-        if (sk && item) poolAdd(cv, item, sk);
-        else if (item) ensurePack(item.pack).then(() => { const s2 = SK[id]; if (s2) poolAdd(cv, item, s2); });
+        if (item) poolAdd(cv, item);   // 进视口就一直动
       } else {
         poolRemove(cv);
         // 离得远了就把位图缩掉（rootMargin 之外再走一段才算凉）
@@ -340,26 +375,41 @@
   }
 
   /* ---------- 视口内才播：单 rAF 池 ----------
-     规则：卡片进入视口 → 加入播放池；离开视口 → 立即移出（停在最后一帧）。
-     只用一个 rAF 驱动全部，按"可见数量"动态限帧，避免 20 张卡各跑一条时间线。 */
+     规则：卡片进入视口 → 加入播放池；离开视口 → 移出（停在最后一帧）。
+     只用一个 rAF 驱动全部，按"可见数量"动态限帧，避免 20 张卡各跑一条时间线。
+     播放走原版包（mixer/packview.js），不再用扁平化骨架。 */
   const POOL = {
-    live: new Map(),      // canvas -> { item, sk, tk, t0 }
+    live: new Map(),      // canvas -> { item, key, pk, t0 }
     raf: 0,
     paused: false,
     last: 0,
     fps: 24
   };
 
-  function poolAdd(cv, item, sk) {
-    if (!cv || !sk) return;
-    if (cv.__cold) cv.__cold = false;   // 变凉过，重新进入视口时按新尺寸重画
-    if (!POOL.live.has(cv)) {
+  function poolAdd(cv, item) {
+    if (!cv || !item) return;
+    const PV = window.AtlasPackView;
+    if (!PV) return;
+    const key = PV.keyOf(item);
+    if (!key) return;
+    if (cv.__cold) cv.__cold = false;
+    let ent = POOL.live.get(cv);
+    if (!ent) {
       // 一页最多 96 张，播放池放宽到 32；再多就按进入顺序踢掉旧的（它停在最后一帧，看不出来）
       if (POOL.live.size >= 32) {
         const first = POOL.live.keys().next();
         if (!first.done) POOL.live.delete(first.value);
       }
-      POOL.live.set(cv, { item, sk, tk: tokenFor(item), t0: performance.now() });
+      const pk = PV.get(key.pack);
+      const cyc = (pk && pk.cycle) || 4;
+      // 每张卡随机错开相位，否则 24 张整齐划一地动，看着像假图
+      ent = { item, key, pk, t0: performance.now() - Math.random() * cyc * 1000 };
+      POOL.live.set(cv, ent);
+    }
+    if (!ent.pk) {
+      PV.load(key.pack).then(p => {
+        if (p) { ent.pk = p; poolKick(); }
+      });
     }
     poolKick();
   }
@@ -377,12 +427,13 @@
       POOL.raf = 0;
       if (POOL.paused || !POOL.live.size) return;
       if (skip) { skip = false; POOL.raf = requestAnimationFrame(loop); return; }
+      const PV = window.AtlasPackView;
       const t0 = performance.now();
       POOL.live.forEach((ent, cv) => {
         if (!cv.isConnected) { POOL.live.delete(cv); return; }
-        const cyc = ent.sk.cycle || 4;
-        const t = ((now - ent.t0) / 1000) % cyc;
-        paint(cv, ent.sk, ent.tk, t / cyc);
+        if (!ent.pk || !PV) return;
+        const cyc = ent.pk.cycle || 4;
+        PV.paint(cv, ent.pk, ent.key.no, ((now - ent.t0) / 1000) % cyc);
       });
       const cost = performance.now() - t0;
       POOL.cost = POOL.cost ? POOL.cost * 0.7 + cost * 0.3 : cost;
@@ -413,8 +464,8 @@
     if (!cv.isConnected) return;
     paint(cv, sk, tokenFor(item));
     if (ph) ph.remove();
-    // 纯图片类（artstyle 等）抽不出形状，给个说明，别留一块空白
-    if ((item.nTracks || 0) < 6) {
+    // 纯图片类（artstyle 等）抽不出形状，给个说明；已经跑原版渲染的卡不需要这句
+    if ((item.nTracks || 0) < 6 && !cv.dataset.real) {
       const note = el("span", "ph empty-note");
       note.textContent = "骨架极简 · 建议复用原效果";
       cv.parentNode.appendChild(note);
@@ -782,12 +833,23 @@
       const cv = document.createElement("canvas");
       pv.appendChild(cv);
       body.appendChild(pv);
-      ensurePack(item.pack).then(() => {
-        const sk = SK[item.id];
-        if (!sk) return;
-        const tk = tokenFor(item);
-        startStage(cv, sk, tk);
-      });
+      const PV = window.AtlasPackView;
+      if (PV) {
+        // 弹窗大预览也跑原版包：先给个占位高度，包到了直接播
+        const pk0 = PV.get(item.pack);
+        const w0 = (pk0 && pk0.width) || 539, h0 = (pk0 && pk0.height) || 208;
+        cv.style.width = "100%";
+        cv.style.display = "block";
+        cv.style.aspectRatio = `${w0} / ${h0}`;
+        if (PV.get(item.pack)) startPackStage(cv, item);
+        else PV.load(item.pack).then(() => startPackStage(cv, item));
+      } else {
+        ensurePack(item.pack).then(() => {
+          const sk = SK[item.id];
+          if (!sk) return;
+          startStage(cv, sk, tokenFor(item));
+        });
+      }
     } else if (item.src === "atlas") {
       const pv = el("div", "pv");
       if (item.image) {
@@ -944,19 +1006,55 @@
   }
 
   /* 弹窗里的大图要真动起来：用独立 rAF，关窗即停 */
-  let stageRaf = 0, stageCv = null;
+  let stageRaf = 0, stageCv = null, stageGen = 0;
   function stopStage() {
+    stageGen++;                       // 让所有旧循环自杀，否则残留的 rAF 会互相抢画布 → 一帧内容一帧空白
     if (stageRaf) cancelAnimationFrame(stageRaf);
     stageRaf = 0; stageCv = null;
   }
+  /* 弹窗大预览：原版包播放 */
+  function startPackStage(cv, item) {
+    const PV = window.AtlasPackView;
+    const key = PV && PV.keyOf(item);
+    const pk = key && PV.get(key.pack);
+    if (!pk) return;
+    stopStage();
+    stageCv = cv;
+    const dpr = Math.min(2, Math.max(1, window.devicePixelRatio || 1));
+    const cyc = pk.cycle || 4;
+    /* 从「最有信息量的一帧」起步：否则很多包的开头是空场，一开窗看着像没渲染 */
+    const p0 = PV.poster(pk, key.no) || 0;
+    const t0 = performance.now() - p0 * 1000;
+    /* 先同步补一帧，避免弹窗打开的头几帧是空白 */
+    try {
+      const w0 = cv.clientWidth || 800;
+      const h0 = Math.round(w0 * (pk.height || 208) / (pk.width || 539));
+      cv.width = Math.round(w0 * Math.min(2, Math.max(1, window.devicePixelRatio || 1)));
+      cv.height = Math.round(h0 * Math.min(2, Math.max(1, window.devicePixelRatio || 1)));
+      PV.paint(cv, pk, key.no, p0);
+    } catch (e) { /* 尺寸异常就交给下面的循环 */ }
+    const gen = stageGen;
+    const loop = (now) => {
+      if (gen !== stageGen || !cv.isConnected) { return; }
+      const cw = cv.clientWidth || 800;
+      const ch = Math.round(cw * (pk.height || 208) / (pk.width || 539));
+      const bw = Math.round(cw * dpr), bh = Math.round(ch * dpr);
+      if (cv.width !== bw || cv.height !== bh) { cv.width = bw; cv.height = bh; }
+      PV.paint(cv, pk, key.no, ((now - t0) / 1000) % cyc);
+      stageRaf = requestAnimationFrame(loop);
+    };
+    stageRaf = requestAnimationFrame(loop);
+  }
+
   function startStage(cv, sk, tk) {
     stopStage();
     stageCv = cv;
     const t0 = performance.now();
     const dpr = Math.min(2, Math.max(1, window.devicePixelRatio || 1));
     const cyc = sk.cycle || 4;
+    const gen = stageGen;
     const loop = (now) => {
-      if (!cv.isConnected) { stopStage(); return; }
+      if (gen !== stageGen || !cv.isConnected) { return; }
       const cw = cv.clientWidth || 800;
       const ch = Math.round(cw * (sk.H || 208) / (sk.W || 539));
       const bw = Math.round(cw * dpr), bh = Math.round(ch * dpr);

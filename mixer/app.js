@@ -52,7 +52,8 @@
     weights: { contrast: 30, harmony: 35, affinity: 25, fresh: 10 },
     history: [],
     saved: [],
-    banned: []         // 被禁止的配方："motion|A|B"
+    banned: [],        // 被禁止的配方："motion|A|B"
+    real: true         // true=原版渲染（跑原站 canvas 代码）；false=换色示意（按骨架重画）
   };
 
   const SK = {};          // demo -> skeleton
@@ -221,10 +222,30 @@
     });
   }
 
-  function drawStill(canvas, motion, tk, tRatio, noLoad) {
+  function drawStill(canvas, motion, tk, tRatio, noLoad, forceToken) {
     const sk = SK[motion.demo];
     if (!canvas) return;
-    if (!sk) { drawSwatch(canvas, motion, tk); if (!noLoad) ensurePack(motion.pack); return; }
+    /* 原版包优先：骨架重画会把 path 画成半透明矩形、字换字体，看起来就是“重影+错位”。 */
+    const PV = window.AtlasPackView;
+    if (PV && state.real !== false && !forceToken) {
+      const key = PV.keyOf(motion);
+      if (key) {
+        const pk = PV.get(key.pack);
+        if (pk) {
+          const cyc = pk.cycle || motion.cycle || 4;
+          const u = tRatio == null ? PV.poster(pk, key.no) : cyc * tRatio;
+          if (PV.paint(canvas, pk, key.no, u)) return;
+        } else {
+          // 包还没到：发起一次加载（按包去重），到了再把这张卡补画一帧
+          PV.load(key.pack).then(p => { if (p && canvas.isConnected) drawStill(canvas, motion, tk, tRatio, true); });
+        }
+      }
+    }
+    if (!sk) {
+      drawSwatch(canvas, motion, tk);
+      if (!noLoad) ensurePack(motion.pack).then(ok => { if (ok && canvas.isConnected) drawStill(canvas, motion, tk, tRatio, true, forceToken); });
+      return;
+    }
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     const w = canvas.clientWidth || 74, h = canvas.clientHeight || 42;
     canvas.width = Math.max(1, Math.round(w * dpr));
@@ -242,7 +263,16 @@
     if (!state.paused) {
       const canvas = document.getElementById("stage"); if (!canvas) return;
       const sk = SK[state.motion.demo];
-      if (!sk) ensurePack(state.motion.pack);
+      const PV = window.AtlasPackView;
+      const pk = (PV && state.real !== false) ? PV.get(state.motion.pack) : null;
+      if (!pk && PV && state.real !== false) PV.load(state.motion.pack);
+      if (!sk && !pk) ensurePack(state.motion.pack);
+      const cyc0 = (pk && pk.cycle) || (sk && sk.cycle) || state.motion.cycle || 4;
+      if (pk) {
+        const key = PV.keyOf(state.motion);
+        const t = ((performance.now() - t0) / 1000 + tOff) % cyc0;
+        if (PV.paint(canvas, pk, key.no, t)) { raf = requestAnimationFrame(loop); return; }
+      }
       if (sk) {
         const SW = sk.W || W, SH = sk.H || H;
         const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -296,7 +326,7 @@
       };
       it.ondragend = () => it.classList.remove("dragging");
       box.appendChild(it);
-      requestAnimationFrame(() => drawStill(cv, m, mixTokens(state.A, state.B), 0.62, true));
+      requestAnimationFrame(() => drawStill(cv, m, mixTokens(state.A, state.B), null, true));
     });
     onPackLoaded = pack => {
       if (MOTIONS.some(m => m.pack === pack && (m === state.motion || (state.candidates || []).some(c => c.motion === m)))) refresh();
@@ -487,6 +517,15 @@
       cap.appendChild(el("b", null, c.motion.zh));
       cap.appendChild(el("small", null, `${Math.round(c.score * 100)} 分 · ${c.A.zh.slice(0, 6)}${c.B ? "×" + c.B.zh.slice(0, 6) : ""}`));
       card.appendChild(cv);
+      // 配色单独用色条表达：画布跑原版代码，颜色信息不含糊
+      const pal = (c.tk && c.tk.palette) || {};
+      const swb = el("div", "swb");
+      [pal.bg, pal.surface, pal.line, ...(pal.accent || []).slice(0, 3)].forEach(col => {
+        const i2 = document.createElement("i");
+        if (col) i2.style.background = col;
+        swb.appendChild(i2);
+      });
+      card.appendChild(swb);
       card.appendChild(cap);
       const row = el("div", "cbtns");
       const bSave = el("button", "mini save", "存库");
@@ -500,7 +539,8 @@
       card.appendChild(row);
       card.onclick = () => { state.sel = i; applyCandidate(i); };
       g.appendChild(card);
-      requestAnimationFrame(() => drawStill(cv, c.motion, c.tk, 0.58));
+      // 画面走原版渲染，配色差异由卡片底部的色条表达
+      requestAnimationFrame(() => drawStill(cv, c.motion, c.tk, null));
     });
   }
 
@@ -839,6 +879,23 @@
       state.paused = !state.paused;
       e.currentTarget.textContent = state.paused ? "继续动效" : "暂停动效";
     };
+
+    const btnReal = document.getElementById("btn-real");
+    if (btnReal) {
+      const syncReal = () => {
+        btnReal.textContent = state.real ? "原版渲染" : "换色示意";
+        btnReal.classList.toggle("on", state.real);
+        document.body.classList.toggle("mode-real", state.real);
+      };
+      btnReal.onclick = () => {
+        state.real = !state.real;
+        syncReal();
+        refresh();
+        const cv = document.getElementById("stage");
+        if (cv) { const c = cv.getContext("2d"); c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, cv.width, cv.height); }
+      };
+      syncReal();
+    }
 
     ["contrast", "harmony", "affinity", "fresh"].forEach(k => {
       const r = document.getElementById("w-" + k);

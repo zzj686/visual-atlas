@@ -1,10 +1,11 @@
-/* 视觉素材库 · Service Worker
+﻿/* 视觉素材库 · Service Worker
    目标：第二次打开基本不联网；骨架包/图片/详情按需缓存，各自限容量，别把几十 MB 全囤在手机上。 */
-const V = "atlas-v4";   // 改任何静态资源都要抬这个号，否则老用户吃旧缓存
+const V = "atlas-v9";   // 改任何静态资源都要抬这个号，否则老用户吃旧缓存
 const SHELL = `${V}-shell`;
 const IMG = `${V}-img`;
 const DETAIL = `${V}-detail`;
 const PACK = `${V}-pack`;
+const REAL = `${V}-real`;   // 原版渲染器的包代码（mixer/packs/*），按需缓存，不预下载
 
 const SHELL_FILES = [
   "./",
@@ -18,12 +19,14 @@ const SHELL_FILES = [
   "./mixer/tokens.js",
   "./mixer/extract.js",
   "./mixer/render.js",
+  "./mixer/runtime.js",
+  "./mixer/packview.js",
   "./mixer/sk/index.js",
   "./styles/styles-list.js",
   "./styles/tags.js"
 ];
 
-const LIMITS = { [IMG]: 180, [DETAIL]: 240, [PACK]: 12 };
+const LIMITS = { [IMG]: 180, [DETAIL]: 240, [PACK]: 12, [REAL]: 12 };
 
 self.addEventListener("install", (e) => {
   e.waitUntil((async () => {
@@ -82,7 +85,9 @@ self.addEventListener("fetch", (event) => {
   let bucket = null;
   if (url.pathname.includes("/styles/assets/")) bucket = IMG;
   else if (url.pathname.includes("/styles/detail/")) bucket = DETAIL;
+  else if (url.pathname.includes("/mixer/packs/") && url.pathname.includes("/img/")) bucket = IMG;  // 包自带图（artstyle 27 张）
   else if (url.pathname.includes("/mixer/sk/pack-")) bucket = PACK;
+  else if (url.pathname.includes("/mixer/packs/")) bucket = REAL;
   else if (/\.(?:css|js|webmanifest|png|webp|jpg|jpeg|svg|woff2?)$/.test(url.pathname)) bucket = SHELL;
 
   if (!bucket) return;

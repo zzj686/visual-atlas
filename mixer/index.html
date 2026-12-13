@@ -19,6 +19,7 @@
     <span>已解析 <b id="st-parsed">0</b>/<span id="st-total">3</span></span>
     <span>存库 <b id="st-saved">0</b></span>
     <button class="mbtn ghost tiny" id="ban-chip" title="查看/恢复已禁止的配方">禁止 0</button>
+    <button class="mbtn ghost" id="btn-real" title="原版渲染＝直接跑原站 canvas 代码；换色示意＝按骨架重画（几何简化）">原版渲染</button>
     <button class="mbtn ghost" id="btn-pause">暂停动效</button>
   </div>
 </header>
@@ -138,6 +139,8 @@
       .concat(window.ATLAS_TOKENS_FULL.map(t => (t.zh ? t : { ...t, zh: t.en })));
   }
 </script>
+<script src="runtime.js"></script>
+<script src="packview.js"></script>
 <script src="render.js"></script>
 <script src="app.js"></script>
 </body>
