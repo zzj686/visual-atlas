@@ -370,6 +370,7 @@
       fontWeight: Math.max(100, Math.min(900, Math.round(type.weight || 600))),
       tracking: type.tracking || 0,
       glow,
+      duotone: isInk,   // 水墨走"双色调"：压成明度再印到纸上，不逐个颜色去猜色相
       lineMul: isCyber ? 1.18 : (isInk ? 0.9 : 1),
       radius: isCyber ? 6 : (/print|印刷|纸|paper|historical|历史|photo|摄影/.test(cat) ? 2 : 0),
       fx: {
@@ -549,6 +550,29 @@
     });
   }
 
+  /* 双色调印刷：把画面压成明度，按该格自身底色的亮度归一化，
+     暗部印成墨、亮部留成纸。原图的配色差异被"印刷"统一掉，但明暗关系全保留。 */
+  function duotone(ctx, bw, bh, pap, ink, bgLum) {
+    const img = ctx.getImageData(0, 0, bw, bh);
+    const d = img.data;
+    const pr = pap[0], pg = pap[1], pb = pap[2];
+    const ir = ink[0], ig = ink[1], ib = ink[2];
+    const span = Math.max(0.18, bgLum > 0.5 ? bgLum : 1 - bgLum);
+    const inv = bgLum > 0.5;                 // 浅底原图：越暗越是墨
+    const soft = 0.06;                       // 轻微软肩，避免大平面死黑
+    for (let i = 0; i < d.length; i += 4) {
+      const L = (d[i] * 0.299 + d[i + 1] * 0.587 + d[i + 2] * 0.114) / 255;
+      let t = (inv ? bgLum - L : L - bgLum) / span;
+      t = t < 0 ? 0 : t > 1 ? 1 : t;
+      t = t * t * (3 - 2 * t);               // smoothstep：纸白区域更干净，墨块更实
+      if (t < soft) t = t * (t / soft) * 0.5 + t * 0.5;
+      d[i] = pr + (ir - pr) * t;
+      d[i + 1] = pg + (ig - pg) * t;
+      d[i + 2] = pb + (ib - pb) * t;
+    }
+    ctx.putImageData(img, 0, 0);
+  }
+
   /* 把一格画进 canvas：等比 contain + 居中，补边用该格背景色，不裁切、不拉伸。
      opt.layers: [{ map, alpha, comp }] —— 多层叠画（A 底色 + B 叠加） */
   function paint(canvas, pack, no, u, opt) {
@@ -579,8 +603,14 @@
       ctx.fillStyle = bgc;
       ctx.fillRect(0, 0, bw, bh);
     }
+    /* 水墨这类"印刷感"风格不逐个颜色去猜色相 —— 多色 demo 会被映射成橄榄泥。
+       改成保留原色照常绘制，最后整幅压成明度、连到「墨—纸」两点上（见下面的 duotone），
+       几何、位置、时间线一毫米不动，只是换了印刷介质。 */
+    const preSt = (layers[0] && layers[0].style) || (layers[1] && layers[1].style) || null;
+    const duo = !!(preSt && preSt.duotone);
+    const drawLayers = duo ? layers.map(l => Object.assign({}, l, { map: null })) : layers;
     let ok = true;
-    layers.forEach((ly, i) => {
+    drawLayers.forEach((ly, i) => {
       ctx.save();
       if (i > 0 && ly.alpha != null) ctx.globalAlpha = ly.alpha;
       if (i > 0 && ly.comp) ctx.globalCompositeOperation = ly.comp;
@@ -606,10 +636,26 @@
       try { postFX(ctx, canvas, bw, bh, st); } catch (e) { }
       ctx.restore();
     }
+    if (duo && preSt) {
+      const pap = hex2rgb(String(preSt.bg || "#F7F2E7").toUpperCase()) || [247, 242, 231];
+      const ink = hex2rgb(String(preSt.ink || "#17150F").toUpperCase()) || [23, 21, 15];
+      let bgLum = 0;
+      try {
+        // 用四个角的实际亮度当"纸/底"基准：不依赖 pack 里 bgOf 的写法（rgb/rgba/渐变都可能有）
+        const pts = [[2, 2], [Math.max(2, bw - 3), 2], [2, Math.max(2, bh - 3)], [Math.max(2, bw - 3), Math.max(2, bh - 3)]];
+        let sum = 0;
+        for (const [x, y] of pts) {
+          const c0 = ctx.getImageData(x, y, 1, 1).data;
+          sum += (c0[0] * 0.299 + c0[1] * 0.587 + c0[2] * 0.114) / 255;
+        }
+        bgLum = sum / pts.length;
+      } catch (e) { }
+      try { duotone(ctx, bw, bh, pap, ink, Math.min(0.95, Math.max(0.02, bgLum))); } catch (e) { }
+    }
     // 浅底兜底：有些包整幅就是一张深色照片/大面积渐变，逐色映射盖不住底色（宣纸下角落还是深蓝）。
     // 这类不硬反相——反相会把照片变成负片泥浆。改成"宣纸裱画"：留出纸边、把画面缩短一点压进纸里，
     // 加一道发丝墨框。视觉上明确是换了风格，内容本身还是原来的那张图。
-    if (st && st.bg) {
+    if (st && st.bg && !duo) {
       const want = hex2rgb(String(st.bg).toUpperCase());
       if (want) {
         const lum = (want[0] * 0.299 + want[1] * 0.587 + want[2] * 0.114);
