@@ -21,9 +21,9 @@ window.ATLAS_TOKENS = {
       cat: "cn", catLabel: "本地预设 · 中国水墨", lz: "L5",
       prompt: "Rice-paper cream ground, sumi ink blacks graded by wash, vermilion seal accent, hairline strokes, generous negative space, serif brush-written type.",
       palette: { bg: "#F7F2E7", surface: "#EFE7D6", ink: "#17150F", line: "#9A9284",
-        accent: ["#20201C", "#5C5A52", "#A6492F", "#4C6B57"] },
+        accent: ["#A6492F", "#4C6B57", "#5C5A52", "#20201C"] },
       light: { glow: 0, vignette: 0.12, key: 0.35 },
-      texture: { grain: 0.13, grid: 0, scanline: 0 },
+      texture: { grain: 0.06, grid: 0, scanline: 0 },
       type: { family: "Georgia, serif", weight: 500, tracking: 0.04 },
       affinity: { tempo: "slow", prefers: ["splitflap", "stagger"] },
       intro: "宣纸米白底 + 墨色浓淡，细线、纸纹、洇墨，朱砂点睛，衬线字。"

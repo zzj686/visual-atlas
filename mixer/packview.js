@@ -254,18 +254,56 @@
     const oldLight = bgHSL[2] > 0.5;
     const newLight = newBg[2] > 0.5;
     const dir = (oldLight === newLight) ? 1 : -1;
+
+    // 两点锚定（比单点+缩放稳）：原底色→新底色，原"前景极值"→新前景极值。
+    // 极性自动随之翻转，中间层按比例线性插值走，卡面/字/图形的相对关系不会被压成一坨。
+    const colLs = cols.map(h => { const r = hex2rgb(h); return r ? rgb2hsl(r[0], r[1], r[2])[2] : null; }).filter(v => v != null);
+    const sFg = colLs.length
+      ? (oldLight ? Math.min(...colLs, bgHSL[2]) : Math.max(...colLs, bgHSL[2]))
+      : (oldLight ? 0 : 1);
+    const nFg = newLight ? Math.max(0.03, Math.min(inkL, 0.12)) : Math.min(0.985, Math.max(0.88, newBg[2] + 0.62));
+    const dS = sFg - bgHSL[2], dN = nFg - newBg[2];
     const spanOld = oldLight ? Math.max(0.12, bgHSL[2]) : Math.max(0.12, 1 - bgHSL[2]);
     // 新底色的可用对比跨度：深底可往上到白，浅底只能往下到墨色
     const spanNew = newLight ? Math.max(0.12, newBg[2] - inkL) : Math.max(0.12, 1 - newBg[2]);
     const scale = Math.max(0.4, Math.min(2.6, spanNew / spanOld));
-    const remapL = l => Math.max(0, Math.min(1, newBg[2] + dir * (l - bgHSL[2]) * scale));
+    const baseL = l => newBg[2] + dir * (l - bgHSL[2]) * scale;
+    const anchorL = (Math.abs(dS) > 0.08 && Math.abs(dN) > 0.08)
+      ? (l => newBg[2] + (l - bgHSL[2]) * (dN / dS))
+      : baseL;
+    const remapL = l => Math.max(0, Math.min(1, anchorL(l)));
+
+    // 彩度按「这套风格自己的彩度」缩放：宣纸/米白这类低彩度风格，内容跟着变淡彩墨，
+    // 而不是硬压成灰再糊成橄榄泥；赛博这种高彩度风格几乎不缩，霓虹还是霓虹。
+    const accSat = target.length ? target.reduce((a, t) => a + t[1], 0) / target.length : 0.5;
+    const chromaK = Math.max(0.12, Math.min(1, accSat * 1.35));
+    const desatK = newLight ? 0.15 : 0;
+    const desat = hex => {
+      if (!desatK) return hex;
+      const r = hex2rgb(hex); if (!r) return hex;
+      const g = 0.299 * r[0] + 0.587 * r[1] + 0.114 * r[2];
+      const mix = v => Math.round(v + (g - v) * desatK);
+      const to = n => ("0" + Math.max(0, Math.min(255, n)).toString(16)).slice(-2);
+      return ("#" + to(mix(r[0])) + to(mix(r[1])) + to(mix(r[2]))).toUpperCase();
+    };
 
     const map = new Map();
     let ai = 0;
+    // 底色单独认领：不参与色相轮转，直接换成风格底色。否则 navy 这种高彩度底色会抢走第一个
+    // accent 槽位，后面所有内容的色相整体错位一格（宣纸变灰绿、卡面糊成橄榄泥就是这么来的）。
+    const bgHex = String(bgOf(pack, no) || "").toUpperCase();
+    const palBgHex = String((pal && pal.bg) || "#0F1A3D").toUpperCase();
     cols.forEach(hex => {
+      if (bgHex && hex === bgHex) { map.set(hex, palBgHex); return; }
       const rgb = hex2rgb(hex);
       if (!rgb) return;
       const [h, s, l] = rgb2hsl(rgb[0], rgb[1], rgb[2]);
+      // 近底色层（渐变里的深/浅变体、铺底蒙版）：不抢 accent 槽位，跟着底色走，
+      // 否则深色包换浅底风格时，底色会被当成"内容"染成内容的色相（宣纸变灰绿）。
+      if (Math.abs(l - bgHSL[2]) < 0.12 && s < 0.5) {
+        map.set(hex, hsl2hex(newBg[0], Math.min(1, newBg[1] * (0.6 + s)), remapL(l)));
+        return;
+      }
       if (s < 0.10) {                       // 近灰阶：认成底色/墨色，直接换成风格对应层
         map.set(hex, hsl2hex(newBg[0], newBg[1], remapL(l)));
         return;
@@ -276,8 +314,9 @@
       }
       const t = tHSL[ai++ % tHSL.length];
       const nh = t[0] + (o.hueShift || 0);
-      const ns = Math.max(0.2, Math.min(0.95, s * (1 - (o.satMix == null ? 0.5 : o.satMix)) + t[1] * (o.satMix == null ? 0.5 : o.satMix)));
-      map.set(hex, hsl2hex(nh, ns, remapL(l)));
+      const ns0 = Math.max(0.2, Math.min(0.95, s * (1 - (o.satMix == null ? 0.5 : o.satMix)) + t[1] * (o.satMix == null ? 0.5 : o.satMix)));
+      const ns = Math.max(0.05, Math.min(0.95, newLight ? ns0 * Math.max(0.3, chromaK) : ns0));
+      map.set(hex, desat(hsl2hex(nh, ns, remapL(l))));
     });
     return c => {
       const up = String(c).toUpperCase();
@@ -296,6 +335,7 @@
     sans: "'PingFang SC','Microsoft YaHei','Noto Sans SC',ui-sans-serif,system-ui,sans-serif"
   };
   const PAT = new Map();          // 质感 pattern 缓存
+  let SCRATCH = null;             // 浅底反相兜底用的临时画布
 
   function hexA(hex, a) {
     const rgb = hex2rgb(String(hex || "#ffffff").toUpperCase());
@@ -565,6 +605,40 @@
       ctx.setTransform(1, 0, 0, 1, 0, 0);
       try { postFX(ctx, canvas, bw, bh, st); } catch (e) { }
       ctx.restore();
+    }
+    // 浅底兜底：有些包整幅就是一张深色照片/大面积渐变，逐色映射盖不住底色（宣纸下角落还是深蓝）。
+    // 这类不硬反相——反相会把照片变成负片泥浆。改成"宣纸裱画"：留出纸边、把画面缩短一点压进纸里，
+    // 加一道发丝墨框。视觉上明确是换了风格，内容本身还是原来的那张图。
+    if (st && st.bg) {
+      const want = hex2rgb(String(st.bg).toUpperCase());
+      if (want) {
+        const lum = (want[0] * 0.299 + want[1] * 0.587 + want[2] * 0.114);
+        if (lum > 150) {
+          const c0 = ctx.getImageData(2, 2, 1, 1).data;
+          const delta = (Math.abs(c0[0] - want[0]) + Math.abs(c0[1] - want[1]) + Math.abs(c0[2] - want[2])) / 3;
+          if (delta > 70) {
+            try {
+              if (!SCRATCH) SCRATCH = document.createElement("canvas");
+              const sc = SCRATCH;
+              if (sc.width !== bw || sc.height !== bh) { sc.width = bw; sc.height = bh; }
+              const sg = sc.getContext("2d");
+              sg.setTransform(1, 0, 0, 1, 0, 0);
+              sg.clearRect(0, 0, bw, bh);
+              sg.drawImage(canvas, 0, 0);
+              const pad = Math.max(2, Math.round(Math.min(bw, bh) * 0.045));
+              ctx.save();
+              ctx.setTransform(1, 0, 0, 1, 0, 0);
+              ctx.fillStyle = String(st.bg);
+              ctx.fillRect(0, 0, bw, bh);
+              ctx.drawImage(sc, pad, pad, bw - pad * 2, bh - pad * 2);
+              ctx.strokeStyle = hexA(String((st.ink) || "#17150F"), 0.35);
+              ctx.lineWidth = Math.max(1, Math.round(Math.min(bw, bh) / 400));
+              ctx.strokeRect(pad + 0.5, pad + 0.5, bw - pad * 2 - 1, bh - pad * 2 - 1);
+              ctx.restore();
+            } catch (e) { }
+          }
+        }
+      }
     }
     canvas.__cold = false;
     canvas.dataset.real = "1";

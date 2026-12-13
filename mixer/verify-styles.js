@@ -98,6 +98,16 @@ window.__verifyStyles = async function (opt) {
     for (let i = 0; i < d.length; i += 4) { sr += d[i]; sg += d[i + 1]; sb += d[i + 2]; n++; }
     return [sr / n, sg / n, sb / n];
   };
+  const cornerPx = function () {
+    // 左上角 + 右上角取平均，当作「底色是不是真的换成了风格底色」的探针
+    const a = g.getImageData(3, 3, 1, 1).data, b = g.getImageData(cv.width - 4, 3, 1, 1).data;
+    return [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (a[2] + b[2]) / 2];
+  };
+  const hexRGB = function (h) {
+    const m = String(h || "").replace("#", "");
+    const n = m.length === 3 ? m.split("").map(c => c + c).join("") : m;
+    return [parseInt(n.slice(0, 2), 16) || 0, parseInt(n.slice(2, 4), 16) || 0, parseInt(n.slice(4, 6), 16) || 0];
+  };
   const coverage = function (s) {
     const bins = new Int32Array(24), sums = new Float64Array(24);
     for (let i = 0; i < s.gray.length; i++) {
@@ -115,7 +125,7 @@ window.__verifyStyles = async function (opt) {
   const phases = o.phases || [0.12, 0.42, 0.72];
   const cyc = pk.cycle || 4;
   const per = {};
-  styles.forEach(function (s) { per[s.k] = { n: 0, ok: 0, ac: 0, io: 0, dc: 0, sh: 0, motion: 0, blank: 0, err: 0, worst: [] }; });
+  styles.forEach(function (s) { per[s.k] = { n: 0, ok: 0, ac: 0, io: 0, dc: 0, sh: 0, bg: 0, motion: 0, blank: 0, err: 0, worst: [] }; });
   const errs = [];
 
   for (let no = 0; no < cells; no++) {
@@ -127,6 +137,7 @@ window.__verifyStyles = async function (opt) {
       if (okb) {
         const bs = sample();
         bs.color = avgColor();
+        bs.corner = cornerPx();
         bs.cov = coverage(bs);
         base.push(bs);
       } else base.push(null);
@@ -142,6 +153,7 @@ window.__verifyStyles = async function (opt) {
           if (!ok) { err = err || "paint=false"; frames.push(null); continue; }
           const smp = sample();
           smp.color = avgColor();
+          smp.corner = cornerPx();
           smp.cov = coverage(smp);
           frames.push(smp);
         } catch (e) {
@@ -164,6 +176,17 @@ window.__verifyStyles = async function (opt) {
       }
       if (!cnt) { st.err++; errs.push({ no: no, k: s.k, e: "no-frame" }); continue; }
       const absCorr = ac / cnt, iou = io / cnt, dcol = dc / cnt, shift = sh / cnt;
+      // 底色探针：风格底色有没有真的落到画面上（宣纸风格角落就该是米白，不是灰绿）
+      const palBg = hexRGB(s.tk.palette.bg);
+      let bgD = 0, bgN = 0;
+      for (let i = 0; i < frames.length; i++) {
+        const f = frames[i];
+        if (!f || !f.corner) continue;
+        bgD += (Math.abs(f.corner[0] - palBg[0]) + Math.abs(f.corner[1] - palBg[1]) + Math.abs(f.corner[2] - palBg[2])) / 3;
+        bgN++;
+      }
+      const bgDelta = bgN ? bgD / bgN : 99;
+      st.bg += bgDelta;
       const f0 = frames[0], f1 = frames[1], f2 = frames[2];
       let distinct = false;
       if (f0 && f1 && Math.abs(corr(f0.gray, f1.gray)) < 0.999) distinct = true;
@@ -179,7 +202,7 @@ window.__verifyStyles = async function (opt) {
       // 灰度相关/色差只作诊断（换色相本来就会动灰度相关），不参与判定。
       const pass = shift <= 2.5 && covMin >= covFloor && distinct;
       if (pass) st.ok++;
-      else st.worst.push({ no: no, absCorr: +absCorr.toFixed(2), iou: +iou.toFixed(2), cov: +covMin.toFixed(3), dcol: Math.round(dcol) });
+      else st.worst.push({ no: no, absCorr: +absCorr.toFixed(2), iou: +iou.toFixed(2), cov: +covMin.toFixed(3), dcol: Math.round(dcol), bg: Math.round(bgDelta) });
     }
   }
 
@@ -189,6 +212,7 @@ window.__verifyStyles = async function (opt) {
     summary[s.k] = {
       cells: st.n, pass: st.ok, err: st.err, blank: st.blank, motionAlive: st.motion,
       absCorr: +(st.ac / st.n).toFixed(3), edgeIoU: +(st.io / st.n).toFixed(3), dColor: Math.round(st.dc / st.n), edgeShiftPx: +(st.sh / st.n).toFixed(2),
+      bgDelta: Math.round(st.bg / st.n),
       worst: st.worst.slice(0, 4)
     };
   });
