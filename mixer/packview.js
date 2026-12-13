@@ -630,18 +630,15 @@
       Object.keys(base0.fx).forEach(k => { fx[k] = Math.max(base0.fx[k] || 0, other.fx[k] || 0); });
       st = Object.assign({}, base0, { fx });
     }
-    if (st && st.fx) {
-      ctx.save();
-      ctx.setTransform(1, 0, 0, 1, 0, 0);
-      try { postFX(ctx, canvas, bw, bh, st); } catch (e) { }
-      ctx.restore();
-    }
+    /* 双色调必须放在质感层之前：此刻画面还是原色，四角的亮度才代表真正的底色。
+       顺序反了会把 postFX 的纸纹/泛光当成底色基准，极性整个翻过来 —— 深底原图会被印成
+       黑底白卡（正是线上看到的那张"反片"）。 */
     if (duo && preSt) {
       const pap = hex2rgb(String(preSt.bg || "#F7F2E7").toUpperCase()) || [247, 242, 231];
       const ink = hex2rgb(String(preSt.ink || "#17150F").toUpperCase()) || [23, 21, 15];
-      let bgLum = 0;
+      let bgLum = 0.1;
       try {
-        // 用四个角的实际亮度当"纸/底"基准：不依赖 pack 里 bgOf 的写法（rgb/rgba/渐变都可能有）
+        // 四个角取样当"纸/底"基准：不依赖 pack 里 bgOf 的写法（渐变底、rgba 底都拿得到）
         const pts = [[2, 2], [Math.max(2, bw - 3), 2], [2, Math.max(2, bh - 3)], [Math.max(2, bw - 3), Math.max(2, bh - 3)]];
         let sum = 0;
         for (const [x, y] of pts) {
@@ -651,6 +648,13 @@
         bgLum = sum / pts.length;
       } catch (e) { }
       try { duotone(ctx, bw, bh, pap, ink, Math.min(0.95, Math.max(0.02, bgLum))); } catch (e) { }
+      if (st && st.fx) st = Object.assign({}, st, { fx: Object.assign({}, st.fx, { paper: 0, bleed: 0 }) });
+    }
+    if (st && st.fx) {
+      ctx.save();
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      try { postFX(ctx, canvas, bw, bh, st); } catch (e) { }
+      ctx.restore();
     }
     // 浅底兜底：有些包整幅就是一张深色照片/大面积渐变，逐色映射盖不住底色（宣纸下角落还是深蓝）。
     // 这类不硬反相——反相会把照片变成负片泥浆。改成"宣纸裱画"：留出纸边、把画面缩短一点压进纸里，
