@@ -222,7 +222,7 @@
     });
   }
 
-  function drawStill(canvas, motion, tk, tRatio, noLoad, forceToken) {
+  function drawStill(canvas, motion, tk, tRatio, noLoad, forceToken, pair) {
     const sk = SK[motion.demo];
     if (!canvas) return;
     /* 原版包优先：骨架重画会把 path 画成半透明矩形、字换字体，看起来就是“重影+错位”。 */
@@ -234,10 +234,11 @@
         if (pk) {
           const cyc = pk.cycle || motion.cycle || 4;
           const u = tRatio == null ? PV.poster(pk, key.no) : cyc * tRatio;
-          if (PV.paint(canvas, pk, key.no, u)) return;
+          const layers = pair ? mixLayers(pk, key, pair.A, pair.B) : mixLayers(pk, key);
+          if (PV.paint(canvas, pk, key.no, u, layers ? { layers } : null)) return;
         } else {
           // 包还没到：发起一次加载（按包去重），到了再把这张卡补画一帧
-          PV.load(key.pack).then(p => { if (p && canvas.isConnected) drawStill(canvas, motion, tk, tRatio, true); });
+          PV.load(key.pack).then(p => { if (p && canvas.isConnected) drawStill(canvas, motion, tk, tRatio, true, null, pair); });
         }
       }
     }
@@ -259,6 +260,35 @@
   }
 
   let raf = null, t0 = performance.now(), tOff = 0;
+  /* ================= 调色叠层 ================= */
+  /* A 槽 = 主色映射（保留明度与结构，只换色相/饱和）；B 槽 = 同画面第二遍叠画，
+     用 overlay / screen 之类混合模式压在 A 上 —— 这才是「混搭」看得见的东西。 */
+  const layerCache = new Map();
+  function mixLayers(pk, key, A, B) {
+    const PV = window.AtlasPackView;
+    if (!PV || !PV.mapFor || !pk || !key) return null;
+    A = A || state.A; B = B || state.B;
+    if (!A && !B) return null;
+    const ck = [pk.id, key.no, A && A.id, B && B.id].join("|");
+    if (layerCache.has(ck)) return layerCache.get(ck);
+    const layers = [];
+    if (A) layers.push({ map: PV.mapFor(pk, key.no, A.palette || {}) });
+    if (B && B !== A) {
+      // A 是浅底就用正片叠底压一层质感，A 是深底就用 overlay 提亮，别把画面糊成一团
+      const bgc = String((A.palette && A.palette.bg) || "#111111").replace("#", "");
+      const full = bgc.length === 3 ? bgc[0] + bgc[0] + bgc[1] + bgc[1] + bgc[2] + bgc[2] : bgc;
+      const r = parseInt(full.slice(0, 2), 16) / 255, g2 = parseInt(full.slice(2, 4), 16) / 255, b2 = parseInt(full.slice(4, 6), 16) / 255;
+      const lightBg = 0.299 * r + 0.587 * g2 + 0.114 * b2 > 0.62;
+      layers.push({
+        map: PV.mapFor(pk, key.no, B.palette || {}, { hueShift: 24, satMix: 0.72 }),
+        alpha: lightBg ? 0.38 : 0.46,
+        comp: lightBg ? "multiply" : "overlay"
+      });
+    }
+    layerCache.set(ck, layers);
+    return layers;
+  }
+
   function loop() {
     if (!state.paused) {
       const canvas = document.getElementById("stage"); if (!canvas) return;
@@ -271,7 +301,8 @@
       if (pk) {
         const key = PV.keyOf(state.motion);
         const t = ((performance.now() - t0) / 1000 + tOff) % cyc0;
-        if (PV.paint(canvas, pk, key.no, t)) { raf = requestAnimationFrame(loop); return; }
+        const layers = mixLayers(pk, key);
+        if (PV.paint(canvas, pk, key.no, t, layers ? { layers } : null)) { raf = requestAnimationFrame(loop); return; }
       }
       if (sk) {
         const SW = sk.W || W, SH = sk.H || H;
@@ -296,6 +327,35 @@
       }
     }
     raf = requestAnimationFrame(loop);
+  }
+
+  /* 暂停时改配色也得立刻看到效果：单帧重绘（不走 rAF） */
+  function paintOnce() {
+    const canvas = document.getElementById("stage"); if (!canvas) return;
+    const PV = window.AtlasPackView;
+    const sk = SK[state.motion.demo];
+    const pk = (PV && state.real !== false) ? PV.get(state.motion.pack) : null;
+    const cyc = (pk && pk.cycle) || (sk && sk.cycle) || state.motion.cycle || 4;
+    // 暂停时就停在「最有代表性」的那一帧（poster），别停在出场/收场的小图标上
+    const t = state.paused
+      ? ((pk && PV.poster(pk, PV.keyOf(state.motion).no)) || cyc * 0.45)
+      : ((performance.now() - t0) / 1000 + tOff) % cyc;
+    if (pk) {
+      const key = PV.keyOf(state.motion);
+      const layers = mixLayers(pk, key);
+      if (PV.paint(canvas, pk, key.no, t, layers ? { layers } : null)) return;
+    }
+    if (!sk) return;
+    const SW = sk.W || W, SH = sk.H || H;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const w = canvas.clientWidth, h = canvas.clientHeight;
+    canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
+    const ctx = canvas.getContext("2d");
+    const k = Math.min(canvas.width / SW, canvas.height / SH);
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.setTransform(k, 0, 0, k, (canvas.width - SW * k) / 2, (canvas.height - SH * k) / 2);
+    RD.render(ctx, sk, mixTokens(state.A, state.B), t, { dpr: 1 });
   }
 
   /* ================= 界面 ================= */
@@ -539,8 +599,8 @@
       card.appendChild(row);
       card.onclick = () => { state.sel = i; applyCandidate(i); };
       g.appendChild(card);
-      // 画面走原版渲染，配色差异由卡片底部的色条表达
-      requestAnimationFrame(() => drawStill(cv, c.motion, c.tk, null));
+      // 每张候选按它自己那套 A/B 配色渲染，光看画面就能分辨差异
+      requestAnimationFrame(() => drawStill(cv, c.motion, c.tk, null, false, null, { A: c.A, B: c.B }));
     });
   }
 
@@ -837,6 +897,7 @@
     renderReport();
     renderSaved();
     renderBan();
+    paintOnce();
   }
 
   /* 右下角轻提示 */
@@ -878,6 +939,7 @@
     document.getElementById("btn-pause").onclick = e => {
       state.paused = !state.paused;
       e.currentTarget.textContent = state.paused ? "继续动效" : "暂停动效";
+      if (state.paused) paintOnce();
     };
 
     const btnReal = document.getElementById("btn-real");
@@ -890,9 +952,7 @@
       btnReal.onclick = () => {
         state.real = !state.real;
         syncReal();
-        refresh();
-        const cv = document.getElementById("stage");
-        if (cv) { const c = cv.getContext("2d"); c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, cv.width, cv.height); }
+        refresh();   // refresh 内部已 paintOnce，别再清画布，不然暂停时会空一帧
       };
       syncReal();
     }

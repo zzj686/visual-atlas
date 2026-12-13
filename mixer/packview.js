@@ -149,7 +149,168 @@
     return col;
   }
 
-  /* 把一格画进 canvas：等比 contain + 居中，补边用该格背景色，不裁切、不拉伸。 */
+  /* ================= 调色：让原版包也能按风格改色 =================
+     原站每个包都是写死色值（C.navy / C.coral …）。做法不是重画，
+     而是拦一层 ctx：把写入的 fillStyle / strokeStyle / 渐变撞色值换算成
+     「保留明度、换成风格色相」的颜色，几何一毫米不动，所以不会出现重影。 */
+  const CACHE = new Map();          // pack|no -> 该格出现过的颜色
+  const recCtx = new Map();
+
+  function hex2rgb(h) {
+    if (!h || h[0] !== "#") return null;
+    let s = h.slice(1);
+    if (s.length === 3) s = s[0] + s[0] + s[1] + s[1] + s[2] + s[2];
+    if (s.length !== 6) return null;
+    return [parseInt(s.slice(0, 2), 16), parseInt(s.slice(2, 4), 16), parseInt(s.slice(4, 6), 16)];
+  }
+  function rgb2hsl(r, g, b) {
+    r /= 255; g /= 255; b /= 255;
+    const mx = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx + mn) / 2;
+    let h = 0, s = 0;
+    if (mx !== mn) {
+      const d = mx - mn;
+      s = l > 0.5 ? d / (2 - mx - mn) : d / (mx + mn);
+      if (mx === r) h = ((g - b) / d + (g < b ? 6 : 0)) / 6;
+      else if (mx === g) h = ((b - r) / d + 2) / 6;
+      else h = ((r - g) / d + 4) / 6;
+    }
+    return [h * 360, s, l];
+  }
+  function hsl2hex(h, s, l) {
+    h = ((h % 360) + 360) % 360 / 360;
+    const q = l < 0.5 ? l * (1 + s) : l + s - l * s, p = 2 * l - q;
+    const f = t => {
+      t = (t + 1) % 1;
+      if (t < 1 / 6) return p + (q - p) * 6 * t;
+      if (t < 1 / 2) return q;
+      if (t < 2 / 3) return p + (q - p) * (2 / 3 - t) * 6;
+      return p;
+    };
+    const to = v => Math.round(Math.max(0, Math.min(1, v)) * 255).toString(16).padStart(2, "0");
+    return "#" + to(f(h + 1 / 3)) + to(f(h)) + to(f(h - 1 / 3));
+  }
+
+  /* 记录某格用到的颜色：跑一遍整周期，把每次赋色抓下来（只抓第一次，之后走缓存） */
+  function colorsOf(pack, no) {
+    const key = pack.id + "#" + no;
+    if (CACHE.has(key)) return CACHE.get(key);
+    const fn = cellOf(pack, no);
+    const seen = [];
+    const push = v => {
+      if (typeof v !== "string") return;
+      const m = v.trim();
+      if (m[0] === "#" && seen.indexOf(m.toUpperCase()) < 0) seen.push(m.toUpperCase());
+    };
+    if (fn) {
+      const off = document.createElement("canvas");
+      off.width = 96; off.height = Math.max(8, Math.round(96 * pack.height / pack.width));
+      const base = off.getContext("2d");
+      const spy = new Proxy(base, {
+        get(t, p) {
+          if (p === "createLinearGradient" || p === "createRadialGradient" || p === "createPattern") {
+            return (...a) => {
+              const g = t[p](...a);
+              if (g && g.addColorStop) {
+                const add = g.addColorStop.bind(g);
+                g.addColorStop = (o, c) => { push(c); return add(o, mapColorQuick(c)); };
+              }
+              return g;
+            };
+          }
+          return typeof t[p] === "function" ? t[p].bind(t) : t[p];
+        },
+        set(t, p, v) {
+          if (p === "fillStyle" || p === "strokeStyle" || p === "shadowColor") push(v);
+          t[p] = v; return true;
+        }
+      });
+      const N = 12;
+      for (let i = 0; i < N; i++) {
+        try { fn(spy, pack.width, pack.height, (pack.cycle || 4) * i / N); } catch (e) { }
+      }
+    }
+    CACHE.set(key, seen);
+    return seen;
+  }
+  function mapColorQuick(c) { return c; }
+
+  /* 生成一个颜色映射函数：结构/明暗关系不变，底色换成风格的底色，彩色换成风格色相 */
+  function mapFor(pack, no, pal, opt) {
+    const o = opt || {};
+    const cols = colorsOf(pack, no);
+    const accents = (pal && pal.accent) || [];
+    const target = accents.map(c => hex2rgb(c)).filter(Boolean).map(c => rgb2hsl(c[0], c[1], c[2]));
+    const tHSL = target.length ? target : [[210, 0.3, 0.5]];
+
+    // 原底色 → 风格底色：整幅的明度基准跟着换，浅色风格才不会还是一块深蓝
+    const bgRGB = hex2rgb(String(bgOf(pack, no)).toUpperCase()) || hex2rgb("#0F1A3D");
+    const bgHSL = bgRGB ? rgb2hsl(bgRGB[0], bgRGB[1], bgRGB[2]) : [220, 0.6, 0.15];
+    const palBg = hex2rgb((pal && pal.bg) || "#0F1A3D");
+    const newBg = palBg ? rgb2hsl(palBg[0], palBg[1], palBg[2]) : [220, 0.2, 0.12];
+    const inkRGB = hex2rgb((pal && pal.ink) || "#111111");
+    const inkL = inkRGB ? rgb2hsl(inkRGB[0], inkRGB[1], inkRGB[2])[2] : 0.08;
+    // 明度重映射：以两边底色为锚，按比例压缩/拉伸对比
+    const spanOld = Math.max(0.12, 1 - bgHSL[2]);
+    const spanNew = Math.max(0.12, (newBg[2] < 0.5 ? 1 - newBg[2] : 1 - inkL));
+    const scale = Math.max(0.55, Math.min(2.4, spanNew / spanOld));
+    const remapL = l => Math.max(0, Math.min(1, newBg[2] + (l - bgHSL[2]) * scale));
+
+    const map = new Map();
+    let ai = 0;
+    cols.forEach(hex => {
+      const rgb = hex2rgb(hex);
+      if (!rgb) return;
+      const [h, s, l] = rgb2hsl(rgb[0], rgb[1], rgb[2]);
+      if (s < 0.10) {                       // 近灰阶：认成底色/墨色，直接换成风格对应层
+        map.set(hex, hsl2hex(newBg[0], newBg[1], remapL(l)));
+        return;
+      }
+      if (l > bgHSL[2] + 0.05 && s < 0.22) { // 淡色/阴影层
+        map.set(hex, hsl2hex(newBg[0], newBg[1] * 0.6, remapL(l)));
+        return;
+      }
+      const t = tHSL[ai++ % tHSL.length];
+      const nh = t[0] + (o.hueShift || 0);
+      const ns = Math.max(0.2, Math.min(0.95, s * (1 - (o.satMix == null ? 0.5 : o.satMix)) + t[1] * (o.satMix == null ? 0.5 : o.satMix)));
+      map.set(hex, hsl2hex(nh, ns, remapL(l)));
+    });
+    return c => {
+      const up = String(c).toUpperCase();
+      return map.get(up) || map.get(up.replace(/^#(\w)\1(\w)\2(\w)\3$/, "#$1$2$3")) || c;
+    };
+  }
+
+  /* 把 ctx 包一层：赋色走映射，其余原样透传 */
+  function wrapCtx(ctx, map) {
+    if (!map) return ctx;
+    const conv = v => (typeof v === "string" && v) ? map(v) : v;
+    return new Proxy(ctx, {
+      get(t, p) {
+        if (p === "createLinearGradient" || p === "createRadialGradient") {
+          return (...a) => {
+            const g = t[p](...a);
+            if (g && g.addColorStop) {
+              const add = g.addColorStop.bind(g);
+              g.addColorStop = (off, col) => add(off, conv(col));
+            }
+            return g;
+          };
+        }
+        if (p === "_raw") return t;
+        return typeof t[p] === "function" ? t[p].bind(t) : t[p];
+      },
+      set(t, p, v) {
+        if (p === "fillStyle" || p === "strokeStyle" || p === "shadowColor") {
+          t[p] = conv(v);
+          return true;
+        }
+        t[p] = v; return true;
+      }
+    });
+  }
+
+  /* 把一格画进 canvas：等比 contain + 居中，补边用该格背景色，不裁切、不拉伸。
+     opt.layers: [{ map, alpha, comp }] —— 多层叠画（A 底色 + B 叠加） */
   function paint(canvas, pack, no, u, opt) {
     const fn = cellOf(pack, no);
     if (!canvas || !fn) return false;
@@ -165,19 +326,34 @@
     ctx.clearRect(0, 0, bw, bh);
     const k = Math.min(bw / W, bh / H);
     const ox = (bw - W * k) / 2, oy = (bh - H * k) / 2;
+    const layers = (o.layers && o.layers.length ? o.layers : [{ map: o.map || null }]).filter(Boolean);
+    // 补边留白也用第一层映射过的底色，不然黑边会露出来
     if (Math.abs(W * k - bw) > 1 || Math.abs(H * k - bh) > 1) {
-      ctx.fillStyle = bgOf(pack, no);
+      let bgc = bgOf(pack, no);
+      const m0 = layers[0] && layers[0].map;
+      if (m0 && typeof bgc === "string" && bgc[0] === "#") bgc = m0(bgc);
+      else if (m0) {
+        const rgb = (bgc.match(/\d+/g) || []).map(Number);
+        if (rgb.length >= 3) bgc = m0("#" + rgb.slice(0, 3).map(v => v.toString(16).padStart(2, "0")).join(""));
+      }
+      ctx.fillStyle = bgc;
       ctx.fillRect(0, 0, bw, bh);
     }
-    ctx.save();
-    ctx.setTransform(k, 0, 0, k, ox, oy);
-    ctx.beginPath(); ctx.rect(0, 0, W, H); ctx.clip();
-    try { fn(ctx, W, H, u); } catch (e) { return false; }
-    ctx.restore();
+    let ok = true;
+    layers.forEach((ly, i) => {
+      ctx.save();
+      if (i > 0 && ly.alpha != null) ctx.globalAlpha = ly.alpha;
+      if (i > 0 && ly.comp) ctx.globalCompositeOperation = ly.comp;
+      ctx.setTransform(k, 0, 0, k, ox, oy);
+      ctx.beginPath(); ctx.rect(0, 0, W, H); ctx.clip();
+      try { fn(wrapCtx(ctx, ly.map), W, H, u); } catch (e) { ok = false; }
+      ctx.restore();
+    });
+    if (!ok) return false;
     canvas.__cold = false;
     canvas.dataset.real = "1";
     return true;
   }
 
-  window.AtlasPackView = { load, get, paint, poster, keyOf, base: BASE, packs };
+  window.AtlasPackView = { load, get, paint, poster, keyOf, colors: colorsOf, mapFor, base: BASE, packs };
 })();

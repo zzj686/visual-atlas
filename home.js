@@ -105,6 +105,78 @@
     toast("回收站已清空");
   }
 
+  /* ---------- 链接分享：当前筛选全部落在 URL 上 ----------
+     ?f=动效&c=分类&q=搜索&s=排序&p=每页&n=页码&t=facet:tag,tag|facet2:tag
+     发给别人打开就是这一屏；自己刷新/后退也不会丢条件。 */
+  function readURL() {
+    let p;
+    try { p = new URLSearchParams(location.search); } catch (e) { return false; }
+    let hit = false;
+    const f = p.get("f"); if (f && ["all", "motion", "style"].includes(f)) { state.filter = f; hit = true; }
+    const c = p.get("c"); if (c) { state.chip = c; hit = true; }
+    const q = p.get("q"); if (q) { state.q = q; hit = true; }
+    const s = p.get("s"); if (s) { state.sort = s; hit = true; }
+    const ps = parseInt(p.get("p"), 10); if (ps === 24 || ps === 48 || ps === 96) { state.pageSize = ps; hit = true; }
+    const pn = parseInt(p.get("n"), 10); if (pn > 0) { state.pageNo = pn; hit = true; }
+    const t = p.get("t");
+    if (t) {
+      t.split("|").forEach(seg => {
+        const i = seg.indexOf(":");
+        if (i < 0) return;
+        const k = seg.slice(0, i), v = seg.slice(i + 1);
+        if (!state.tags[k]) return;
+        v.split(",").filter(Boolean).forEach(x => { try { state.tags[k].add(decodeURIComponent(x)); hit = true; } catch (e) { state.tags[k].add(x); hit = true; } });
+      });
+    }
+    return hit;
+  }
+
+  function urlQuery() {
+    const p = new URLSearchParams();
+    if (state.filter !== "all") p.set("f", state.filter);
+    if (state.chip && state.chip !== "all") p.set("c", state.chip);
+    if (state.q) p.set("q", state.q);
+    if (state.sort && state.sort !== "pack") p.set("s", state.sort);
+    if (state.pageSize !== 24) p.set("p", String(state.pageSize));
+    if (state.pageNo > 1) p.set("n", String(state.pageNo));
+    const parts = [];
+    TAGS.facets.forEach(f => {
+      const sel = state.tags[f.key];
+      if (sel && sel.size) parts.push(f.key + ":" + [...sel].map(encodeURIComponent).join(","));
+    });
+    if (parts.length) p.set("t", parts.join("|"));
+    return p.toString();
+  }
+
+  function shareLink() {
+    const qs = urlQuery();
+    // 本地 file:// 打开时复制出来的是磁盘路径，别人打不开；这时给线上地址
+    const base = location.protocol === "file:"
+      ? "https://zzj686.github.io/visual-atlas/"
+      : location.href.split("#")[0].split("?")[0];
+    return base + (qs ? "?" + qs : "");
+  }
+
+  let urlTimer = null;
+  function writeURL() {
+    clearTimeout(urlTimer);
+    urlTimer = setTimeout(() => {
+      const qs = urlQuery();
+      try {
+        history.replaceState(null, "", location.pathname + (qs ? "?" + qs : "") + location.hash);
+      } catch (e) { /* file:// 下个别浏览器不给 replaceState，忽略即可，分享按钮仍可用 */ }
+    }, 220);
+  }
+
+  function syncURLtoUI() {
+    const q = $("#q");
+    if (q && state.q) { q.value = state.q; q.closest(".searchbox").classList.toggle("hasval", true); }
+    const seg = $("#seg");
+    if (seg) seg.querySelectorAll("button").forEach(b => b.classList.toggle("on", b.dataset.f === state.filter));
+    const so = $("#sort"); if (so && state.sort) so.value = state.sort;
+    const ps = $("#psize"); if (ps) ps.value = String(state.pageSize);
+  }
+
   /* ---------- 状态 ---------- */
   const state = {
     filter: "all",
@@ -520,7 +592,7 @@
     return arr;
   }
 
-  let lastSig = "", lastPage = 0;
+  let lastSig = "", lastPage = 0, booting = true;
   function filterSig() {
     return [
       state.filter, state.chip, state.q, state.sort, state.pageSize,
@@ -531,7 +603,7 @@
   function render(reset) {
     const grid = $("#grid");
     const sig = filterSig();
-    if (sig !== lastSig) { lastSig = sig; state.pageNo = 1; }   // 条件一变就回第一页
+    if (sig !== lastSig) { lastSig = sig; if (!booting) state.pageNo = 1; }   // 条件一变就回第一页（首次带 ?n= 打开时不重置）
     const all = sorted([...MOT, ...STY].filter(matches));
     $("#cnt").textContent = all.length;
     $("#empty").hidden = all.length > 0;
@@ -555,6 +627,8 @@
     }
     renderPager(all.length);
     if (Object.keys(facetEls).length) paintFacets();
+    if (!state.mixerOpen) writeURL();
+    booting = false;
   }
 
   /* ---------- 分页器 ---------- */
@@ -1298,6 +1372,14 @@
     });
 
     $("#sort").addEventListener("change", e => { state.sort = e.target.value; render(true); });
+
+    const btnShare = $("#btn-share");
+    if (btnShare) btnShare.addEventListener("click", () => {
+      const link = shareLink();
+      const n = $("#cnt").textContent;
+      copy(link);
+      toast(`已复制这一屏的链接（${n} 条）`);
+    });
     const ps = $("#psize");
     if (ps) ps.addEventListener("change", e => { state.pageSize = parseInt(e.target.value, 10) || 24; render(true); });
     $("#pclose").addEventListener("click", closePanel);
@@ -1429,8 +1511,10 @@
     set("style", STY.length);
   })();
 
+  readURL();
   buildChips();
   buildFacets();
+  syncURLtoUI();
   render(true);
   bind();
 
