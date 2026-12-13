@@ -249,11 +249,16 @@
     const newBg = palBg ? rgb2hsl(palBg[0], palBg[1], palBg[2]) : [220, 0.2, 0.12];
     const inkRGB = hex2rgb((pal && pal.ink) || "#111111");
     const inkL = inkRGB ? rgb2hsl(inkRGB[0], inkRGB[1], inkRGB[2])[2] : 0.08;
-    // 明度重映射：以两边底色为锚，按比例压缩/拉伸对比
-    const spanOld = Math.max(0.12, 1 - bgHSL[2]);
-    const spanNew = Math.max(0.12, (newBg[2] < 0.5 ? 1 - newBg[2] : 1 - inkL));
-    const scale = Math.max(0.55, Math.min(2.4, spanNew / spanOld));
-    const remapL = l => Math.max(0, Math.min(1, newBg[2] + (l - bgHSL[2]) * scale));
+    // 明度重映射：以两边底色为锚。极性看深浅关系 —— 深底换浅底（如水墨宣纸）要整体反相，
+    // 否则白字写在米白纸上，一换就"消失"（覆盖率掉到 1% 以下就是这么来的）。
+    const oldLight = bgHSL[2] > 0.5;
+    const newLight = newBg[2] > 0.5;
+    const dir = (oldLight === newLight) ? 1 : -1;
+    const spanOld = oldLight ? Math.max(0.12, bgHSL[2]) : Math.max(0.12, 1 - bgHSL[2]);
+    // 新底色的可用对比跨度：深底可往上到白，浅底只能往下到墨色
+    const spanNew = newLight ? Math.max(0.12, newBg[2] - inkL) : Math.max(0.12, 1 - newBg[2]);
+    const scale = Math.max(0.4, Math.min(2.6, spanNew / spanOld));
+    const remapL = l => Math.max(0, Math.min(1, newBg[2] + dir * (l - bgHSL[2]) * scale));
 
     const map = new Map();
     let ai = 0;
@@ -280,10 +285,171 @@
     };
   }
 
-  /* 把 ctx 包一层：赋色走映射，其余原样透传 */
-  function wrapCtx(ctx, map) {
-    if (!map) return ctx;
-    const conv = v => (typeof v === "string" && v) ? map(v) : v;
+  /* ================= 风格层：除颜色之外，字体 / 发光 / 线宽 / 圆角 / 质感一起换 =================
+     token 结构（styles/tokens-full.js）：
+       palette{bg,surface,ink,line,accent[]} light{glow,vignette,key}
+       texture{grain,grid,scanline} type{family,weight,tracking}
+     换的是「风格气质」：颜色、字体、光、线条、质感、圆角。
+     几何与时间线一毫米不动（x/y/w/h/旋转/相位都不碰），所以动效不会错乱。 */
+  const FONT_STACK = {
+    serif: "'Songti SC','STSong','SimSun','Noto Serif SC',Georgia,serif",
+    sans: "'PingFang SC','Microsoft YaHei','Noto Sans SC',ui-sans-serif,system-ui,sans-serif"
+  };
+  const PAT = new Map();          // 质感 pattern 缓存
+
+  function hexA(hex, a) {
+    const rgb = hex2rgb(String(hex || "#ffffff").toUpperCase());
+    if (!rgb) return `rgba(255,255,255,${a})`;
+    return `rgba(${rgb[0]},${rgb[1]},${rgb[2]},${a})`;
+  }
+
+  /* 从 token 推出这一套风格的「非颜色」参数 */
+  function styleOf(tk) {
+    const t = tk || {};
+    const pal = t.palette || {};
+    const cat = [t.catLabel, t.cat, t.src, (t.prompt || "").slice(0, 140)].join(" ").toLowerCase();
+    const glow = (t.light && t.light.glow) || 0;
+    const tex = t.texture || {};
+    const type = t.type || {};
+    const isInk = /水墨|ink|wash|墨|宣纸|shuimo|国画|山水/.test(cat);
+    const isCyber = /cyber|赛博|霓虹|neon|punk|朋克/.test(cat);
+    const fam = String(type.family || "ui-sans-serif");
+    const serif = /serif|georgia|times|songti|宋/i.test(fam) && !/sans-serif/i.test(fam.replace(/ui-sans-serif/g, ""));
+    const family = fam.replace(/ui-sans-serif/g, "").replace(/,$/, "").trim()
+      ? fam + ", " + (serif ? FONT_STACK.serif : FONT_STACK.sans)
+      : (serif ? FONT_STACK.serif : FONT_STACK.sans);
+    return {
+      id: t.id || "",
+      zh: t.zh || t.en || "",
+      ink: pal.ink || "#ffffff",
+      bg: pal.bg || "#000000",
+      line: pal.line || "#888888",
+      accent: (pal.accent || [])[0] || pal.ink || "#ffffff",
+      accent2: (pal.accent || [])[1] || (pal.accent || [])[0] || "#ffffff",
+      fontFamily: family,
+      fontWeight: Math.max(100, Math.min(900, Math.round(type.weight || 600))),
+      tracking: type.tracking || 0,
+      glow,
+      lineMul: isCyber ? 1.18 : (isInk ? 0.9 : 1),
+      radius: isCyber ? 6 : (/print|印刷|纸|paper|historical|历史|photo|摄影/.test(cat) ? 2 : 0),
+      fx: {
+        grain: Math.min(0.26, (tex.grain || 0) * (isInk ? 1.7 : 1.3)),
+        grid: tex.grid || 0,
+        scanline: isCyber ? Math.max(tex.scanline || 0, 0.34) : (tex.scanline || 0),
+        vignette: (t.light && t.light.vignette) || 0,
+        bloom: glow >= 12 ? Math.min(0.22, 0.1 + glow / 120) : 0,
+        bleed: isInk ? 0.12 : 0,
+        paper: isInk ? 0.5 : 0
+      }
+    };
+  }
+
+  function noisePattern(ctx, level) {
+    const key = "grain" + Math.round(level * 100);
+    if (PAT.has(key)) return PAT.get(key);
+    const c = document.createElement("canvas");
+    c.width = c.height = 96;
+    const k = c.getContext("2d");
+    const img = k.createImageData(96, 96);
+    for (let i = 0; i < img.data.length; i += 4) {
+      const v = Math.random();
+      const dark = v < 0.5;
+      img.data[i] = img.data[i + 1] = img.data[i + 2] = dark ? 0 : 255;
+      img.data[i + 3] = Math.random() * 255 * Math.min(1, level) * (dark ? 0.9 : 0.55);
+    }
+    k.putImageData(img, 0, 0);
+    const p = ctx.createPattern(c, "repeat");
+    PAT.set(key, p);
+    return p;
+  }
+
+  /* 画完之后的质感层：颗粒 / 网格 / 扫描线 / 暗角 / 霓虹泛光 / 水墨洇散 */
+  function postFX(ctx, canvas, bw, bh, st) {
+    const fx = (st && st.fx) || {};
+    if (fx.grain > 0.004) {
+      const p = noisePattern(ctx, fx.grain);
+      ctx.save();
+      ctx.globalCompositeOperation = "overlay";
+      ctx.globalAlpha = Math.min(0.9, fx.grain * 2.6);
+      ctx.fillStyle = p;
+      ctx.fillRect(0, 0, bw, bh);
+      ctx.restore();
+    }
+    if (fx.grid > 4) {
+      ctx.save();
+      ctx.globalAlpha = 0.16;
+      ctx.strokeStyle = st.line;
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      for (let x = fx.grid; x < bw; x += fx.grid) { ctx.moveTo(x + 0.5, 0); ctx.lineTo(x + 0.5, bh); }
+      for (let y = fx.grid; y < bh; y += fx.grid) { ctx.moveTo(0, y + 0.5); ctx.lineTo(bw, y + 0.5); }
+      ctx.stroke();
+      ctx.restore();
+    }
+    if (fx.scanline > 0.01) {
+      ctx.save();
+      ctx.globalAlpha = Math.min(0.5, fx.scanline * 0.9);
+      ctx.fillStyle = "#000";
+      for (let y = 0; y < bh; y += 3) ctx.fillRect(0, y, bw, 1);
+      ctx.restore();
+    }
+    if (fx.bloom > 0.01 && canvas) {
+      ctx.save();
+      ctx.globalCompositeOperation = "lighter";
+      ctx.globalAlpha = fx.bloom;
+      try { ctx.filter = "blur(" + Math.max(2, Math.round(bh / 90)) + "px)"; } catch (e) { }
+      try { ctx.drawImage(canvas, 0, 0); } catch (e) { }
+      ctx.restore();
+    }
+    if (fx.bleed > 0.01 && canvas) {
+      /* 水墨：把画面自己低透明叠一层模糊，模拟宣纸洇开的墨韵 */
+      ctx.save();
+      ctx.globalCompositeOperation = "multiply";
+      ctx.globalAlpha = fx.bleed;
+      try { ctx.filter = "blur(" + Math.max(1, Math.round(bh / 220)) + "px)"; } catch (e) { }
+      try { ctx.drawImage(canvas, 0, 0); } catch (e) { }
+      ctx.restore();
+    }
+    if (fx.vignette > 0.01) {
+      const g = ctx.createRadialGradient(bw / 2, bh / 2, Math.min(bw, bh) * 0.28, bw / 2, bh / 2, Math.max(bw, bh) * 0.72);
+      g.addColorStop(0, "rgba(0,0,0,0)");
+      g.addColorStop(1, `rgba(0,0,0,${Math.min(0.85, fx.vignette)})`);
+      ctx.save();
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, bw, bh);
+      ctx.restore();
+    }
+  }
+
+  /* 把 ctx 包一层：赋色走映射 + 字体 / 发光 / 线宽 / 圆角（其余原样透传） */
+  function wrapCtx(ctx, map, st) {
+    if (!map && !st) return ctx;
+    const conv = v => (typeof v === "string" && v && map) ? map(v) : v;
+    const S = st || null;
+    const cur = { shadowBlur: 0, shadowColor: "" };
+
+    /* 包自己没写 shadow 时，用风格的 glow 给笔画/文字补一层光 */
+    const applyGlow = size => {
+      if (!S || !S.glow) return false;
+      if (cur.shadowBlur > 0.5) return false;             // 包自己管光，不抢
+      const k = Math.max(0.55, Math.min(1.7, (size || 14) / 16));
+      ctx.shadowColor = hexA(S.accent, 0.55);
+      ctx.shadowBlur = S.glow * k;
+      return true;
+    };
+    const clearGlow = on => {
+      if (!on) return;
+      ctx.shadowBlur = cur.shadowBlur || 0;
+      ctx.shadowColor = cur.shadowColor || "transparent";
+    };
+
+    const withGlow = (name, args) => {
+      const on = applyGlow(name === "fillText" || name === "strokeText" ? parseFloat(args[2]) || 14 : null);
+      const r = typeof ctx[name] === "function" ? ctx[name](...args) : undefined;
+      clearGlow(on);
+      return r;
+    };
+
     return new Proxy(ctx, {
       get(t, p) {
         if (p === "createLinearGradient" || p === "createRadialGradient") {
@@ -297,11 +463,45 @@
           };
         }
         if (p === "_raw") return t;
+        if (p === "_style") return S;
+        if (!S) return typeof t[p] === "function" ? t[p].bind(t) : t[p];
+        /* 圆角：fillRect 换成 roundRect（只在大块上生效，1px 细线保持原样） */
+        if (p === "fillRect" && S.radius > 0) {
+          return (x, y, w, h) => {
+            if (w >= 10 && h >= 10) {
+              const r = Math.min(S.radius, Math.min(w, h) * 0.32);
+              t.beginPath();
+              t.roundRect(x, y, w, h, r);
+              t.fill();
+            } else t.fillRect(x, y, w, h);
+          };
+        }
+        if (p === "fill" || p === "stroke" || p === "fillText" || p === "strokeText" || p === "strokeRect") {
+          return (...a) => withGlow(p, a);
+        }
         return typeof t[p] === "function" ? t[p].bind(t) : t[p];
       },
       set(t, p, v) {
         if (p === "fillStyle" || p === "strokeStyle" || p === "shadowColor") {
+          if (p === "shadowColor") cur.shadowColor = v;
           t[p] = conv(v);
+          return true;
+        }
+        if (p === "shadowBlur") { cur.shadowBlur = Number(v) || 0; t[p] = v; return true; }
+        if (!S) { t[p] = v; return true; }
+        /* 字体：换成风格的字体族 / 字重 / 字距，字号沿用原包（版式不炸） */
+        if (p === "font") {
+          const m = /(\d+(?:\.\d+)?)px/.exec(String(v));
+          const size = m ? parseFloat(m[1]) : null;
+          const italic = /italic|oblique/i.test(String(v));
+          t.font = (italic ? "italic " : "") + S.fontWeight + " " + (size ? size + "px" : String(v)) + " " + S.fontFamily;
+          try {
+            if (size) t.letterSpacing = (S.tracking * size).toFixed(2) + "px";
+          } catch (e) { }
+          return true;
+        }
+        if (p === "lineWidth") {
+          t[p] = Math.max(0.4, Number(v) * S.lineMul);
           return true;
         }
         t[p] = v; return true;
@@ -346,14 +546,43 @@
       if (i > 0 && ly.comp) ctx.globalCompositeOperation = ly.comp;
       ctx.setTransform(k, 0, 0, k, ox, oy);
       ctx.beginPath(); ctx.rect(0, 0, W, H); ctx.clip();
-      try { fn(wrapCtx(ctx, ly.map), W, H, u); } catch (e) { ok = false; }
+      try { fn(wrapCtx(ctx, ly.map, ly.style || null), W, H, u); } catch (e) { ok = false; }
       ctx.restore();
     });
     if (!ok) return false;
+    /* 质感层放在所有图层合成之后：颗粒/网格/扫描线/暗角/泛光/洇墨。
+       字体/发光/圆角取第一层（主风格），质感取各层最大值 —— B 槽是赛博就把霓虹带进来。 */
+    const base0 = (layers[0] && layers[0].style) || null;
+    const other = layers.map(l => l.style).filter(s => s && s !== base0)[0] || null;
+    let st = base0 || other;
+    if (base0 && other && base0.fx && other.fx) {
+      const fx = {};
+      Object.keys(base0.fx).forEach(k => { fx[k] = Math.max(base0.fx[k] || 0, other.fx[k] || 0); });
+      st = Object.assign({}, base0, { fx });
+    }
+    if (st && st.fx) {
+      ctx.save();
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      try { postFX(ctx, canvas, bw, bh, st); } catch (e) { }
+      ctx.restore();
+    }
     canvas.__cold = false;
     canvas.dataset.real = "1";
     return true;
   }
 
-  window.AtlasPackView = { load, get, paint, poster, keyOf, colors: colorsOf, mapFor, base: BASE, packs };
+  /* 便捷入口：给定风格 token，直接产出可塞进 paint 的图层 */
+  function layerFor(pack, no, tk, opt) {
+    const o = opt || {};
+    const st = styleOf(tk);
+    return {
+      map: (tk && tk.palette) ? mapFor(pack, no, tk.palette, o) : null,
+      style: st,
+      alpha: o.alpha,
+      comp: o.comp,
+      tk
+    };
+  }
+
+  window.AtlasPackView = { load, get, paint, poster, keyOf, colors: colorsOf, mapFor, styleOf, layerFor, base: BASE, packs };
 })();

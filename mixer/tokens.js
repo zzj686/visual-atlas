@@ -5,6 +5,30 @@ window.ATLAS_TOKENS = {
   version: "tokens/v1",
   styles: [
     {
+      id: "L-001", zh: "赛博朋克", en: "Cyberpunk", family: "style", src: "local",
+      cat: "cyber", catLabel: "本地预设 · 赛博朋克", lz: "L5",
+      prompt: "Near-black violet base, electric cyan and magenta rim light, heavy neon bloom, thin grid backdrop, scanlines, squared-off glyphs.",
+      palette: { bg: "#08040F", surface: "#120A22", ink: "#EAF7FF", line: "#2B1D4A",
+        accent: ["#00E9FF", "#FF2E97", "#B026FF", "#9DFF3D"] },
+      light: { glow: 20, vignette: 0.46, key: 0.95 },
+      texture: { grain: 0.05, grid: 34, scanline: 0.4 },
+      type: { family: "ui-sans-serif", weight: 700, tracking: -0.005 },
+      affinity: { tempo: "fast", prefers: ["stagger", "splitflap"] },
+      intro: "深紫黑底 + 青色/品红双主光，发光压边、扫描线铺底，字重加粗。"
+    },
+    {
+      id: "L-002", zh: "中国水墨", en: "Ink Wash", family: "style", src: "local",
+      cat: "cn", catLabel: "本地预设 · 中国水墨", lz: "L5",
+      prompt: "Rice-paper cream ground, sumi ink blacks graded by wash, vermilion seal accent, hairline strokes, generous negative space, serif brush-written type.",
+      palette: { bg: "#F7F2E7", surface: "#EFE7D6", ink: "#17150F", line: "#9A9284",
+        accent: ["#20201C", "#5C5A52", "#A6492F", "#4C6B57"] },
+      light: { glow: 0, vignette: 0.12, key: 0.35 },
+      texture: { grain: 0.13, grid: 0, scanline: 0 },
+      type: { family: "Georgia, serif", weight: 500, tracking: 0.04 },
+      affinity: { tempo: "slow", prefers: ["splitflap", "stagger"] },
+      intro: "宣纸米白底 + 墨色浓淡，细线、纸纹、洇墨，朱砂点睛，衬线字。"
+    },
+    {
       id: "S-001", zh: "莫兰迪米白", en: "Morandi Paper", family: "style",
       cat: "print", catLabel: "印刷 · 纸感", lz: "L2",
       prompt: "Soft off-white paper base, muted slate blue and sage accents, matte print texture, low contrast, warm neutral ink.",

@@ -272,7 +272,7 @@
     const ck = [pk.id, key.no, A && A.id, B && B.id].join("|");
     if (layerCache.has(ck)) return layerCache.get(ck);
     const layers = [];
-    if (A) layers.push({ map: PV.mapFor(pk, key.no, A.palette || {}) });
+    if (A) layers.push({ map: PV.mapFor(pk, key.no, A.palette || {}), style: PV.styleOf ? PV.styleOf(A) : null });
     if (B && B !== A) {
       // A 是浅底就用正片叠底压一层质感，A 是深底就用 overlay 提亮，别把画面糊成一团
       const bgc = String((A.palette && A.palette.bg) || "#111111").replace("#", "");
@@ -281,6 +281,7 @@
       const lightBg = 0.299 * r + 0.587 * g2 + 0.114 * b2 > 0.62;
       layers.push({
         map: PV.mapFor(pk, key.no, B.palette || {}, { hueShift: 24, satMix: 0.72 }),
+        style: PV.styleOf ? PV.styleOf(B) : null,
         alpha: lightBg ? 0.38 : 0.46,
         comp: lightBg ? "multiply" : "overlay"
       });
