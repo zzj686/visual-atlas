@@ -44,7 +44,7 @@
   const state = {
     motion: MOTIONS[0],
     A: STYLES[0],
-    B: STYLES[6],
+    B: null,
     locks: { motion: false, A: false, B: false },
     candidates: [],
     sel: 0,
